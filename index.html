@@ -170,6 +170,18 @@ body:not(.vasset) [data-v="asset"]{display:none!important}
 #reclaimbox a.stk{color:#33e1f0;text-decoration:none;border-bottom:1px dashed #33e1f088;cursor:pointer}
 #rsort{flex-wrap:wrap;margin:6px 0}
 #rsort button{flex:0 0 auto;padding:4px 10px;font-size:12.5px}
+
+#refcard .rf-wrap{max-height:300px;overflow:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+#refcard table.tb{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+#refcard .tb th{color:var(--mut);font-weight:400;text-align:left;padding:5px 6px;border-bottom:1px solid var(--grid);cursor:pointer;user-select:none}
+#refcard .tb td{padding:5px 6px;border-bottom:1px solid #1f232b;vertical-align:middle}
+#refcard .tb td.n,#refcard .tb th.n{text-align:right}
+#refcard .pill{display:inline-block;font-size:11px;border-radius:999px;padding:0 7px;margin:0 2px 0 0;background:#2a2f39;color:#aab1bb;white-space:nowrap}
+#refcard .pill.bb{background:#3d3015;color:#f5b041}
+#refcard .pill.w{background:#3a1d22;color:#ff8a8a}
+#refcard .pill.sw{background:#2a3346;color:#9aa4b2}
+#refcard a.stk{color:#33e1f0;text-decoration:none;border-bottom:1px dashed #33e1f088;cursor:pointer}
+
 </style><link rel="icon" href="favicon.png?v=1"><link rel="apple-touch-icon" href="icon-180.png?v=1"></head><body><div class="wrap">
 <div id="demo" style="display:none;background:#5a3a00;color:#ffd38a;border-radius:8px;padding:6px 10px;margin-bottom:10px;font-size:13px">⚠ 示範資料：以下數字與曲線為假資料，僅展示版面</div>
 <div style="display:flex;justify-content:flex-end;margin:-2px 0 6px"><button id="thm" class="thm" type="button"></button></div><nav class="nav"><a id="nv-intra" href="./#intra">今日盤中</a><a id="nv-heat" href="./#heat">族群熱力</a><a id="nv-inst" href="./#inst">法人同步</a><a id="nv-perf" href="./#perf">個股業績</a><a href="signals/">非常態投資</a><a id="nv-asset" href="./#asset">資產</a></nav>
@@ -230,6 +242,18 @@ body:not(.vasset) [data-v="asset"]{display:none!important}
 <div class="seg" id="low240dseg" style="margin-top:6px"><button data-n="20" class="on">近20日</button><button data-n="60">近60日</button></div>
 <div id="c_low240"></div>
 <div class="mut">當日官方收盤 ≤ 近240個交易日最低收盤｜上市＋上櫃普通股，不含 KY／外國企業；需滿240日歷史，盤後更新｜觀察項，非投資建議</div>
+</div>
+<div class="card" data-v="intra" id="refcard" style="display:none">
+<h2>11/6、11/20 參考點 <span class="mut" id="reft"></span></h2>
+<div class="kpi"><span>11/20收盤以上 <b id="refrec">-</b></span></div>
+<div class="seg" id="refseg">
+<button data-k="reclaimed_116" class="on">已收回11/6跌點</button>
+<button data-k="no_new_low_116">近期未創11/6新低</button>
+<button data-k="held_vs_index">未跟大盤破底</button>
+</div>
+<div class="mut" id="refdef" style="margin:6px 0 2px"></div>
+<div class="rf-wrap"><table class="tb" id="reftb"></table></div>
+<div class="mut">僅盤面觀察，非投資建議。樣本為上市＋上櫃普通股（含 KY），無股本／流動性過濾；庫藏股＝11/1 起董事會決議公告；觀察＝11/30 觀察類股。</div>
 </div>
 <div class="card" data-v="intra" id="reclaimbox"><h2>率先止跌、站回均線的個股（盤中熱力） <span class="mut">載入中…</span></h2></div>
 <div class="card hm" id="heatcard" data-v="heat"><h2>族群熱力圖 <span class="mut" id="hstat"></span></h2>
@@ -441,6 +465,67 @@ function renderLow240(){
 document.addEventListener('click',e=>{const b=e.target.closest('#low240seg button');if(!b)return;LOWM=b.dataset.m;renderLow240()});
 document.addEventListener('click',e=>{const b=e.target.closest('#low240dseg button');if(!b)return;LOWD=+b.dataset.n;renderLow240()});
 
+let REFK='reclaimed_116',REF=null,REF_LOADING=false,REFSORT={k:'chg',dir:-1};
+const REFMETA={
+ reclaimed_116:{title:'已收回11/6跌點',chg:'chg_vs_c5',chgLabel:'vs 11/5收盤'},
+ no_new_low_116:{title:'近期未創11/6新低',chg:'chg_vs_c5',chgLabel:'vs 11/5收盤'},
+ held_vs_index:{title:'未跟大盤破底',chg:'chg_vs_c20',chgLabel:'vs 11/20收盤'}
+};
+function applyRef(){if(D&&D.ref_levels&&D.ref_levels.lists)REF=D.ref_levels;else if(REF&&D)D.ref_levels=REF}
+async function loadRef(){
+ if(REF_LOADING)return;
+ if(!(REF&&REF.lists)&&!(D&&D.ref_levels&&D.ref_levels.lists)){
+  REF_LOADING=true;
+  try{const j=await fetch('https://raw.githubusercontent.com/Sukai0503/tw-intraday/data/ref_levels.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(j&&j.lists)REF=j}catch(e){}
+  finally{REF_LOADING=false}
+ }
+ applyRef();try{renderRef()}catch(e){}
+}
+function refChg(v){if(v==null)return '-';const s=(v>0?'+':'')+v.toFixed(1)+'%';return `<span class="${v>0?'up':v<0?'dn':''}">${s}</span>`}
+function renderRef(){
+ applyRef();
+ const card=document.getElementById('refcard');if(!card)return;
+ if(!REF||!REF.lists){card.style.display='none';return}
+ card.style.display='';
+ const asof=REF.as_of||'';
+ const elt=document.getElementById('reft');if(elt)elt.textContent=asof?asof.slice(5).replace('-','/'):'';
+ const rec=REF.recovered_1120||{};
+ const elr=document.getElementById('refrec');
+ if(elr)elr.textContent=rec.n==null?'-':`${Number(rec.n).toLocaleString('zh-TW')}／${Number(rec.universe).toLocaleString('zh-TW')}（${rec.pct}%）`;
+ const cnt=REF.counts||{};
+ document.querySelectorAll('#refseg button').forEach(b=>{
+  const n=cnt[b.dataset.k];
+  const base=b.dataset.k==='reclaimed_116'?'已收回11/6跌點':b.dataset.k==='no_new_low_116'?'近期未創11/6新低':'未跟大盤破底';
+  b.textContent=n!=null?`${base} ${n}`:base;
+  b.classList.toggle('on',b.dataset.k===REFK);
+ });
+ const meta=REFMETA[REFK]||REFMETA.reclaimed_116;
+ const def=document.getElementById('refdef');
+ if(def)def.textContent=(REF.definitions&&REF.definitions[REFK])||'';
+ let rows=[...(REF.lists[REFK]||[])];
+ const sk=REFSORT.k, dir=REFSORT.dir, chgKey=meta.chg;
+ rows.sort((a,b)=>{
+  const ka=sk==='chg'?a[chgKey]:sk==='watch'?(a.watch==='觀察'?3:a.watch==='稍觀'?2:a.buyback?1:0):sk==='code'?a.code:sk==='name'?a.name:sk==='ind'?(a.industry||''):sk==='mkt'?a.market:a[sk];
+  const kb=sk==='chg'?b[chgKey]:sk==='watch'?(b.watch==='觀察'?3:b.watch==='稍觀'?2:b.buyback?1:0):sk==='code'?b.code:sk==='name'?b.name:sk==='ind'?(b.industry||''):sk==='mkt'?b.market:b[sk];
+  if(ka==null&&kb==null)return 0;if(ka==null)return 1;if(kb==null)return -1;
+  if(ka<kb)return -1*dir;if(ka>kb)return 1*dir;return 0;
+ });
+ const th=(k,label,cls)=>{const on=REFSORT.k===k;return `<th class="${cls||''}" data-sk="${k}">${label}${on?(REFSORT.dir>0?' ↑':' ↓'):''}</th>`};
+ const body=rows.map(r=>{
+  const tg=[r.industry,...(r.themes||[])].filter(Boolean);
+  const seen=new Set();const tags=tg.filter(t=>seen.has(t)?false:seen.add(t));
+  const pills=(r.watch==='觀察'?'<span class="pill w">觀察</span>':'')+(r.watch==='稍觀'?'<span class="pill sw">稍觀</span>':'')+(r.buyback?`<span class="pill bb" title="董事會決議 ${r.buyback}">庫藏</span>`:'');
+  const name=`<a class="stk" data-code="${r.code}">${r.code} ${r.name||''}</a>`;
+  return `<tr><td>${name} ${pills}</td><td>${r.market||''}</td><td>${tags.join('／')||'—'}</td><td class="n">${refChg(r[chgKey])}</td></tr>`;
+ }).join('');
+ const tb=document.getElementById('reftb');
+ if(tb)tb.innerHTML=`<thead><tr>${th('code','代號／名稱')}${th('mkt','市場')}${th('ind','產業／族群')}${th('chg',meta.chgLabel,'n')}</tr></thead><tbody>${body||'<tr><td colspan="4" class="mut">尚無資料</td></tr>'}</tbody>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#refseg button');if(!b)return;REFK=b.dataset.k;REFSORT={k:'chg',dir:-1};renderRef()});
+document.addEventListener('click',e=>{const th=e.target.closest('#reftb th[data-sk]');if(!th)return;const k=th.dataset.sk;if(REFSORT.k===k)REFSORT.dir*=-1;else REFSORT={k,dir:k==='chg'||k==='watch'?-1:1};renderRef()});
+document.addEventListener('click',e=>{const a=e.target.closest('#refcard a.stk');if(!a||!window.StockChart)return;StockChart.open(a.dataset.code)});
+
+
 function renderEst(){
   const X=D.est,card=document.getElementById('estcard');
   card.style.display=X?'':'none';
@@ -487,7 +572,7 @@ async function loadArrExtras(){
  }finally{ARR_X_LOADING=false}
  applyArrExtras();try{renderArr()}catch(e){}
 }
-function render(){if(!D)return;applyArrExtras();applyLow240();document.getElementById('demo').style.display=D.demo?'block':'none';
+function render(){if(!D)return;applyArrExtras();applyLow240();applyRef();document.getElementById('demo').style.display=D.demo?'block':'none';
 document.getElementById('ttl').textContent=`今日盤中｜即時 ${D.updated}`;
 const v=D.value,td=v.today,pv=v.prev;
 document.getElementById('cur').textContent=v.cur!=null?Math.round(v.cur).toLocaleString():'-';
@@ -506,7 +591,7 @@ g+=path(br.map(b=>[b[0],b[1]]),0,100,'var(--or)',2.2)+path(br.map(b=>[b[0],b[2]]
 StockChart.ts('c2',{kind:'hm',height:210,pad:['09:00','13:30'],range:[0,100],unit:'%',dec:1,hlines:[{v:70,color:'#ff5b5b',title:'買盤強'},{v:50,color:'#9aa4b2',title:''},{v:30,color:'#22c55e',title:'賣壓重'}],series:[{name:'站上20MA',color:'#ff9f43',data:br.map(b=>[b[0],b[1]])},{name:'站上均價線',color:'#4ea1ff',data:br.map(b=>[b[0],b[2]])}]});try{renderHeat()}catch(e){console.error(e)}
 try{renderArr()}catch(e){console.error(e)}
 try{renderTwd()}catch(e){console.error(e)}
-document.getElementById('foot').innerHTML=D.demo?'示範資料，非真實行情。資料來源接上後會每分鐘自動更新。<br>僅供盤面觀察，非投資建議。':`${D.date.slice(0,4)}/${D.date.slice(4,6)}/${D.date.slice(6)}　前一交易日 ${D.prev_date?D.prev_date.slice(4,6)+'/'+D.prev_date.slice(6):'-'}　更新 ${D.updated_full}<br>成交金額約每分鐘更新（證交所 MIS），頁面每 60 秒自動重抓；廣度約每 1 分鐘，全上市櫃普通股約 ${D.universe||'-'} 檔。族群＝證交所／櫃買中心官方產業別。20MA 含即時價；均價線為依成交量增量估算的當日 VWAP${D.notes?'（'+D.notes+'）':''}。多空頭排列比例：短均 5／10／20（反應較快）、長均 10／20／60（中期趨勢），盤中以即時價＋先前收盤自算；下方每日收盤圖為官方收盤自算，可切近 20／60 日。創240日新低家數為官方收盤自算（不含 KY／外國企業），可切近 20／60 日與上市／上櫃。僅觀察項，無固定門檻。<br>加權預估量以今日累計成交金額除以歷史同時點的平均累計比例，資料來源為證交所 MIS／MI_5MINS；無歷史資料時按開盤後經過時間線性估算。<br>僅供盤面觀察，非投資建議。`;}
+document.getElementById('foot').innerHTML=D.demo?'示範資料，非真實行情。資料來源接上後會每分鐘自動更新。<br>僅供盤面觀察，非投資建議。':`${D.date.slice(0,4)}/${D.date.slice(4,6)}/${D.date.slice(6)}　前一交易日 ${D.prev_date?D.prev_date.slice(4,6)+'/'+D.prev_date.slice(6):'-'}　更新 ${D.updated_full}<br>成交金額約每分鐘更新（證交所 MIS），頁面每 60 秒自動重抓；廣度約每 1 分鐘，全上市櫃普通股約 ${D.universe||'-'} 檔。族群＝證交所／櫃買中心官方產業別。20MA 含即時價；均價線為依成交量增量估算的當日 VWAP${D.notes?'（'+D.notes+'）':''}。多空頭排列比例：短均 5／10／20（反應較快）、長均 10／20／60（中期趨勢），盤中以即時價＋先前收盤自算；下方每日收盤圖為官方收盤自算，可切近 20／60 日。創240日新低家數為官方收盤自算（不含 KY／外國企業），可切近 20／60 日與上市／上櫃。僅觀察項，無固定門檻。11/6、11/20 參考點名單為官方收盤／最低價自算，盤後更新，僅盤面觀察，非投資建議。<br>加權預估量以今日累計成交金額除以歷史同時點的平均累計比例，資料來源為證交所 MIS／MI_5MINS；無歷史資料時按開盤後經過時間線性估算。<br>僅供盤面觀察，非投資建議。`;}
 let HK='d1',HZ=null,HIST=null,HM=null,HCLOSE=null;
 const LIM={d1:5,d3:10,d10:20};
 function mix(a,b,t){return a.map((x,i)=>Math.round(x+(b[i]-x)*t))}
@@ -616,7 +701,7 @@ let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(renderHe
 function showK(code){StockChart.open(code)}
 StockChart.setRowProvider(code=>{const H=curHeat(),r=findS(code);return r?{row:r,date:(H&&H.date)||D.date,groups:H.groups,asof:H.asof}:null});
 
-render();loadArrExtras();loadLow240();
+render();loadArrExtras();loadLow240();loadRef();
 let HASHED=false;function applyHash(){if(HASHED)return;HASHED=true;(function(){const m=location.hash.match(/z=(\d+)/),k=location.hash.match(/s=(\w+)/);if(D&&D.heat){if(m){HZ=+m[1];renderHeat()}if(k){StockChart.open(k[1],{view:/v=day/.test(location.hash)?'day':'intra'})}}})()}
 if(D)applyHash();
 const API='https://api.github.com/repos/Sukai0503/tw-intraday/contents/data.json?ref=data';
@@ -625,7 +710,7 @@ async function poll(){let ok=false;
   try{const r=await fetch(API,{cache:'no-store',headers:{'Accept':'application/vnd.github.raw'}});if(r.ok){D=await r.json();ok=true}}catch(e){}
   if(!ok){try{const r=await fetch('https://raw.githubusercontent.com/Sukai0503/tw-intraday/data/data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){D=await r.json();ok=true}}catch(e){}}
   if(!ok){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){D=await r.json();ok=true}}catch(e){}}
-  if(ok){applyArrExtras();applyLow240();render();applyHash();if(window.assetRefresh)window.assetRefresh();loadArrExtras();loadLow240()}
+  if(ok){applyArrExtras();applyLow240();applyRef();render();applyHash();if(window.assetRefresh)window.assetRefresh();loadArrExtras();loadLow240();loadRef()}
  }}
 function live(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const m=n.getHours()*60+n.getMinutes();return n.getDay()>0&&n.getDay()<6&&m>=535&&m<=820}
 if(location.protocol.startsWith('http')){poll();setInterval(()=>{if(live()||!D)poll()},60000)}else setTimeout(()=>location.reload(),60000);
