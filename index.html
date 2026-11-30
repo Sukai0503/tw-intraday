@@ -223,6 +223,14 @@ body:not(.vasset) [data-v="asset"]{display:none!important}
 </div>
 <div class="mut">觀察項，與近日比較，無固定門檻｜上方盤中＝即時價＋先前收盤自算；下方每日收盤＝證交所／櫃買官方收盤自算（各圖獨立縱軸），非投資建議</div>
 </div>
+<div class="card" data-v="intra" id="low240card" style="display:none">
+<h2>創240日新低的家數 <span class="mut" id="low240t"></span></h2>
+<div class="kpi"><span>當日 <b id="low240v">-</b></span></div>
+<div class="seg" id="low240seg"><button data-m="all" class="on">上市櫃</button><button data-m="twse">上市</button><button data-m="tpex">上櫃</button></div>
+<div class="seg" id="low240dseg" style="margin-top:6px"><button data-n="20" class="on">近20日</button><button data-n="60">近60日</button></div>
+<div id="c_low240"></div>
+<div class="mut">當日官方收盤 ≤ 近240個交易日最低收盤｜上市＋上櫃普通股，不含 KY／外國企業；需滿240日歷史，盤後更新｜觀察項，非投資建議</div>
+</div>
 <div class="card" data-v="intra" id="reclaimbox"><h2>率先止跌、站回均線的個股（盤中熱力） <span class="mut">載入中…</span></h2></div>
 <div class="card hm" id="heatcard" data-v="heat"><h2>族群熱力圖 <span class="mut" id="hstat"></span></h2>
 <div class="seg" id="hmode"><button data-m="live">即時</button><button data-m="close">盤後</button></div>
@@ -401,6 +409,38 @@ function renderArr(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#arrseg button');if(!b||!D)return;ARRM=b.dataset.m;renderArr()});
 document.addEventListener('click',e=>{const b=e.target.closest('#arrdseg button');if(!b||!D)return;ARRD=+b.dataset.n;renderArr()});
+let LOWM='all',LOWD=20,LOW240=null,LOW240_LOADING=false;
+function applyLow240(){if(D&&D.new_240d_lows&&(D.new_240d_lows.history||[]).length)LOW240=D.new_240d_lows;else if(LOW240&&D)D.new_240d_lows=LOW240}
+async function loadLow240(){
+ if(LOW240_LOADING)return;
+ if(!(LOW240&&(LOW240.history||[]).length)&&!(D&&D.new_240d_lows&&(D.new_240d_lows.history||[]).length)){
+  LOW240_LOADING=true;
+  try{const j=await fetch('https://raw.githubusercontent.com/Sukai0503/tw-intraday/data/new_240d_lows.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(j&&Array.isArray(j.history)&&j.history.length)LOW240=j}catch(e){}
+  finally{LOW240_LOADING=false}
+ }
+ applyLow240();try{renderLow240()}catch(e){}
+}
+function renderLow240(){
+ applyLow240();
+ const card=document.getElementById('low240card');if(!card)return;
+ const H=(LOW240&&LOW240.history)||[];
+ if(!H.length){card.style.display='none';return}
+ card.style.display='';
+ document.querySelectorAll('#low240seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===LOWM));
+ document.querySelectorAll('#low240dseg button').forEach(b=>b.classList.toggle('on',+b.dataset.n===LOWD));
+ const key=LOWM==='twse'?'twse':LOWM==='tpex'?'tpex':'all';
+ const data=H.map(h=>[h.date,h[key]]).filter(p=>typeof p[1]==='number');
+ const vis=data.slice(-LOWD);
+ const last=vis.at(-1);
+ const elv=document.getElementById('low240v'),elt=document.getElementById('low240t');
+ if(elv)elv.textContent=last?Number(last[1]).toLocaleString('zh-TW')+' 家':'-';
+ if(elt)elt.textContent=last?last[0].slice(5).replace('-','/'):'';
+ const mx=Math.max(1,...vis.map(p=>p[1]));
+ if(window.StockChart)StockChart.ts('c_low240',{kind:'day',height:200,pan:true,visible:vis.length,unit:' 家',dec:0,range:[0,mx*1.12],series:[{name:'創240日新低',color:'#ff5b5b',type:'hist',data:vis,fmt:v=>Number(v).toLocaleString('zh-TW')}]});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#low240seg button');if(!b)return;LOWM=b.dataset.m;renderLow240()});
+document.addEventListener('click',e=>{const b=e.target.closest('#low240dseg button');if(!b)return;LOWD=+b.dataset.n;renderLow240()});
+
 function renderEst(){
   const X=D.est,card=document.getElementById('estcard');
   card.style.display=X?'':'none';
@@ -447,7 +487,7 @@ async function loadArrExtras(){
  }finally{ARR_X_LOADING=false}
  applyArrExtras();try{renderArr()}catch(e){}
 }
-function render(){if(!D)return;applyArrExtras();document.getElementById('demo').style.display=D.demo?'block':'none';
+function render(){if(!D)return;applyArrExtras();applyLow240();document.getElementById('demo').style.display=D.demo?'block':'none';
 document.getElementById('ttl').textContent=`今日盤中｜即時 ${D.updated}`;
 const v=D.value,td=v.today,pv=v.prev;
 document.getElementById('cur').textContent=v.cur!=null?Math.round(v.cur).toLocaleString():'-';
@@ -466,7 +506,7 @@ g+=path(br.map(b=>[b[0],b[1]]),0,100,'var(--or)',2.2)+path(br.map(b=>[b[0],b[2]]
 StockChart.ts('c2',{kind:'hm',height:210,pad:['09:00','13:30'],range:[0,100],unit:'%',dec:1,hlines:[{v:70,color:'#ff5b5b',title:'買盤強'},{v:50,color:'#9aa4b2',title:''},{v:30,color:'#22c55e',title:'賣壓重'}],series:[{name:'站上20MA',color:'#ff9f43',data:br.map(b=>[b[0],b[1]])},{name:'站上均價線',color:'#4ea1ff',data:br.map(b=>[b[0],b[2]])}]});try{renderHeat()}catch(e){console.error(e)}
 try{renderArr()}catch(e){console.error(e)}
 try{renderTwd()}catch(e){console.error(e)}
-document.getElementById('foot').innerHTML=D.demo?'示範資料，非真實行情。資料來源接上後會每分鐘自動更新。<br>僅供盤面觀察，非投資建議。':`${D.date.slice(0,4)}/${D.date.slice(4,6)}/${D.date.slice(6)}　前一交易日 ${D.prev_date?D.prev_date.slice(4,6)+'/'+D.prev_date.slice(6):'-'}　更新 ${D.updated_full}<br>成交金額約每分鐘更新（證交所 MIS），頁面每 60 秒自動重抓；廣度約每 1 分鐘，全上市櫃普通股約 ${D.universe||'-'} 檔。族群＝證交所／櫃買中心官方產業別。20MA 含即時價；均價線為依成交量增量估算的當日 VWAP${D.notes?'（'+D.notes+'）':''}。多空頭排列比例：短均 5／10／20（反應較快）、長均 10／20／60（中期趨勢），盤中以即時價＋先前收盤自算；下方每日收盤圖為官方收盤自算，可切近 20／60 日。僅觀察項，無固定門檻。<br>加權預估量以今日累計成交金額除以歷史同時點的平均累計比例，資料來源為證交所 MIS／MI_5MINS；無歷史資料時按開盤後經過時間線性估算。<br>僅供盤面觀察，非投資建議。`;}
+document.getElementById('foot').innerHTML=D.demo?'示範資料，非真實行情。資料來源接上後會每分鐘自動更新。<br>僅供盤面觀察，非投資建議。':`${D.date.slice(0,4)}/${D.date.slice(4,6)}/${D.date.slice(6)}　前一交易日 ${D.prev_date?D.prev_date.slice(4,6)+'/'+D.prev_date.slice(6):'-'}　更新 ${D.updated_full}<br>成交金額約每分鐘更新（證交所 MIS），頁面每 60 秒自動重抓；廣度約每 1 分鐘，全上市櫃普通股約 ${D.universe||'-'} 檔。族群＝證交所／櫃買中心官方產業別。20MA 含即時價；均價線為依成交量增量估算的當日 VWAP${D.notes?'（'+D.notes+'）':''}。多空頭排列比例：短均 5／10／20（反應較快）、長均 10／20／60（中期趨勢），盤中以即時價＋先前收盤自算；下方每日收盤圖為官方收盤自算，可切近 20／60 日。創240日新低家數為官方收盤自算（不含 KY／外國企業），可切近 20／60 日與上市／上櫃。僅觀察項，無固定門檻。<br>加權預估量以今日累計成交金額除以歷史同時點的平均累計比例，資料來源為證交所 MIS／MI_5MINS；無歷史資料時按開盤後經過時間線性估算。<br>僅供盤面觀察，非投資建議。`;}
 let HK='d1',HZ=null,HIST=null,HM=null,HCLOSE=null;
 const LIM={d1:5,d3:10,d10:20};
 function mix(a,b,t){return a.map((x,i)=>Math.round(x+(b[i]-x)*t))}
@@ -576,7 +616,7 @@ let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(renderHe
 function showK(code){StockChart.open(code)}
 StockChart.setRowProvider(code=>{const H=curHeat(),r=findS(code);return r?{row:r,date:(H&&H.date)||D.date,groups:H.groups,asof:H.asof}:null});
 
-render();loadArrExtras();
+render();loadArrExtras();loadLow240();
 let HASHED=false;function applyHash(){if(HASHED)return;HASHED=true;(function(){const m=location.hash.match(/z=(\d+)/),k=location.hash.match(/s=(\w+)/);if(D&&D.heat){if(m){HZ=+m[1];renderHeat()}if(k){StockChart.open(k[1],{view:/v=day/.test(location.hash)?'day':'intra'})}}})()}
 if(D)applyHash();
 const API='https://api.github.com/repos/Sukai0503/tw-intraday/contents/data.json?ref=data';
@@ -585,7 +625,7 @@ async function poll(){let ok=false;
   try{const r=await fetch(API,{cache:'no-store',headers:{'Accept':'application/vnd.github.raw'}});if(r.ok){D=await r.json();ok=true}}catch(e){}
   if(!ok){try{const r=await fetch('https://raw.githubusercontent.com/Sukai0503/tw-intraday/data/data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){D=await r.json();ok=true}}catch(e){}}
   if(!ok){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){D=await r.json();ok=true}}catch(e){}}
-  if(ok){applyArrExtras();render();applyHash();if(window.assetRefresh)window.assetRefresh();loadArrExtras()}
+  if(ok){applyArrExtras();applyLow240();render();applyHash();if(window.assetRefresh)window.assetRefresh();loadArrExtras();loadLow240()}
  }}
 function live(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const m=n.getHours()*60+n.getMinutes();return n.getDay()>0&&n.getDay()<6&&m>=535&&m<=820}
 if(location.protocol.startsWith('http')){poll();setInterval(()=>{if(live()||!D)poll()},60000)}else setTimeout(()=>location.reload(),60000);
