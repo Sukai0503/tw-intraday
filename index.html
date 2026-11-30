@@ -180,6 +180,8 @@ body:not(.vasset) [data-v="asset"]{display:none!important}
 #refcard .pill.bb{background:#3d3015;color:#f5b041}
 #refcard .pill.w{background:#3a1d22;color:#ff8a8a}
 #refcard .pill.sw{background:#2a3346;color:#9aa4b2}
+#refcard .pill.sb{background:#3a1d22;color:#ff5b5b}
+#refcard .pill.lb{background:#3a2a18;color:#ff9f43}
 #refcard a.stk{color:#33e1f0;text-decoration:none;border-bottom:1px dashed #33e1f088;cursor:pointer}
 
 </style><link rel="icon" href="favicon.png?v=1"><link rel="apple-touch-icon" href="icon-180.png?v=1"></head><body><div class="wrap">
@@ -251,9 +253,14 @@ body:not(.vasset) [data-v="asset"]{display:none!important}
 <button data-k="no_new_low_116">近期未創11/6新低</button>
 <button data-k="held_vs_index">未跟大盤破底</button>
 </div>
+<div class="seg" id="refmaseg" style="margin-top:6px">
+<button data-ma="all" class="on">全部</button>
+<button data-ma="short">短期多頭排列</button>
+<button data-ma="long">長期多頭排列</button>
+</div>
 <div class="mut" id="refdef" style="margin:6px 0 2px"></div>
 <div class="rf-wrap"><table class="tb" id="reftb"></table></div>
-<div class="mut">僅盤面觀察，非投資建議。樣本為上市＋上櫃普通股（含 KY），無股本／流動性過濾；庫藏股＝11/1 起董事會決議公告；觀察＝11/30 觀察類股。</div>
+<div class="mut">僅盤面觀察，非投資建議。樣本為上市＋上櫃普通股（含 KY），無股本／流動性過濾；庫藏股＝11/1 起董事會決議公告；觀察＝11/30 觀察類股。多頭排列篩選與上方多空頭排列比例相同（11/30 官方收盤：短均 5＞10＞20、長均 10＞20＞60）。</div>
 </div>
 <div class="card" data-v="intra" id="reclaimbox"><h2>率先止跌、站回均線的個股（盤中熱力） <span class="mut">載入中…</span></h2></div>
 <div class="card hm" id="heatcard" data-v="heat"><h2>族群熱力圖 <span class="mut" id="hstat"></span></h2>
@@ -465,7 +472,7 @@ function renderLow240(){
 document.addEventListener('click',e=>{const b=e.target.closest('#low240seg button');if(!b)return;LOWM=b.dataset.m;renderLow240()});
 document.addEventListener('click',e=>{const b=e.target.closest('#low240dseg button');if(!b)return;LOWD=+b.dataset.n;renderLow240()});
 
-let REFK='reclaimed_116',REF=null,REF_LOADING=false,REFSORT={k:'chg',dir:-1};
+let REFK='reclaimed_116',REFMA='all',REF=null,REF_LOADING=false,REFSORT={k:'chg',dir:-1};
 const REFMETA={
  reclaimed_116:{title:'已收回11/6跌點',chg:'chg_vs_c5',chgLabel:'vs 11/5收盤'},
  no_new_low_116:{title:'近期未創11/6新低',chg:'chg_vs_c5',chgLabel:'vs 11/5收盤'},
@@ -492,17 +499,24 @@ function renderRef(){
  const rec=REF.recovered_1120||{};
  const elr=document.getElementById('refrec');
  if(elr)elr.textContent=rec.n==null?'-':`${Number(rec.n).toLocaleString('zh-TW')}／${Number(rec.universe).toLocaleString('zh-TW')}（${rec.pct}%）`;
- const cnt=REF.counts||{};
+ const cnt=REF.counts||{}, mc=REF.ma_counts||{};
+ const pass=r=>REFMA==='short'?r.short_arr==='bull':REFMA==='long'?r.long_arr==='bull':true;
  document.querySelectorAll('#refseg button').forEach(b=>{
   const n=cnt[b.dataset.k];
   const base=b.dataset.k==='reclaimed_116'?'已收回11/6跌點':b.dataset.k==='no_new_low_116'?'近期未創11/6新低':'未跟大盤破底';
-  b.textContent=n!=null?`${base} ${n}`:base;
+  let lab=base;
+  if(n!=null){
+    if(REFMA==='all')lab=`${base} ${n}`;
+    else{const f=(mc[b.dataset.k]||{})[REFMA==='short'?'short_bull':'long_bull'];lab=`${base} ${n} → ${f??'—'}`;}
+  }
+  b.textContent=lab;
   b.classList.toggle('on',b.dataset.k===REFK);
  });
+ document.querySelectorAll('#refmaseg button').forEach(b=>b.classList.toggle('on',b.dataset.ma===REFMA));
  const meta=REFMETA[REFK]||REFMETA.reclaimed_116;
  const def=document.getElementById('refdef');
- if(def)def.textContent=(REF.definitions&&REF.definitions[REFK])||'';
- let rows=[...(REF.lists[REFK]||[])];
+ if(def){const d1=(REF.definitions&&REF.definitions[REFK])||'';const d2=(REFMA!=='all'&&REF.definitions&&REF.definitions.ma_filter)||'';def.textContent=d2?d1+'｜'+d2:d1;}
+ let rows=[...(REF.lists[REFK]||[])].filter(pass);
  const sk=REFSORT.k, dir=REFSORT.dir, chgKey=meta.chg;
  rows.sort((a,b)=>{
   const ka=sk==='chg'?a[chgKey]:sk==='watch'?(a.watch==='觀察'?3:a.watch==='稍觀'?2:a.buyback?1:0):sk==='code'?a.code:sk==='name'?a.name:sk==='ind'?(a.industry||''):sk==='mkt'?a.market:a[sk];
@@ -514,7 +528,7 @@ function renderRef(){
  const body=rows.map(r=>{
   const tg=[r.industry,...(r.themes||[])].filter(Boolean);
   const seen=new Set();const tags=tg.filter(t=>seen.has(t)?false:seen.add(t));
-  const pills=(r.watch==='觀察'?'<span class="pill w">觀察</span>':'')+(r.watch==='稍觀'?'<span class="pill sw">稍觀</span>':'')+(r.buyback?`<span class="pill bb" title="董事會決議 ${r.buyback}">庫藏</span>`:'');
+  const pills=(r.short_arr==='bull'?'<span class="pill sb">短多</span>':'')+(r.long_arr==='bull'?'<span class="pill lb">長多</span>':'')+(r.watch==='觀察'?'<span class="pill w">觀察</span>':'')+(r.watch==='稍觀'?'<span class="pill sw">稍觀</span>':'')+(r.buyback?`<span class="pill bb" title="董事會決議 ${r.buyback}">庫藏</span>`:'');
   const name=`<a class="stk" data-code="${r.code}">${r.code} ${r.name||''}</a>`;
   return `<tr><td>${name} ${pills}</td><td>${r.market||''}</td><td>${tags.join('／')||'—'}</td><td class="n">${refChg(r[chgKey])}</td></tr>`;
  }).join('');
@@ -522,6 +536,7 @@ function renderRef(){
  if(tb)tb.innerHTML=`<thead><tr>${th('code','代號／名稱')}${th('mkt','市場')}${th('ind','產業／族群')}${th('chg',meta.chgLabel,'n')}</tr></thead><tbody>${body||'<tr><td colspan="4" class="mut">尚無資料</td></tr>'}</tbody>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#refseg button');if(!b)return;REFK=b.dataset.k;REFSORT={k:'chg',dir:-1};renderRef()});
+document.addEventListener('click',e=>{const b=e.target.closest('#refmaseg button');if(!b)return;REFMA=b.dataset.ma;renderRef()});
 document.addEventListener('click',e=>{const th=e.target.closest('#reftb th[data-sk]');if(!th)return;const k=th.dataset.sk;if(REFSORT.k===k)REFSORT.dir*=-1;else REFSORT={k,dir:k==='chg'||k==='watch'?-1:1};renderRef()});
 document.addEventListener('click',e=>{const a=e.target.closest('#refcard a.stk');if(!a||!window.StockChart)return;StockChart.open(a.dataset.code)});
 
