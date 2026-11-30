@@ -260,7 +260,7 @@ body:not(.vasset) [data-v="asset"]{display:none!important}
 </div>
 <div class="mut" id="refdef" style="margin:6px 0 2px"></div>
 <div class="rf-wrap"><table class="tb" id="reftb"></table></div>
-<div class="mut">僅盤面觀察，非投資建議。樣本為上市＋上櫃普通股（含 KY），無股本／流動性過濾；庫藏股＝11/1 起董事會決議公告；觀察＝11/30 觀察類股。多頭排列篩選與上方多空頭排列比例相同（11/30 官方收盤：短均 5＞10＞20、長均 10＞20＞60）。</div>
+<div class="mut">僅盤面觀察，非投資建議。樣本為上市＋上櫃普通股（含 KY），已排除當日成交值<3,000萬；11/20收盤以上為全樣本廣度（未套用成交值過濾）。庫藏股＝11/1 起董事會決議公告；觀察＝11/30 觀察類股。多頭排列篩選與上方多空頭排列比例相同（11/30 官方收盤：短均 5＞10＞20、長均 10＞20＞60）。</div>
 </div>
 <div class="card" data-v="intra" id="reclaimbox"><h2>率先止跌、站回均線的個股（盤中熱力） <span class="mut">載入中…</span></h2></div>
 <div class="card hm" id="heatcard" data-v="heat"><h2>族群熱力圖 <span class="mut" id="hstat"></span></h2>
@@ -606,7 +606,7 @@ g+=path(br.map(b=>[b[0],b[1]]),0,100,'var(--or)',2.2)+path(br.map(b=>[b[0],b[2]]
 StockChart.ts('c2',{kind:'hm',height:210,pad:['09:00','13:30'],range:[0,100],unit:'%',dec:1,hlines:[{v:70,color:'#ff5b5b',title:'買盤強'},{v:50,color:'#9aa4b2',title:''},{v:30,color:'#22c55e',title:'賣壓重'}],series:[{name:'站上20MA',color:'#ff9f43',data:br.map(b=>[b[0],b[1]])},{name:'站上均價線',color:'#4ea1ff',data:br.map(b=>[b[0],b[2]])}]});try{renderHeat()}catch(e){console.error(e)}
 try{renderArr()}catch(e){console.error(e)}
 try{renderTwd()}catch(e){console.error(e)}
-document.getElementById('foot').innerHTML=D.demo?'示範資料，非真實行情。資料來源接上後會每分鐘自動更新。<br>僅供盤面觀察，非投資建議。':`${D.date.slice(0,4)}/${D.date.slice(4,6)}/${D.date.slice(6)}　前一交易日 ${D.prev_date?D.prev_date.slice(4,6)+'/'+D.prev_date.slice(6):'-'}　更新 ${D.updated_full}<br>成交金額約每分鐘更新（證交所 MIS），頁面每 60 秒自動重抓；廣度約每 1 分鐘，全上市櫃普通股約 ${D.universe||'-'} 檔。族群＝證交所／櫃買中心官方產業別。20MA 含即時價；均價線為依成交量增量估算的當日 VWAP${D.notes?'（'+D.notes+'）':''}。多空頭排列比例：短均 5／10／20（反應較快）、長均 10／20／60（中期趨勢），盤中以即時價＋先前收盤自算；下方每日收盤圖為官方收盤自算，可切近 20／60 日。創240日新低家數為官方收盤自算（不含 KY／外國企業），可切近 20／60 日與上市／上櫃。僅觀察項，無固定門檻。11/6、11/20 參考點名單為官方收盤／最低價自算，盤後更新，僅盤面觀察，非投資建議。<br>加權預估量以今日累計成交金額除以歷史同時點的平均累計比例，資料來源為證交所 MIS／MI_5MINS；無歷史資料時按開盤後經過時間線性估算。<br>僅供盤面觀察，非投資建議。`;}
+document.getElementById('foot').innerHTML=D.demo?'示範資料，非真實行情。資料來源接上後會每分鐘自動更新。<br>僅供盤面觀察，非投資建議。':`${D.date.slice(0,4)}/${D.date.slice(4,6)}/${D.date.slice(6)}　前一交易日 ${D.prev_date?D.prev_date.slice(4,6)+'/'+D.prev_date.slice(6):'-'}　更新 ${D.updated_full}<br>成交金額約每分鐘更新（證交所 MIS），頁面每 60 秒自動重抓；廣度約每 1 分鐘，全上市櫃普通股約 ${D.universe||'-'} 檔。族群＝證交所／櫃買中心官方產業別。20MA 含即時價；均價線為依成交量增量估算的當日 VWAP${D.notes?'（'+D.notes+'）':''}。多空頭排列比例：短均 5／10／20（反應較快）、長均 10／20／60（中期趨勢），盤中以即時價＋先前收盤自算；下方每日收盤圖為官方收盤自算，可切近 20／60 日。創240日新低家數為官方收盤自算（不含 KY／外國企業），可切近 20／60 日與上市／上櫃。僅觀察項，無固定門檻。11/6、11/20 參考點名單為官方收盤／最低價自算，已排除當日成交值<3,000萬，盤後更新，僅盤面觀察，非投資建議。<br>加權預估量以今日累計成交金額除以歷史同時點的平均累計比例，資料來源為證交所 MIS／MI_5MINS；無歷史資料時按開盤後經過時間線性估算。<br>僅供盤面觀察，非投資建議。`;}
 let HK='d1',HZ=null,HIST=null,HM=null,HCLOSE=null;
 const LIM={d1:5,d3:10,d10:20};
 function mix(a,b,t){return a.map((x,i)=>Math.round(x+(b[i]-x)*t))}
