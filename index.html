@@ -184,6 +184,28 @@ body:not(.vasset) [data-v="asset"]{display:none!important}
 #refcard .pill.lb{background:#3a2a18;color:#ff9f43}
 #refcard a.stk{color:#33e1f0;text-decoration:none;border-bottom:1px dashed #33e1f088;cursor:pointer}
 
+#chkcard .chk-row{display:flex;gap:6px;margin:6px 0 4px;align-items:stretch}
+#chkcard .chk-row input{flex:1;min-width:0;background:#12151c;border:1px solid var(--grid);border-radius:8px;color:var(--fg);padding:7px 10px;font:inherit;font-size:13.5px}
+#chkcard .chk-row input:focus{outline:1px solid #3a7afe;border-color:#3a7afe}
+#chkcard .chk-row button{background:#232733;color:var(--fg);border:0;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+#chkcard .chk-row button#chkgo{background:#3a4152}
+#chkcard .chk-ex{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;align-items:center;font-size:12px;color:var(--mut)}
+#chkcard .chk-ex button{background:#2a2f39;color:#aab1bb;border:0;border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer}
+#chkcard .chk-item{border-top:1px solid var(--grid);padding:8px 0 6px}
+#chkcard .chk-hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:6px}
+#chkcard .chk-hd .px{font-variant-numeric:tabular-nums}
+#chkcard .pill.stg{background:#2a3346;color:#9ec5ff}
+#chkcard .chk-grid{display:grid;gap:4px}
+#chkcard .chk-rowc{display:grid;grid-template-columns:102px 52px 1fr;gap:6px;align-items:start;background:#1e222b;border-radius:8px;padding:6px 8px;font-size:12.5px;line-height:1.55}
+@media (max-width:560px){#chkcard .chk-rowc{grid-template-columns:84px 44px 1fr;font-size:12px}}
+#chkcard .ok{color:#3ee6c4;font-weight:600}
+#chkcard .ng{color:#f5b041;font-weight:600}
+#chkcard .na{color:var(--mut)}
+#chkcard .det{color:#c9ced6}
+#chkcard a.stk{color:#33e1f0;text-decoration:none;border-bottom:1px dashed #33e1f088;cursor:pointer}
+#chkcard .chk-miss{color:var(--mut);padding:6px 0}
+#chkcard .mark{font-size:11px;margin-left:4px;color:#ff9f43}
+
 </style><link rel="icon" href="favicon.png?v=1"><link rel="apple-touch-icon" href="icon-180.png?v=1"></head><body><div class="wrap">
 <div id="demo" style="display:none;background:#5a3a00;color:#ffd38a;border-radius:8px;padding:6px 10px;margin-bottom:10px;font-size:13px">⚠ 示範資料：以下數字與曲線為假資料，僅展示版面</div>
 <div style="display:flex;justify-content:flex-end;margin:-2px 0 6px"><button id="thm" class="thm" type="button"></button></div><nav class="nav"><a id="nv-intra" href="./#intra">今日盤中</a><a id="nv-heat" href="./#heat">族群熱力</a><a id="nv-inst" href="./#inst">法人同步</a><a id="nv-perf" href="./#perf">個股業績</a><a href="signals/">非常態投資</a><a id="nv-asset" href="./#asset">資產</a></nav>
@@ -261,6 +283,17 @@ body:not(.vasset) [data-v="asset"]{display:none!important}
 <div class="mut" id="refdef" style="margin:6px 0 2px"></div>
 <div class="rf-wrap"><table class="tb" id="reftb"></table></div>
 <div class="mut">僅盤面觀察，非投資建議。樣本為上市＋上櫃普通股（含 KY），已排除當日成交值<3,000萬；11/20收盤以上為全樣本廣度（未套用成交值過濾）。庫藏股＝11/1 起董事會決議公告；觀察＝11/30 觀察類股。多頭排列篩選與上方多空頭排列比例相同（11/30 官方收盤：短均 5＞10＞20、長均 10＞20＞60）。</div>
+</div>
+<div class="card" data-v="intra" id="chkcard">
+<h2>個股止跌與均線條件快查 <span class="mut" id="chkt"></span></h2>
+<div class="chk-row">
+<input id="chqin" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="輸入股號或名稱，多檔以空白或逗號分隔，如 2330 3491">
+<button type="button" id="chkgo">查詢</button>
+<button type="button" id="chkclr">清除</button>
+</div>
+<div class="chk-ex">例：<button type="button" data-q="2330">2330 台積電</button><button type="button" data-q="3491">3491 昇達科</button><button type="button" data-q="2317">2317 鴻海</button><button type="button" data-q="1101">1101 台泥</button></div>
+<div id="chkout"></div>
+<div class="mut">僅盤面觀察，非投資建議。條件定義與下方「率先止跌、站回均線」相同（11/6、11/23 為設定參考日）；全上市櫃普通股，無股本／流動性過濾。</div>
 </div>
 <div class="card" data-v="intra" id="reclaimbox"><h2>率先止跌、站回均線的個股（盤中熱力） <span class="mut">載入中…</span></h2></div>
 <div class="card hm" id="heatcard" data-v="heat"><h2>族群熱力圖 <span class="mut" id="hstat"></span></h2>
@@ -540,6 +573,114 @@ document.addEventListener('click',e=>{const b=e.target.closest('#refmaseg button
 document.addEventListener('click',e=>{const th=e.target.closest('#reftb th[data-sk]');if(!th)return;const k=th.dataset.sk;if(REFSORT.k===k)REFSORT.dir*=-1;else REFSORT={k,dir:k==='chg'||k==='watch'?-1:1};renderRef()});
 document.addEventListener('click',e=>{const a=e.target.closest('#refcard a.stk');if(!a||!window.StockChart)return;StockChart.open(a.dataset.code)});
 
+let CHK=null,CHK_LOADING=null,CHKQ='';
+function chkPx(v){if(v==null||v==='')return'—';const n=Number(v);if(!Number.isFinite(n))return'—';return Number.isInteger(n)?String(n):String(n)}
+function chkChg(v){if(v==null||v==='')return'';const n=Number(v),s=(n>0?'+':'')+n.toFixed(2)+'%';return `<span class="${n>0?'up':n<0?'dn':''}">${s}</span>`}
+function chkMark(v,good){if(v==null)return'<span class="na">無資料</span>';return good?'<span class="ok">符合</span>':'<span class="ng">未過</span>'}
+function chkCmp(a,b,gt){
+  if(a==null||b==null)return'—';
+  const op=gt?'＞':'≤';
+  return `${chkPx(a)} ${op} ${chkPx(b)}`;
+}
+async function loadChk(){
+  if(CHK&&CHK.rows)return CHK;
+  if(CHK_LOADING)return CHK_LOADING;
+  CHK_LOADING=(async()=>{
+    const urls=[
+      {u:'https://api.github.com/repos/Sukai0503/tw-intraday/contents/reclaim_all.json?ref=data',h:{'Accept':'application/vnd.github.raw'}},
+      {u:'https://raw.githubusercontent.com/Sukai0503/tw-intraday/data/reclaim_all.json?t='+Date.now()},
+      {u:'reclaim_all.json?t='+Date.now()}
+    ];
+    for(const x of urls){
+      try{
+        const r=await fetch(x.u,{cache:'no-store',headers:x.h||{},signal:AbortSignal.timeout(x.u.startsWith('http')?3000:15000)});
+        if(!r.ok)continue;
+        const j=await r.json();
+        if(j&&j.rows){CHK=j;break}
+      }catch(e){}
+    }
+    const el=document.getElementById('chkt');
+    if(el)el.textContent=CHK&&CHK.as_of?`${CHK.as_of} 盤後`:'資料未載入';
+    return CHK;
+  })();
+  try{return await CHK_LOADING}finally{CHK_LOADING=null}
+}
+function chkFind(token){
+  const rows=CHK.rows||{};
+  if(rows[token])return [token];
+  if(/^\d{3,6}$/.test(token))return rows[token]?[token]:[];
+  const hits=[];
+  for(const [c,r] of Object.entries(rows)){
+    if(r.n&&r.n.includes(token))hits.push(c);
+  }
+  return hits;
+}
+function chkItem(code,r){
+  const name=`<a class="stk" data-code="${code}">${code} ${r.n||''}</a>`;
+  const mkt=r.m?`<span class="mut">${r.m}</span>`:'';
+  const g=r.g?`<span class="pill">${r.g}</span>`:'';
+  const stg=r.stg?`<span class="pill stg">${r.stg}</span>`:'';
+  const today=r.r20t?'<span class="mark">今天才站回</span>':'';
+  const lo=r.lo,l6=r.l1106,l10=r.l10,l20=r.l20;
+  const zdDet=`今低 ${chkPx(lo)}  vs  11/6低 ${chkPx(l6)} ／ 近10日低 ${chkPx(l10)} ／ 近20日低 ${chkPx(l20)}`;
+  const a20Det=`收盤 ${chkPx(r.cl)} vs 20MA ${chkPx(r.s20)}${r.d20!=null?`（${r.d20>0?'+':''}${r.d20}%）`:''}`;
+  const a60Det=`收盤 ${chkPx(r.cl)} vs 60MA ${chkPx(r.s60)}${r.d60!=null?`（${r.d60>0?'+':''}${r.d60}%）`:''}`;
+  const r20Det=a20Det+'；近5日至少一日收在當時20MA之下';
+  let keyDet='無關鍵日低點資料';
+  if(r.lkey!=null){
+    const held=r.kh===true?'守住':r.kh===false?'跌破':'—';
+    const kp=r.kp==null?'':`，後續最低距低點 ${r.kp>0?'+':''}${r.kp}%`;
+    keyDet=`11/23 低 ${chkPx(r.lkey)}，其後最低${held}${kp}`;
+  }
+  const nbDet=r.nb?'11/7 起最低均嚴格高於 11/6 低點':'11/7 起曾觸及或跌破 11/6 低點';
+  const row=(lab,mark,det)=>`<div class="chk-rowc"><div>${lab}</div><div>${mark}</div><div class="det">${det}</div></div>`;
+  return `<div class="chk-item"><div class="chk-hd">${name} ${mkt} <span class="px">${chkPx(r.cl)} ${chkChg(r.chg)}</span>${g}${stg}</div>
+<div class="chk-grid">
+${row('止跌',chkMark(r.zd,!!r.zd),zdDet+(r.n20l?'（20日新低）':''))}
+${row('站回 20MA',chkMark(r.r20,!!r.r20),r20Det+today)}
+${row('站上 20MA',chkMark(r.a20,!!r.a20),a20Det)}
+${row('站上 60MA',chkMark(r.a60,!!r.a60),a60Det)}
+${row('11/6 起未跌破',chkMark(r.nb,!!r.nb),nbDet)}
+${row('關鍵日 11/23',r.kh==null?'<span class="na">無資料</span>':chkMark(r.kh,!!r.kh),keyDet)}
+</div></div>`;
+}
+async function renderChk(q){
+  const out=document.getElementById('chkout');if(!out)return;
+  await loadChk();
+  const inp=document.getElementById('chqin');
+  if(q!=null&&inp)inp.value=q;
+  q=(inp&&inp.value||'').trim();
+  CHKQ=q;
+  if(!CHK||!CHK.rows){out.innerHTML='<div class="chk-miss">資料載入失敗，請稍後再試</div>';return}
+  if(!q){out.innerHTML='';return}
+  const tokens=q.split(/[\s,，、;；]+/).map(s=>s.trim()).filter(Boolean);
+  const seen=new Set();const found=[];const miss=[];
+  for(const tok of tokens){
+    const hits=chkFind(tok);
+    if(!hits.length){miss.push(tok);continue}
+    for(const c of hits){if(!seen.has(c)){seen.add(c);found.push(c)}}
+  }
+  const cap=found.length>30?found.slice(0,30):found;
+  let html='';
+  if(miss.length)html+=`<div class="chk-miss">查無此股號：${miss.map(x=>x.replace(/[<>]/g,'')).join('、')}</div>`;
+  html+=cap.map(c=>chkItem(c,CHK.rows[c])).join('');
+  if(found.length>30)html+=`<div class="chk-miss">名稱符合 ${found.length} 檔，僅顯示前 30 檔</div>`;
+  out.innerHTML=html;
+}
+function chkBind(){
+  const go=()=>renderChk();
+  const inp=document.getElementById('chqin');
+  document.getElementById('chkgo')?.addEventListener('click',go);
+  document.getElementById('chkclr')?.addEventListener('click',()=>{if(inp)inp.value='';const o=document.getElementById('chkout');if(o)o.innerHTML='';});
+  inp?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+  inp?.addEventListener('focus',()=>{loadChk()});
+  document.getElementById('chkcard')?.querySelectorAll('.chk-ex button').forEach(b=>b.addEventListener('click',()=>renderChk(b.dataset.q)));
+  document.addEventListener('click',e=>{const a=e.target.closest('#chkcard a.stk');if(!a||!window.StockChart)return;StockChart.open(a.dataset.code)});
+  loadChk();
+}
+chkBind();
+
+
 
 function renderEst(){
   const X=D.est,card=document.getElementById('estcard');
@@ -716,7 +857,7 @@ let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(renderHe
 function showK(code){StockChart.open(code)}
 StockChart.setRowProvider(code=>{const H=curHeat(),r=findS(code);return r?{row:r,date:(H&&H.date)||D.date,groups:H.groups,asof:H.asof}:null});
 
-render();loadArrExtras();loadLow240();loadRef();
+render();loadArrExtras();loadLow240();loadRef();loadChk();
 let HASHED=false;function applyHash(){if(HASHED)return;HASHED=true;(function(){const m=location.hash.match(/z=(\d+)/),k=location.hash.match(/s=(\w+)/);if(D&&D.heat){if(m){HZ=+m[1];renderHeat()}if(k){StockChart.open(k[1],{view:/v=day/.test(location.hash)?'day':'intra'})}}})()}
 if(D)applyHash();
 const API='https://api.github.com/repos/Sukai0503/tw-intraday/contents/data.json?ref=data';
@@ -725,7 +866,7 @@ async function poll(){let ok=false;
   try{const r=await fetch(API,{cache:'no-store',headers:{'Accept':'application/vnd.github.raw'}});if(r.ok){D=await r.json();ok=true}}catch(e){}
   if(!ok){try{const r=await fetch('https://raw.githubusercontent.com/Sukai0503/tw-intraday/data/data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){D=await r.json();ok=true}}catch(e){}}
   if(!ok){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){D=await r.json();ok=true}}catch(e){}}
-  if(ok){applyArrExtras();applyLow240();applyRef();render();applyHash();if(window.assetRefresh)window.assetRefresh();loadArrExtras();loadLow240();loadRef()}
+  if(ok){applyArrExtras();applyLow240();applyRef();render();applyHash();if(window.assetRefresh)window.assetRefresh();loadArrExtras();loadLow240();loadRef();loadChk()}
  }}
 function live(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const m=n.getHours()*60+n.getMinutes();return n.getDay()>0&&n.getDay()<6&&m>=535&&m<=820}
 if(location.protocol.startsWith('http')){poll();setInterval(()=>{if(live()||!D)poll()},60000)}else setTimeout(()=>location.reload(),60000);
