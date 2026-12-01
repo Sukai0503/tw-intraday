@@ -1,59 +1,55 @@
 {
  "DATA": {
-  "trade_date": "2026-11-27",
-  "updated_at": "2026-11-27 21:47（台北時間）",
+  "trade_date": "2026-11-30",
+  "updated_at": "2026-12-01 09:14（台北時間）",
   "taiex": {
    "close": {
-    "v": 39308.08,
-    "as_of": "2026-11-27",
+    "v": 41119.55,
+    "as_of": "2026-11-30",
     "src": "證交所"
    },
-   "pct": 0.4,
-   "vs_year": -0.86,
-   "vs_2y": 23.6,
-   "vs_5y": 68.59,
-   "dd": -21.1,
+   "pct": 4.61,
+   "vs_year": 3.56,
+   "vs_2y": 28.99,
+   "vs_5y": 76.13,
+   "dd": -17.47,
    "ma_dir": [
-    "down",
+    "flat",
     "down",
     "up"
    ]
   },
   "tpex": {
    "close": {
-    "v": 285.77,
-    "as_of": "2026-11-27",
+    "v": 303.09,
+    "as_of": "2026-11-30",
     "src": "櫃買中心"
    },
-   "pct": -1.4,
-   "vs_year": -20.42,
-   "vs_2y": -5.17,
-   "vs_5y": 12.7,
-   "dd": -36.99,
+   "pct": 6.06,
+   "vs_year": -15.64,
+   "vs_2y": 0.34,
+   "vs_5y": 19.39,
+   "dd": -33.17,
    "ma_dir": [
     "down",
     "down",
-    "down"
+    "up"
    ]
   },
   "margin_ex_etf": {
    "twse_latest": {
-    "v": 139.67,
-    "as_of": "2026-11-26",
+    "v": 139.14,
+    "as_of": "2026-11-27",
     "src": "玩股網（扣除ETF）",
     "stale": true
    },
    "tpex_latest": {
     "v": 181.97,
     "as_of": "2026-11-27",
-    "src": "玩股網（扣除ETF）API，11/27 盤後讀取",
-    "stale": false
+    "src": "玩股網（扣除ETF）API，11/27 盤後讀取；11/30 API 回400，沿用11/27",
+    "stale": true
    },
    "series": [
-    [
-     "11/04",
-     143.56
-    ],
     [
      "11/05",
      134.86
@@ -117,6 +113,10 @@
     [
      "11/26",
      139.67
+    ],
+    [
+     "11/27",
+     139.14
     ]
    ],
    "tpex_series": [
@@ -230,44 +230,44 @@
     ]
    ],
    "balance_yi": {
-    "v": 3985.16,
-    "as_of": "2026-11-26",
+    "v": 3952.82,
+    "as_of": "2026-11-27",
     "src": "玩股網（扣除ETF）"
    }
   },
   "aux": {
    "keep_rate": {
-    "v": 168.71,
-    "as_of": "2026-11-27",
+    "v": 178.33,
+    "as_of": "2026-11-30",
     "src": "證交所"
    },
    "below130": {
-    "v": 121,
-    "as_of": "2026-11-27",
+    "v": 95,
+    "as_of": "2026-11-30",
     "src": "證交所"
    },
    "call_accounts": {
-    "v": 14,
-    "as_of": "2026-11-27",
+    "v": 6,
+    "as_of": "2026-11-30",
     "src": "證交所"
    }
   },
   "breadth": {
    "below_year": {
-    "v": 1687,
-    "as_of": "2026-11-27",
+    "v": 1644,
+    "as_of": "2026-11-30",
     "src": "官方收盤自算"
    },
-   "year_n": 1960,
+   "year_n": 1974,
    "below_month": {
-    "v": 1709,
-    "as_of": "2026-11-27",
+    "v": 1548,
+    "as_of": "2026-11-30",
     "src": "官方收盤自算"
    },
-   "month_n": 1960,
+   "month_n": 1974,
    "new_60d_low": {
-    "v": 96,
-    "as_of": "2026-11-27",
+    "v": 55,
+    "as_of": "2026-11-30",
     "src": "官方收盤自算"
    }
   },
@@ -297,125 +297,337 @@
   },
   "foreign": {
    "spot": {
-    "v": -296.28,
-    "as_of": "2026-11-27",
+    "v": 342.55,
+    "as_of": "2026-11-30",
     "src": "證交所 BFI82U"
    },
    "spot_5d": {
-    "v": -2818.02,
-    "as_of": "2026-11-27",
+    "v": -2185.99,
+    "as_of": "2026-11-30",
     "src": "證交所 BFI82U"
    },
    "fut_net_short": {
-    "v": 106275,
-    "as_of": "2026-11-26",
-    "src": "期交所",
-    "stale": true
+    "v": 109983,
+    "as_of": "2026-11-30",
+    "src": "期交所"
    }
   },
   "institutional": {
-   "as_of": "2026-11-27",
+   "as_of": "2026-11-30",
    "stale": false,
    "src": "證交所 BFI82U／櫃買三大法人買賣金額彙總",
    "twse": {
     "foreign": {
-     "d1": -296.28,
-     "d3": -2024.64,
-     "d5": -2818.02,
-     "d20": -11216.35
+     "d1": 342.55,
+     "d3": -445.55,
+     "d5": -2185.99,
+     "d20": -10138.59
     },
     "trust": {
-     "d1": 85.21,
-     "d3": 847.68,
-     "d5": 913.04,
-     "d20": 3176.12
+     "d1": 124.37,
+     "d3": 421.7,
+     "d5": 1069.68,
+     "d20": 2962.33
     },
     "dealer": {
-     "d1": -1.95,
-     "d3": -1.63,
-     "d5": -1001.89,
-     "d20": -4503.87
+     "d1": 69.93,
+     "d3": 196.63,
+     "d5": -741.95,
+     "d20": -4281.06
     },
     "total": {
-     "d1": -213.03,
-     "d3": -1178.59,
-     "d5": -2906.88,
-     "d20": -12544.1
+     "d1": 536.85,
+     "d3": 172.79,
+     "d5": -1858.26,
+     "d20": -11457.33
     }
    },
    "tpex": {
     "foreign": {
-     "d1": -31.49,
-     "d3": -135.34,
-     "d5": -110.54,
-     "d20": 44.44
+     "d1": 72.91,
+     "d3": 6.9,
+     "d5": -146.46,
+     "d20": 127.8
     },
     "trust": {
-     "d1": 30.31,
-     "d3": 91.43,
-     "d5": 38.4,
-     "d20": -87.13
+     "d1": 44.16,
+     "d3": 85.8,
+     "d5": 145.82,
+     "d20": -22.51
     },
     "dealer": {
-     "d1": -13.05,
-     "d3": -30.92,
-     "d5": -25.02,
-     "d20": -134.44
+     "d1": 10.96,
+     "d3": 1.41,
+     "d5": -14.71,
+     "d20": -130.46
     },
     "total": {
-     "d1": -14.23,
-     "d3": -74.83,
-     "d5": -97.16,
-     "d20": -177.13
+     "d1": 128.03,
+     "d3": 94.1,
+     "d5": -15.35,
+     "d20": -25.17
     }
    }
   },
   "vix": {
-   "v": 25.36,
-   "as_of": "2026-11-27",
+   "v": 21.96,
+   "as_of": "2026-11-30",
    "src": "Yahoo"
   },
   "intl": {
-   "sox_vs_year": -15.46,
-   "kospi_vs_year": -20.46,
-   "nikkei_vs_year": -3.05,
-   "as_of": "2026-11-25／11-27"
+   "sox_vs_year": -9.23,
+   "kospi_vs_year": -14.83,
+   "nikkei_vs_year": -1.33,
+   "as_of": "2026-11-30／12-01"
   },
   "top100": {
-   "as_of": "2026-11-27",
+   "as_of": "2026-11-30",
    "twse": {
-    "above_year": 50,
-    "below_5y": 18,
-    "w5y": 8,
-    "below_10y": 11,
+    "above_year": 57,
+    "below_5y": 15,
+    "w5y": 9,
+    "below_10y": 10,
     "w10y": 5
    },
    "tpex": {
-    "above_year": 15,
-    "below_5y": 29,
-    "w5y": 11,
-    "below_10y": 14,
+    "above_year": 16,
+    "below_5y": 27,
+    "w5y": 14,
+    "below_10y": 13,
     "w10y": 13
    }
   },
   "buybacks": {
-   "as_of": "2026-11-27",
-   "coverage_start": "2026-07-20",
+   "as_of": "2026-11-30",
+   "coverage_start": "2026-07-23",
    "hist_lookback_from": "2016",
    "counts": {
-    "d1": 8,
-    "d5": 36,
-    "d20": 72,
-    "mtd": 72
+    "d1": 7,
+    "d5": 32,
+    "d20": 79,
+    "mtd": 79
    },
    "monthly": {
-    "2026-07": 11,
+    "2026-07": 10,
     "2026-08": 28,
     "2026-09": 10,
     "2026-10": 4,
-    "2026-11": 72
+    "2026-11": 79
    },
    "list": [
+    {
+     "date": "2026-11-30",
+     "market": "上櫃",
+     "code": "8932",
+     "name": "智通*",
+     "lots": 824,
+     "pct": 0.19,
+     "issued_total": 426013152.0,
+     "issued_lots": 426013,
+     "price": "34～100",
+     "purpose": "轉讓員工",
+     "done": false,
+     "hist_exec_avg": 70.3,
+     "hist_exec_count": 2,
+     "hist_exec_recent": [
+      {
+       "date": "2025-11-26",
+       "planned_lots": 1200,
+       "actual_lots": 775,
+       "exec_pct": 64.6
+      },
+      {
+       "date": "2025-04-18",
+       "planned_lots": 1500,
+       "actual_lots": 1141,
+       "exec_pct": 76.1
+      }
+     ],
+     "hist_lookback_from": "2016"
+    },
+    {
+     "date": "2026-11-30",
+     "market": "上櫃",
+     "code": "6570",
+     "name": "維田",
+     "lots": 500,
+     "pct": 1.35,
+     "issued_total": 37119170.0,
+     "issued_lots": 37119,
+     "price": "35～50",
+     "purpose": "轉讓員工",
+     "done": false,
+     "hist_exec_avg": null,
+     "hist_exec_count": 0,
+     "hist_exec_recent": [],
+     "hist_lookback_from": "2016"
+    },
+    {
+     "date": "2026-11-30",
+     "market": "上櫃",
+     "code": "4114",
+     "name": "健喬",
+     "lots": 3000,
+     "pct": 0.54,
+     "issued_total": 550886688.0,
+     "issued_lots": 550887,
+     "price": "20～40",
+     "purpose": "轉讓員工",
+     "done": false,
+     "hist_exec_avg": 89.6,
+     "hist_exec_count": 7,
+     "hist_exec_recent": [
+      {
+       "date": "2026-06-26",
+       "planned_lots": 3000,
+       "actual_lots": 2935,
+       "exec_pct": 97.8
+      },
+      {
+       "date": "2025-12-30",
+       "planned_lots": 3000,
+       "actual_lots": 3000,
+       "exec_pct": 100.0
+      },
+      {
+       "date": "2022-03-29",
+       "planned_lots": 4000,
+       "actual_lots": 4000,
+       "exec_pct": 100.0
+      },
+      {
+       "date": "2021-02-22",
+       "planned_lots": 2000,
+       "actual_lots": 2000,
+       "exec_pct": 100.0
+      },
+      {
+       "date": "2019-08-12",
+       "planned_lots": 6000,
+       "actual_lots": 6000,
+       "exec_pct": 100.0
+      }
+     ],
+     "hist_lookback_from": "2016"
+    },
+    {
+     "date": "2026-11-30",
+     "market": "上櫃",
+     "code": "3490",
+     "name": "單井",
+     "lots": 2000,
+     "pct": 3.64,
+     "issued_total": 55006435.0,
+     "issued_lots": 55006,
+     "price": "20～50",
+     "purpose": "維護信用",
+     "done": false,
+     "hist_exec_avg": 96.7,
+     "hist_exec_count": 3,
+     "hist_exec_recent": [
+      {
+       "date": "2022-08-31",
+       "planned_lots": 2000,
+       "actual_lots": 2000,
+       "exec_pct": 100.0
+      },
+      {
+       "date": "2018-10-03",
+       "planned_lots": 1500,
+       "actual_lots": 1350,
+       "exec_pct": 90.0
+      },
+      {
+       "date": "2016-04-13",
+       "planned_lots": 4000,
+       "actual_lots": 4000,
+       "exec_pct": 100.0
+      }
+     ],
+     "hist_lookback_from": "2016"
+    },
+    {
+     "date": "2026-11-30",
+     "market": "上市",
+     "code": "2351",
+     "name": "順德",
+     "lots": 1000,
+     "pct": 0.52,
+     "issued_total": 193734061.0,
+     "issued_lots": 193734,
+     "price": "100～150",
+     "purpose": "維護信用",
+     "done": false,
+     "hist_exec_avg": null,
+     "hist_exec_count": 0,
+     "hist_exec_recent": [],
+     "hist_lookback_from": "2016"
+    },
+    {
+     "date": "2026-11-30",
+     "market": "上市",
+     "code": "2023",
+     "name": "燁輝",
+     "lots": 15000,
+     "pct": 0.83,
+     "issued_total": 1797102214.0,
+     "issued_lots": 1797102,
+     "price": "13～15.5",
+     "purpose": "維護信用",
+     "done": false,
+     "hist_exec_avg": 72.6,
+     "hist_exec_count": 19,
+     "hist_exec_recent": [
+      {
+       "date": "2026-09-29",
+       "planned_lots": 15000,
+       "actual_lots": 11415,
+       "exec_pct": 76.1
+      },
+      {
+       "date": "2026-07-27",
+       "planned_lots": 15000,
+       "actual_lots": 7840,
+       "exec_pct": 52.3
+      },
+      {
+       "date": "2026-05-26",
+       "planned_lots": 20000,
+       "actual_lots": 16298,
+       "exec_pct": 81.5
+      },
+      {
+       "date": "2026-04-23",
+       "planned_lots": 20000,
+       "actual_lots": 20000,
+       "exec_pct": 100.0
+      },
+      {
+       "date": "2026-03-05",
+       "planned_lots": 20000,
+       "actual_lots": 20000,
+       "exec_pct": 100.0
+      }
+     ],
+     "hist_lookback_from": "2016"
+    },
+    {
+     "date": "2026-11-30",
+     "market": "上市",
+     "code": "1623",
+     "name": "大東電",
+     "lots": 1500,
+     "pct": 2.27,
+     "issued_total": 66000000.0,
+     "issued_lots": 66000,
+     "price": "130～237",
+     "purpose": "轉讓員工",
+     "done": false,
+     "hist_exec_avg": null,
+     "hist_exec_count": 0,
+     "hist_exec_recent": [],
+     "hist_lookback_from": "2016"
+    },
     {
      "date": "2026-11-27",
      "market": "上櫃",
@@ -885,9 +1097,9 @@
      "code": "5464",
      "name": "霖宏",
      "lots": 400,
-     "pct": 0.56,
-     "issued_total": 71071490.0,
-     "issued_lots": 71071,
+     "pct": 0.52,
+     "issued_total": 77176264.0,
+     "issued_lots": 77176,
      "price": "23～68",
      "purpose": "轉讓員工",
      "done": false,
@@ -1033,8 +1245,8 @@
      "name": "鈺創",
      "lots": 5000,
      "pct": 1.52,
-     "issued_total": 328636781.0,
-     "issued_lots": 328637,
+     "issued_total": 329020781.0,
+     "issued_lots": 329021,
      "price": "61～146",
      "purpose": "轉讓員工",
      "done": false,
@@ -1570,9 +1782,9 @@
      "code": "7689",
      "name": "大鵬科CLMX",
      "lots": 2000,
-     "pct": 3.42,
-     "issued_total": 58507250.0,
-     "issued_lots": 58507,
+     "pct": 3.39,
+     "issued_total": 58969450.0,
+     "issued_lots": 58969,
      "price": "68～182",
      "purpose": "轉讓員工",
      "done": false,
@@ -2312,8 +2524,8 @@
      "name": "華晶科",
      "lots": 8000,
      "pct": 2.6,
-     "issued_total": 307668025.0,
-     "issued_lots": 307668,
+     "issued_total": 307614525.0,
+     "issued_lots": 307615,
      "price": "30～38",
      "purpose": "轉讓員工",
      "done": false,
@@ -2562,25 +2774,27 @@
    ]
   },
   "no_watch_streak": {
-   "current": 30,
-   "prev_record": 11,
-   "record": 18,
-   "since": "2026-10-15"
+   "current": 0,
+   "prev_record": 18,
+   "record": 30,
+   "since": "2026-10-15",
+   "ended_on": "2026-11-30",
+   "ended_length": 30
   },
   "action": {
-   "as_of": "2026-11-27",
-   "stage": "非常態（亮3格：壓力、情緒、外部；位置部分亮——加權年線下0.86%、櫃買兩年線下5.17%；水溫未亮，加權10月線仍向上。壓力格：上市扣除ETF維持率139.67%（11/26），仍差一點回到140%）",
-   "side": "下週一（11/30）右側仍停手（連30日無觀察類股、量縮）；左側不動，第二批仍等 VIX 收在45以上",
-   "size": "持股不動：右側不追、不攤平；左側已做第一批就不動；不用融資",
-   "money": "只用有效的錢（閒置現金），禁止融資；定期定額加權×2（年線下0.86%，站回年線39,648並守住改回×1）、櫃買標的×5（兩年線下5.17%）",
-   "text": "下週一（11/30）：右側停手。今天加權+0.40%靠半導體撐，但櫃買-1.40%、下跌家數多於上漲，上市成交只剩6,947億（5/29高峰的36.2%），量縮，不是課程4-1／4-3的帶量突破；觀察類股連續30日沒有（11/26、11/27連兩天完全沒有，本月第10次）。現在只做準備：看網站「率先止跌、站回均線」名單（今天止跌又站回20日線13檔、其中4檔也站上60日線），等出現觀察類股、且帶量突破箱型上緣或站回均線，才恢復小量試單。左側指數：不動。第一批先前已觸發；第二批仍差 VIX 收在45以上（最近正式收盤26.96）；第三批更遠（VIX>50、加權靠近兩年線31,803）。部位不動、不融資。盯盤：①加權年線39,648：站上並守住，定期定額改回×1；守不住維持×2。②上市扣除ETF維持率140%：回到140%以上壓力格可熄；跌破130%且下跌速度加快，才準備左側下一批，140%不是進場點。③觀察類股＋量：出現觀察類股且帶量才恢復右側試單；櫃買若跌破11/20低點263附近，代表下跌速度再加快，維持停手。",
+   "as_of": "2026-11-30",
+   "stage": "非常態（壓力、外部仍亮；位置改善——加權年線上3.56%、櫃買兩年線上0.34%；情緒轉弱：上市上漲796／下跌237、觀察類股重現。水溫未亮，加權10月線仍向上。壓力格：上市扣除ETF維持率139.14%（11/27），11/30尚未公布，仍低於140%。本則已補公開來源）",
+   "side": "明天（12/1）右側可開始觀察、尚未恢復基本部位；出現觀察類股後，若名單延續且帶量站穩，才小量試單，不追今天漲停。左側不動，第二批仍等 VIX 正式收盤45以上",
+   "size": "持股先不動：右側不追、不攤平；左側已做第一批就不動；不用融資",
+   "money": "只用有效的錢（閒置現金），禁止融資；定期定額加權維持×2（已站年線39,706，仍在季線45,053下8.73%，站回季線且同時在年線之上才改回×1）；櫃買剛站上兩年線302.06（+0.34%），仍在年線下15.64%，若守住兩年線可由×5改為×2",
+   "text": "明天（12/1）：右側可把今天重新出現的觀察類股列入觀察，但不要因為關鍵日、大漲和三大法人轉買就追漲停、放大部位。連續30日無觀察類股在今天結束，停手條件開始轉鬆，還沒到恢復基本部位；若名單延續、個股沒有立刻回吐、量價仍像「第一根帶量之後」，再小量試單。左側不動。第一批先前已觸發；第二批仍差 VIX 正式收盤45以上（最近已確認收盤26.96為11/25；今晚正式收盤未取得）。加權雖已站回年線，仍要站回季線且同時在年線之上才回到常態×1；櫃買今天才剛越過兩年線0.34%，先看是否站穩再把定額由×5改為×2。部位不動、不融資。盯盤：①加權季線45,053：站上且仍在年線之上，定期定額改回×1；守不住年線39,706，維持×2。②上市扣除ETF維持率140%：11/27為139.14%，11/30玩股網尚未公布；回到140%以上壓力格可熄；跌破130%且下跌加快，才準備左側下一批，140%不是進場點。③觀察類股＋量：名單延續且帶量站穩，才恢復右側小量試單；櫃買若再跌破兩年線302或11/20低點263附近，定額回到×5、右側觀望。本則已用嗨投資、期交所、公開資訊觀測站、櫃買中心補上部分原本缺的證交所數字；扣除ETF維持率11/30與追繳戶仍缺。",
    "disclaimer": "依課程、文章與 Podcast 規則推論，非 Wade 本人針對今日盤勢的發言，不構成投資建議",
    "rules_updated": "2026-11-22（納入 EP356，並保留 EP345–355 與 11/12 得來速既有規則）"
   },
   "ma_arrangement": {
    "title": "多空頭排列比例",
-   "as_of": "2026-11-27",
-   "updated": "2026-11-27T21:47:21+08:00",
+   "as_of": "2026-11-30",
+   "updated": "2026-12-01T09:14:18+08:00",
    "unit": "%",
    "definition": {
     "short": [
@@ -2602,74 +2816,1127 @@
     "all": {
      "name": "上市櫃",
      "short_bull": {
-      "n": 75,
+      "n": 114,
       "universe": 1985,
-      "pct": 3.78
+      "pct": 5.74
      },
      "short_bear": {
-      "n": 1610,
+      "n": 1096,
       "universe": 1985,
-      "pct": 81.11
+      "pct": 55.21
      },
      "long_bull": {
-      "n": 75,
+      "n": 74,
       "universe": 1982,
-      "pct": 3.78
+      "pct": 3.73
      },
      "long_bear": {
-      "n": 1691,
+      "n": 1690,
       "universe": 1982,
-      "pct": 85.32
+      "pct": 85.27
      }
     },
     "twse": {
      "name": "上市",
      "short_bull": {
-      "n": 34,
+      "n": 56,
       "universe": 1091,
-      "pct": 3.12
+      "pct": 5.13
      },
      "short_bear": {
-      "n": 904,
+      "n": 588,
       "universe": 1091,
-      "pct": 82.86
+      "pct": 53.9
      },
      "long_bull": {
-      "n": 35,
+      "n": 36,
       "universe": 1090,
-      "pct": 3.21
+      "pct": 3.3
      },
      "long_bear": {
-      "n": 944,
+      "n": 949,
       "universe": 1090,
-      "pct": 86.61
+      "pct": 87.06
      }
     },
     "tpex": {
      "name": "上櫃",
      "short_bull": {
-      "n": 41,
+      "n": 58,
       "universe": 894,
-      "pct": 4.59
+      "pct": 6.49
      },
      "short_bear": {
-      "n": 706,
+      "n": 508,
       "universe": 894,
-      "pct": 78.97
+      "pct": 56.82
      },
      "long_bull": {
-      "n": 40,
+      "n": 38,
       "universe": 892,
-      "pct": 4.48
+      "pct": 4.26
      },
      "long_bear": {
-      "n": 747,
+      "n": 741,
       "universe": 892,
-      "pct": 83.74
+      "pct": 83.07
      }
     }
    },
    "history": [
+    {
+     "date": "2026-09-01",
+     "all": {
+      "short_bull": 37.05,
+      "short_bear": 23.27,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1981,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 38.02,
+      "short_bear": 21.85,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1089,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 35.87,
+      "short_bear": 25.0,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-02",
+     "all": {
+      "short_bull": 34.58,
+      "short_bear": 27.16,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1981,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 34.44,
+      "short_bear": 26.17,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1089,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 34.75,
+      "short_bear": 28.36,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-03",
+     "all": {
+      "short_bull": 30.39,
+      "short_bear": 33.57,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1981,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 29.84,
+      "short_bear": 32.32,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1089,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 31.05,
+      "short_bear": 35.09,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-04",
+     "all": {
+      "short_bull": 29.33,
+      "short_bear": 38.57,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1981,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 28.83,
+      "short_bear": 38.11,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1089,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 29.93,
+      "short_bear": 39.13,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-07",
+     "all": {
+      "short_bull": 29.03,
+      "short_bear": 40.18,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1981,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 29.57,
+      "short_bear": 39.21,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1089,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 28.36,
+      "short_bear": 41.37,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-08",
+     "all": {
+      "short_bull": 24.77,
+      "short_bear": 43.79,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 25.5,
+      "short_bear": 43.12,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 23.88,
+      "short_bear": 44.62,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-09",
+     "all": {
+      "short_bull": 22.0,
+      "short_bear": 44.35,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 22.94,
+      "short_bear": 43.67,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 20.85,
+      "short_bear": 45.18,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-10",
+     "all": {
+      "short_bull": 23.16,
+      "short_bear": 43.64,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 25.6,
+      "short_bear": 42.48,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 20.18,
+      "short_bear": 45.07,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-11",
+     "all": {
+      "short_bull": 20.48,
+      "short_bear": 47.73,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 22.02,
+      "short_bear": 46.51,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 18.61,
+      "short_bear": 49.22,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-14",
+     "all": {
+      "short_bull": 17.81,
+      "short_bear": 51.51,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 18.72,
+      "short_bear": 50.73,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 16.7,
+      "short_bear": 52.47,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-15",
+     "all": {
+      "short_bull": 16.09,
+      "short_bear": 58.17,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 16.42,
+      "short_bear": 58.99,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 15.7,
+      "short_bear": 57.17,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "all": {
+      "short_bull": 14.38,
+      "short_bear": 61.45,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 13.49,
+      "short_bear": 63.76,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 15.47,
+      "short_bear": 58.63,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-17",
+     "all": {
+      "short_bull": 14.23,
+      "short_bear": 61.71,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 13.49,
+      "short_bear": 63.49,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 15.13,
+      "short_bear": 59.53,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-18",
+     "all": {
+      "short_bull": 17.36,
+      "short_bear": 55.9,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 16.51,
+      "short_bear": 57.34,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 18.39,
+      "short_bear": 54.15,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-21",
+     "all": {
+      "short_bull": 20.43,
+      "short_bear": 45.76,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 20.28,
+      "short_bear": 47.06,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 20.63,
+      "short_bear": 44.17,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-22",
+     "all": {
+      "short_bull": 23.76,
+      "short_bear": 32.14,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 24.22,
+      "short_bear": 31.56,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 23.21,
+      "short_bear": 32.85,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-23",
+     "all": {
+      "short_bull": 26.14,
+      "short_bear": 23.51,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 26.42,
+      "short_bear": 22.29,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 25.78,
+      "short_bear": 25.0,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-24",
+     "all": {
+      "short_bull": 28.05,
+      "short_bear": 20.74,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 27.8,
+      "short_bear": 19.27,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 28.36,
+      "short_bear": 22.53,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-29",
+     "all": {
+      "short_bull": 29.87,
+      "short_bear": 25.48,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 28.53,
+      "short_bear": 25.69,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 31.5,
+      "short_bear": 25.22,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "all": {
+      "short_bull": 33.1,
+      "short_bear": 28.86,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 31.47,
+      "short_bear": 30.28,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 35.09,
+      "short_bear": 27.13,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-01",
+     "all": {
+      "short_bull": 37.34,
+      "short_bear": 29.82,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1982,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 34.68,
+      "short_bear": 31.93,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 40.58,
+      "short_bear": 27.24,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 892,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-02",
+     "all": {
+      "short_bull": 39.33,
+      "short_bear": 28.85,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1983,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 37.52,
+      "short_bear": 31.56,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 41.55,
+      "short_bear": 25.53,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 893,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-05",
+     "all": {
+      "short_bull": 39.74,
+      "short_bear": 28.09,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1983,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 37.16,
+      "short_bear": 31.19,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 42.89,
+      "short_bear": 24.3,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 893,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-06",
+     "all": {
+      "short_bull": 41.94,
+      "short_bear": 27.17,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 40.64,
+      "short_bear": 29.27,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 43.51,
+      "short_bear": 24.61,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-07",
+     "all": {
+      "short_bull": 42.34,
+      "short_bear": 28.33,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 41.47,
+      "short_bear": 30.92,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 43.4,
+      "short_bear": 25.17,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-08",
+     "all": {
+      "short_bull": 41.99,
+      "short_bear": 28.63,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 41.01,
+      "short_bear": 30.09,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 43.18,
+      "short_bear": 26.85,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-12",
+     "all": {
+      "short_bull": 39.92,
+      "short_bear": 27.17,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 39.82,
+      "short_bear": 26.79,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 40.04,
+      "short_bear": 27.63,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-13",
+     "all": {
+      "short_bull": 37.4,
+      "short_bear": 27.12,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 38.81,
+      "short_bear": 25.87,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 35.68,
+      "short_bear": 28.64,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-14",
+     "all": {
+      "short_bull": 37.3,
+      "short_bear": 27.22,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 40.18,
+      "short_bear": 24.5,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 33.78,
+      "short_bear": 30.54,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-15",
+     "all": {
+      "short_bull": 32.61,
+      "short_bear": 30.34,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 36.88,
+      "short_bear": 26.06,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 27.4,
+      "short_bear": 35.57,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-16",
+     "all": {
+      "short_bull": 30.49,
+      "short_bear": 33.17,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 35.05,
+      "short_bear": 27.43,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 24.94,
+      "short_bear": 40.16,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-19",
+     "all": {
+      "short_bull": 25.91,
+      "short_bear": 39.26,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 29.82,
+      "short_bear": 33.49,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 21.14,
+      "short_bear": 46.31,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-20",
+     "all": {
+      "short_bull": 23.79,
+      "short_bear": 43.55,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 27.43,
+      "short_bear": 38.62,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 19.35,
+      "short_bear": 49.55,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-21",
+     "all": {
+      "short_bull": 18.95,
+      "short_bear": 47.88,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 21.74,
+      "short_bear": 43.49,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 15.55,
+      "short_bear": 53.24,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-22",
+     "all": {
+      "short_bull": 17.09,
+      "short_bear": 50.6,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 18.53,
+      "short_bear": 46.33,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 15.32,
+      "short_bear": 55.82,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-27",
+     "all": {
+      "short_bull": 14.26,
+      "short_bear": 54.94,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 14.86,
+      "short_bear": 50.92,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 13.53,
+      "short_bear": 59.84,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-28",
+     "all": {
+      "short_bull": 14.31,
+      "short_bear": 55.75,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 15.05,
+      "short_bear": 52.29,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 13.42,
+      "short_bear": 59.96,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-29",
+     "all": {
+      "short_bull": 13.86,
+      "short_bear": 56.85,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 14.86,
+      "short_bear": 53.76,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 12.64,
+      "short_bear": 60.63,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
+    {
+     "date": "2026-10-30",
+     "all": {
+      "short_bull": 13.56,
+      "short_bear": 62.95,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1984,
+      "long_n": 0
+     },
+     "twse": {
+      "short_bull": 14.95,
+      "short_bear": 61.19,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 1090,
+      "long_n": 0
+     },
+     "tpex": {
+      "short_bull": 11.86,
+      "short_bear": 65.1,
+      "long_bull": null,
+      "long_bear": null,
+      "short_n": 894,
+      "long_n": 0
+     }
+    },
     {
      "date": "2026-11-02",
      "all": {
@@ -3209,22 +4476,38 @@
       "short_n": 894,
       "long_n": 892
      }
+    },
+    {
+     "date": "2026-11-30",
+     "all": {
+      "short_bull": 5.74,
+      "short_bear": 55.21,
+      "long_bull": 3.73,
+      "long_bear": 85.27,
+      "short_n": 1985,
+      "long_n": 1982
+     },
+     "twse": {
+      "short_bull": 5.13,
+      "short_bear": 53.9,
+      "long_bull": 3.3,
+      "long_bear": 87.06,
+      "short_n": 1091,
+      "long_n": 1090
+     },
+     "tpex": {
+      "short_bull": 6.49,
+      "short_bear": 56.82,
+      "long_bull": 4.26,
+      "long_bear": 83.07,
+      "short_n": 894,
+      "long_n": 892
+     }
     }
    ]
   },
   "ma_cycle": {
    "taiex": [
-    {
-     "date": "2026-11-16",
-     "close": 41040.08,
-     "ma5": 42955.23,
-     "ma20": 44337.91,
-     "ma60": 46134.9,
-     "ma20_slope": -296.49,
-     "order": "60MA>20MA>5MA",
-     "stage": 4,
-     "desc": "空頭排列，下跌段"
-    },
     {
      "date": "2026-11-17",
      "close": 40092.11,
@@ -3323,20 +4606,20 @@
      "order": "60MA>20MA>5MA",
      "stage": 4,
      "desc": "空頭排列，下跌段"
-    }
-   ],
-   "tpex": [
+    },
     {
-     "date": "2026-11-16",
-     "close": 319.12,
-     "ma5": 334.87,
-     "ma20": 358.54,
-     "ma60": 390.72,
-     "ma20_slope": -3.89,
+     "date": "2026-11-30",
+     "close": 41119.55,
+     "ma5": 39579.44,
+     "ma20": 40671.35,
+     "ma60": 45052.75,
+     "ma20_slope": -190.03,
      "order": "60MA>20MA>5MA",
      "stage": 4,
      "desc": "空頭排列，下跌段"
-    },
+    }
+   ],
+   "tpex": [
     {
      "date": "2026-11-17",
      "close": 306.61,
@@ -3435,36 +4718,47 @@
      "order": "60MA>20MA>5MA",
      "stage": 4,
      "desc": "空頭排列，下跌段"
+    },
+    {
+     "date": "2026-11-30",
+     "close": 303.09,
+     "ma5": 289.58,
+     "ma20": 309.62,
+     "ma60": 373.27,
+     "ma20_slope": -3.31,
+     "order": "60MA>20MA>5MA",
+     "stage": 4,
+     "desc": "空頭排列，下跌段"
     }
    ],
    "note": {
-    "taiex": "仍是第四階段空頭排列（60>20>5）。收盤39,308在5MA上約+1.5%，5MA回升到38,718（昨38,063），與20MA差距再收斂到約-5.2%（昨約-7.5%）；20MA下彎續放緩（-295點/日，昨-361）。收盤在20MA下約3.8%、60MA下約12.9%。要等5MA越過20MA、20MA走平才進第五階段，差距縮小中但還沒到。",
-    "tpex": "仍是第四階段空頭排列；今天收285.77（-1.40%），5MA仍回升到283.14（昨278.65），與20MA差距收斂到約-9.5%（昨約-12.1%）；20MA下彎放緩（-4.22，昨-4.88）。仍在20MA下約8.7%、60MA下約23.8%，離第五階段還遠，且比加權弱。"
+    "taiex": "仍是第四階段空頭排列（60>20>5）。收盤41,119.55站上20MA（月線40,671，約+1.10%），5MA升到39,579（昨38,718），與20MA差距收到約-2.68%（昨約-5.2%）；20MA下彎再放緩（-190點/日，昨-295）。仍在60MA（季線45,053）下約8.73%。要等5MA越過20MA、20MA走平才進第五階段。年線39,706，收盤在年線上3.56%。",
+    "tpex": "仍是第四階段空頭排列。收盤303.09（+6.06%），5MA升到289.58（昨283.14），與20MA差距收到約-6.47%（昨約-9.5%）；20MA下彎放緩（-3.31，昨-4.22）。仍在20MA下約2.11%、60MA下約18.80%。剛站上兩年線302.06（+0.34%），仍在年線359.27下15.64%，離第五階段還遠。"
    }
   },
   "reclaim": {
-   "as_of": "2026-11-27",
+   "as_of": "2026-11-30",
    "as_of_time": null,
-   "updated_at": "2026-11-27 21:47:36",
+   "updated_at": "2026-12-01 09:14:52",
    "px_source": "官方收盤（證交所 STOCK_DAY_ALL、櫃買每日收盤）",
    "px_source_short": "官方收盤",
    "official": true,
    "universe_n": 137,
    "counts": {
-    "above_20ma": 13,
+    "above_20ma": 41,
     "above_60ma": 6,
-    "zhide": 44,
-    "reclaimed_20ma": 13,
-    "zhide_and_reclaim20": 13,
+    "zhide": 65,
+    "reclaimed_20ma": 39,
+    "zhide_and_reclaim20": 38,
     "also_above_60": 4,
     "new_20d_low": 1,
     "never_broke_1106": 8,
-    "reclaimed_20ma_today": 0,
-    "key_held": 129,
-    "key_broke": 8,
+    "reclaimed_20ma_today": 26,
+    "key_held": 127,
+    "key_broke": 10,
     "key_unknown": 0,
-    "key_held_list": 13,
-    "key_broke_list": 0
+    "key_held_list": 37,
+    "key_broke_list": 1
    },
    "list": [
     {
@@ -3473,12 +4767,12 @@
      "groups": [
       "低軌衛星"
      ],
-     "px": 1480.0,
-     "chg_pct": 7.25,
-     "low": 1420.0,
+     "px": 1625.0,
+     "chg_pct": 9.8,
+     "low": 1490.0,
      "vol": null,
-     "vs20": 12.36,
-     "vs60": 4.82,
+     "vs20": 22.32,
+     "vs60": 14.96,
      "above_20": true,
      "above_60": true,
      "above_5": true,
@@ -3487,81 +4781,17 @@
      "new_20d_low": false,
      "reclaimed_20": true,
      "reclaimed_20_today": false,
-     "reclaimed_60_today": true,
+     "reclaimed_60_today": false,
      "never_broke_1106": true,
      "key_low": 1105.0,
      "key_post_low": 1250.0,
      "key_held": true,
-     "key_vs_close": 33.94,
+     "key_vs_close": 47.06,
      "key_vs_post": 13.12,
-     "stage": 4,
-     "stage_desc": "空頭排列，下跌段",
-     "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": null
-    },
-    {
-     "code": "2355",
-     "name": "敬鵬",
-     "groups": [
-      "低軌衛星"
-     ],
-     "px": 60.2,
-     "chg_pct": 9.85,
-     "low": 57.3,
-     "vol": 35945.434,
-     "vs20": 10.99,
-     "vs60": 24.52,
-     "above_20": true,
-     "above_60": true,
-     "above_5": true,
-     "above_240": true,
-     "zhide": true,
-     "new_20d_low": false,
-     "reclaimed_20": true,
-     "reclaimed_20_today": false,
-     "reclaimed_60_today": false,
-     "never_broke_1106": true,
-     "key_low": 50.1,
-     "key_post_low": 53.1,
-     "key_held": true,
-     "key_vs_close": 20.16,
-     "key_vs_post": 5.99,
-     "stage": 1,
-     "stage_desc": "多頭排列，穩定上漲",
-     "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 1.22
-    },
-    {
-     "code": "3661",
-     "name": "世芯-KY",
-     "groups": [
-      "ASIC"
-     ],
-     "px": 3735.0,
-     "chg_pct": 3.61,
-     "low": 3695.0,
-     "vol": 3443.706,
-     "vs20": 7.23,
-     "vs60": 0.64,
-     "above_20": true,
-     "above_60": true,
-     "above_5": true,
-     "above_240": true,
-     "zhide": true,
-     "new_20d_low": false,
-     "reclaimed_20": true,
-     "reclaimed_20_today": false,
-     "reclaimed_60_today": false,
-     "never_broke_1106": true,
-     "key_low": 3210.0,
-     "key_post_low": 3530.0,
-     "key_held": true,
-     "key_vs_close": 16.36,
-     "key_vs_post": 9.97,
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.09
+     "vol_ratio": null
     },
     {
      "code": "2618",
@@ -3569,12 +4799,12 @@
      "groups": [
       "航運"
      ],
-     "px": 46.05,
-     "chg_pct": 0.77,
-     "low": 45.45,
-     "vol": 26232.946,
-     "vs20": 0.96,
-     "vs60": 6.11,
+     "px": 49.95,
+     "chg_pct": 9.9,
+     "low": 45.9,
+     "vol": 111623.007,
+     "vs20": 9.19,
+     "vs60": 14.95,
      "above_20": true,
      "above_60": true,
      "above_5": true,
@@ -3582,18 +4812,82 @@
      "zhide": true,
      "new_20d_low": false,
      "reclaimed_20": true,
-     "reclaimed_20_today": false,
+     "reclaimed_20_today": true,
      "reclaimed_60_today": false,
      "never_broke_1106": true,
      "key_low": 43.3,
-     "key_post_low": 44.65,
+     "key_post_low": 43.85,
      "key_held": true,
-     "key_vs_close": 6.35,
-     "key_vs_post": 3.12,
+     "key_vs_close": 15.36,
+     "key_vs_post": 1.27,
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 0.75
+     "vol_ratio": 3.05
+    },
+    {
+     "code": "2610",
+     "name": "華航",
+     "groups": [
+      "航運"
+     ],
+     "px": 22.85,
+     "chg_pct": 5.79,
+     "low": 21.75,
+     "vol": 54002.364,
+     "vs20": 3.8,
+     "vs60": 9.27,
+     "above_20": true,
+     "above_60": true,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": true,
+     "key_low": 20.95,
+     "key_post_low": 21.05,
+     "key_held": true,
+     "key_vs_close": 9.07,
+     "key_vs_post": 0.48,
+     "stage": 2,
+     "stage_desc": "短期停頓（整理）",
+     "ma_order": "20MA>5MA>60MA",
+     "vol_ratio": 1.09
+    },
+    {
+     "code": "2603",
+     "name": "長榮",
+     "groups": [
+      "航運"
+     ],
+     "px": 254.5,
+     "chg_pct": 2.21,
+     "low": 248.0,
+     "vol": 39518.097,
+     "vs20": 0.2,
+     "vs60": 2.47,
+     "above_20": true,
+     "above_60": true,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 230.0,
+     "key_post_low": 240.0,
+     "key_held": true,
+     "key_vs_close": 10.65,
+     "key_vs_post": 4.35,
+     "stage": 2,
+     "stage_desc": "短期停頓（整理）",
+     "ma_order": "20MA>5MA>60MA",
+     "vol_ratio": 2.5
     },
     {
      "code": "3665",
@@ -3602,12 +4896,12 @@
       "電源/零組件",
       "連接器/線材"
      ],
-     "px": 1790.0,
-     "chg_pct": 9.82,
-     "low": 1695.0,
-     "vol": 4006.029,
-     "vs20": 17.98,
-     "vs60": -7.22,
+     "px": 1825.0,
+     "chg_pct": 8.63,
+     "low": 1725.0,
+     "vol": 4492.009,
+     "vs20": 20.07,
+     "vs60": -5.0,
      "above_20": true,
      "above_60": false,
      "above_5": true,
@@ -3621,12 +4915,142 @@
      "key_low": 1240.0,
      "key_post_low": 1540.0,
      "key_held": true,
-     "key_vs_close": 44.35,
+     "key_vs_close": 47.18,
      "key_vs_post": 24.19,
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.0
+     "vol_ratio": 1.11
+    },
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "groups": [
+      "低軌衛星",
+      "網通"
+     ],
+     "px": 216.0,
+     "chg_pct": 7.46,
+     "low": 204.0,
+     "vol": 42947.376,
+     "vs20": 14.06,
+     "vs60": -2.53,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": false,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 160.0,
+     "key_post_low": 175.5,
+     "key_held": true,
+     "key_vs_close": 35.0,
+     "key_vs_post": 9.69,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 3.28
+    },
+    {
+     "code": "2313",
+     "name": "華通",
+     "groups": [
+      "PCB",
+      "低軌衛星"
+     ],
+     "px": 202.5,
+     "chg_pct": 9.76,
+     "low": 191.0,
+     "vol": 27706.387,
+     "vs20": 13.6,
+     "vs60": -5.49,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": false,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": false,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 139.5,
+     "key_post_low": 153.0,
+     "key_held": true,
+     "key_vs_close": 45.16,
+     "key_vs_post": 9.68,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 0.86
+    },
+    {
+     "code": "3017",
+     "name": "奇鋐",
+     "groups": [
+      "散熱"
+     ],
+     "px": 3020.0,
+     "chg_pct": 7.66,
+     "low": 2870.0,
+     "vol": 5213.196,
+     "vs20": 12.77,
+     "vs60": -3.23,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": false,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 2005.0,
+     "key_post_low": 2360.0,
+     "key_held": true,
+     "key_vs_close": 50.62,
+     "key_vs_post": 17.71,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.38
+    },
+    {
+     "code": "2368",
+     "name": "金像電",
+     "groups": [
+      "PCB"
+     ],
+     "px": 1020.0,
+     "chg_pct": 9.8,
+     "low": 952.0,
+     "vol": 14277.018,
+     "vs20": 11.98,
+     "vs60": -3.2,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": false,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 657.0,
+     "key_post_low": 827.0,
+     "key_held": true,
+     "key_vs_close": 55.25,
+     "key_vs_post": 25.88,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.3
     },
     {
      "code": "2345",
@@ -3635,11 +5059,11 @@
       "網通"
      ],
      "px": 1620.0,
-     "chg_pct": 9.83,
-     "low": 1545.0,
-     "vol": 5534.554,
-     "vs20": 11.44,
-     "vs60": -8.98,
+     "chg_pct": 4.18,
+     "low": 1580.0,
+     "vol": 9358.586,
+     "vs20": 11.67,
+     "vs60": -8.57,
      "above_20": true,
      "above_60": false,
      "above_5": true,
@@ -3655,23 +5079,56 @@
      "key_held": true,
      "key_vs_close": 35.0,
      "key_vs_post": 12.92,
+     "stage": 5,
+     "stage_desc": "熊市尾聲，可留意止跌",
+     "ma_order": "60MA>5MA>20MA",
+     "vol_ratio": 1.82
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "groups": [
+      "ODM"
+     ],
+     "px": 1735.0,
+     "chg_pct": 3.89,
+     "low": 1705.0,
+     "vol": 6773.918,
+     "vs20": 10.09,
+     "vs60": -11.56,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": false,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 1275.0,
+     "key_post_low": 1360.0,
+     "key_held": true,
+     "key_vs_close": 36.08,
+     "key_vs_post": 6.67,
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.08
+     "vol_ratio": 1.6
     },
     {
-     "code": "2368",
-     "name": "金像電",
+     "code": "8299",
+     "name": "群聯",
      "groups": [
-      "PCB"
+      "記憶體模組",
+      "記憶體"
      ],
-     "px": 995.0,
-     "chg_pct": 9.94,
-     "low": 940.0,
-     "vol": 14733.142,
-     "vs20": 8.69,
-     "vs60": -5.92,
+     "px": 1735.0,
+     "chg_pct": 9.81,
+     "low": 1665.0,
+     "vol": null,
+     "vs20": 9.29,
+     "vs60": -7.63,
      "above_20": true,
      "above_60": false,
      "above_5": true,
@@ -3679,18 +5136,18 @@
      "zhide": true,
      "new_20d_low": false,
      "reclaimed_20": true,
-     "reclaimed_20_today": false,
+     "reclaimed_20_today": true,
      "reclaimed_60_today": false,
      "never_broke_1106": false,
-     "key_low": 657.0,
-     "key_post_low": 827.0,
+     "key_low": 1260.0,
+     "key_post_low": 1470.0,
      "key_held": true,
-     "key_vs_close": 51.45,
-     "key_vs_post": 25.88,
+     "key_vs_close": 37.7,
+     "key_vs_post": 16.67,
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.35
+     "vol_ratio": null
     },
     {
      "code": "3044",
@@ -3698,12 +5155,12 @@
      "groups": [
       "PCB"
      ],
-     "px": 497.0,
-     "chg_pct": 9.96,
-     "low": 476.0,
-     "vol": 5416.781,
-     "vs20": 4.84,
-     "vs60": -3.51,
+     "px": 508.0,
+     "chg_pct": 5.07,
+     "low": 485.0,
+     "vol": 5794.888,
+     "vs20": 7.48,
+     "vs60": -1.34,
      "above_20": true,
      "above_60": false,
      "above_5": true,
@@ -3717,44 +5174,12 @@
      "key_low": 397.5,
      "key_post_low": 438.0,
      "key_held": true,
-     "key_vs_close": 25.03,
+     "key_vs_close": 27.8,
      "key_vs_post": 10.19,
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.06
-    },
-    {
-     "code": "3017",
-     "name": "奇鋐",
-     "groups": [
-      "散熱"
-     ],
-     "px": 2795.0,
-     "chg_pct": 9.82,
-     "low": 2650.0,
-     "vol": 2640.441,
-     "vs20": 3.81,
-     "vs60": -10.73,
-     "above_20": true,
-     "above_60": false,
-     "above_5": true,
-     "above_240": true,
-     "zhide": true,
-     "new_20d_low": false,
-     "reclaimed_20": true,
-     "reclaimed_20_today": false,
-     "reclaimed_60_today": false,
-     "never_broke_1106": false,
-     "key_low": 2005.0,
-     "key_post_low": 2360.0,
-     "key_held": true,
-     "key_vs_close": 39.4,
-     "key_vs_post": 17.71,
-     "stage": 4,
-     "stage_desc": "空頭排列，下跌段",
-     "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.72
+     "vol_ratio": 1.14
     },
     {
      "code": "6139",
@@ -3763,12 +5188,12 @@
       "半導體設備",
       "廠務"
      ],
-     "px": 598.0,
-     "chg_pct": 7.75,
-     "low": 577.0,
-     "vol": 1775.643,
-     "vs20": 1.99,
-     "vs60": -11.52,
+     "px": 625.0,
+     "chg_pct": 4.69,
+     "low": 608.0,
+     "vol": 1732.146,
+     "vs20": 6.95,
+     "vs60": -7.17,
      "above_20": true,
      "above_60": false,
      "above_5": true,
@@ -3782,26 +5207,90 @@
      "key_low": 476.0,
      "key_post_low": 546.0,
      "key_held": true,
-     "key_vs_close": 25.63,
+     "key_vs_close": 31.3,
      "key_vs_post": 14.71,
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.77
+     "vol_ratio": 0.76
     },
     {
-     "code": "6285",
-     "name": "啟碁",
+     "code": "1560",
+     "name": "中砂",
      "groups": [
-      "低軌衛星",
-      "網通"
+      "半導體設備"
      ],
-     "px": 193.0,
-     "chg_pct": 9.97,
-     "low": 179.5,
-     "vol": 11381.762,
-     "vs20": 1.59,
-     "vs60": -13.19,
+     "px": 720.0,
+     "chg_pct": 9.92,
+     "low": 681.0,
+     "vol": 2554.494,
+     "vs20": 6.65,
+     "vs60": -10.54,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 483.0,
+     "key_post_low": 560.0,
+     "key_held": true,
+     "key_vs_close": 49.07,
+     "key_vs_post": 15.94,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.13
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "groups": [
+      "ASIC"
+     ],
+     "px": 3995.0,
+     "chg_pct": 8.56,
+     "low": 3805.0,
+     "vol": 14201.04,
+     "vs20": 6.34,
+     "vs60": -6.86,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": true,
+     "key_low": 3350.0,
+     "key_post_low": 3595.0,
+     "key_held": true,
+     "key_vs_close": 19.25,
+     "key_vs_post": 7.31,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.04
+    },
+    {
+     "code": "6223",
+     "name": "旺矽",
+     "groups": [
+      "探針卡",
+      "半導體設備"
+     ],
+     "px": 4320.0,
+     "chg_pct": 9.92,
+     "low": 4085.0,
+     "vol": null,
+     "vs20": 5.69,
+     "vs60": -12.51,
      "above_20": true,
      "above_60": false,
      "above_5": true,
@@ -3809,18 +5298,469 @@
      "zhide": true,
      "new_20d_low": false,
      "reclaimed_20": true,
-     "reclaimed_20_today": false,
+     "reclaimed_20_today": true,
      "reclaimed_60_today": false,
      "never_broke_1106": false,
-     "key_low": 160.0,
-     "key_post_low": 175.5,
+     "key_low": 3250.0,
+     "key_post_low": 3770.0,
      "key_held": true,
-     "key_vs_close": 20.63,
-     "key_vs_post": 9.69,
+     "key_vs_close": 32.92,
+     "key_vs_post": 16.0,
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.98
+     "vol_ratio": null
+    },
+    {
+     "code": "2404",
+     "name": "漢唐",
+     "groups": [
+      "半導體設備",
+      "廠務"
+     ],
+     "px": 988.0,
+     "chg_pct": 6.47,
+     "low": 951.0,
+     "vol": 1309.451,
+     "vs20": 5.39,
+     "vs60": -7.74,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": false,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 788.0,
+     "key_post_low": 844.0,
+     "key_held": true,
+     "key_vs_close": 25.38,
+     "key_vs_post": 7.11,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.0
+    },
+    {
+     "code": "2049",
+     "name": "上銀",
+     "groups": [
+      "機器人"
+     ],
+     "px": 301.0,
+     "chg_pct": 9.85,
+     "low": 280.5,
+     "vol": 4345.02,
+     "vs20": 5.34,
+     "vs60": -5.32,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 239.0,
+     "key_post_low": 252.5,
+     "key_held": true,
+     "key_vs_close": 25.94,
+     "key_vs_post": 5.65,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.16
+    },
+    {
+     "code": "2395",
+     "name": "研華",
+     "groups": [
+      "工業電腦"
+     ],
+     "px": 617.0,
+     "chg_pct": 2.66,
+     "low": 598.0,
+     "vol": 4581.89,
+     "vs20": 5.22,
+     "vs60": -6.47,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": false,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 511.0,
+     "key_post_low": 531.0,
+     "key_held": true,
+     "key_vs_close": 20.74,
+     "key_vs_post": 3.91,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.7
+    },
+    {
+     "code": "3441",
+     "name": "聯一光電",
+     "groups": [
+      "光學鏡頭"
+     ],
+     "px": 166.0,
+     "chg_pct": 9.93,
+     "low": 158.0,
+     "vol": null,
+     "vs20": 4.42,
+     "vs60": -9.04,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 121.0,
+     "key_post_low": 124.5,
+     "key_held": true,
+     "key_vs_close": 37.19,
+     "key_vs_post": 2.89,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": null
+    },
+    {
+     "code": "3105",
+     "name": "穩懋",
+     "groups": [
+      "光通訊"
+     ],
+     "px": 488.5,
+     "chg_pct": 9.9,
+     "low": 476.0,
+     "vol": null,
+     "vs20": 3.59,
+     "vs60": -1.5,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 351.0,
+     "key_post_low": 404.5,
+     "key_held": true,
+     "key_vs_close": 39.17,
+     "key_vs_post": 15.24,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": null
+    },
+    {
+     "code": "2383",
+     "name": "台光電",
+     "groups": [
+      "CCL"
+     ],
+     "px": 3965.0,
+     "chg_pct": 9.99,
+     "low": 3765.0,
+     "vol": 5235.702,
+     "vs20": 3.44,
+     "vs60": -16.87,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 2560.0,
+     "key_post_low": 3100.0,
+     "key_held": true,
+     "key_vs_close": 54.88,
+     "key_vs_post": 21.09,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.11
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "groups": [
+      "晶圓代工"
+     ],
+     "px": 2280.0,
+     "chg_pct": 4.59,
+     "low": 2205.0,
+     "vol": 67300.182,
+     "vs20": 3.03,
+     "vs60": -3.9,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 1970.0,
+     "key_post_low": 2020.0,
+     "key_held": true,
+     "key_vs_close": 15.74,
+     "key_vs_post": 2.54,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.47
+    },
+    {
+     "code": "2464",
+     "name": "盟立",
+     "groups": [
+      "機器人"
+     ],
+     "px": 148.5,
+     "chg_pct": 10.0,
+     "low": 141.0,
+     "vol": 3627.782,
+     "vs20": 2.8,
+     "vs60": -13.89,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 111.0,
+     "key_post_low": 127.0,
+     "key_held": true,
+     "key_vs_close": 33.78,
+     "key_vs_post": 14.41,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 0.67
+    },
+    {
+     "code": "2059",
+     "name": "川湖",
+     "groups": [
+      "電源/零組件",
+      "萬元指標",
+      "滑軌機殼"
+     ],
+     "px": 7605.0,
+     "chg_pct": 8.26,
+     "low": 7270.0,
+     "vol": 920.447,
+     "vs20": 2.64,
+     "vs60": -25.71,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 4980.0,
+     "key_post_low": 6015.0,
+     "key_held": true,
+     "key_vs_close": 52.71,
+     "key_vs_post": 20.78,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.19
+    },
+    {
+     "code": "6526",
+     "name": "達發",
+     "groups": [
+      "IC設計"
+     ],
+     "px": 685.0,
+     "chg_pct": 6.04,
+     "low": 669.0,
+     "vol": 740.576,
+     "vs20": 2.45,
+     "vs60": -4.56,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 546.0,
+     "key_post_low": 601.0,
+     "key_held": true,
+     "key_vs_close": 25.46,
+     "key_vs_post": 10.07,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 0.61
+    },
+    {
+     "code": "2308",
+     "name": "台達電",
+     "groups": [
+      "電源/零組件"
+     ],
+     "px": 1165.0,
+     "chg_pct": 3.56,
+     "low": 1150.0,
+     "vol": 23431.432,
+     "vs20": 2.42,
+     "vs60": -24.67,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": false,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 864.0,
+     "key_post_low": 989.0,
+     "key_held": true,
+     "key_vs_close": 34.84,
+     "key_vs_post": 14.47,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.16
+    },
+    {
+     "code": "3131",
+     "name": "弘塑",
+     "groups": [
+      "半導體設備"
+     ],
+     "px": 1605.0,
+     "chg_pct": 9.93,
+     "low": 1505.0,
+     "vol": null,
+     "vs20": 2.21,
+     "vs60": -22.75,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": false,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 1210.0,
+     "key_post_low": 1335.0,
+     "key_held": true,
+     "key_vs_close": 32.64,
+     "key_vs_post": 10.33,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": null
+    },
+    {
+     "code": "5347",
+     "name": "世界",
+     "groups": [
+      "晶圓代工"
+     ],
+     "px": 128.5,
+     "chg_pct": 5.76,
+     "low": 120.5,
+     "vol": null,
+     "vs20": 2.07,
+     "vs60": -16.05,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": false,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 102.5,
+     "key_post_low": 109.0,
+     "key_held": true,
+     "key_vs_close": 25.37,
+     "key_vs_post": 6.34,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": null
+    },
+    {
+     "code": "6505",
+     "name": "台塑化",
+     "groups": [
+      "塑化"
+     ],
+     "px": 90.1,
+     "chg_pct": 4.4,
+     "low": 87.5,
+     "vol": 11044.468,
+     "vs20": 1.83,
+     "vs60": -3.48,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 79.0,
+     "key_post_low": 77.4,
+     "key_held": false,
+     "key_vs_close": 14.05,
+     "key_vs_post": -2.03,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 0.42
     },
     {
      "code": "8112",
@@ -3829,11 +5769,11 @@
       "記憶體模組"
      ],
      "px": 79.0,
-     "chg_pct": 0.77,
-     "low": 78.0,
-     "vol": 4483.432,
-     "vs20": 1.56,
-     "vs60": -4.35,
+     "chg_pct": 0.64,
+     "low": 78.4,
+     "vol": 3960.593,
+     "vs20": 1.78,
+     "vs60": -4.11,
      "above_20": true,
      "above_60": false,
      "above_5": true,
@@ -3849,10 +5789,42 @@
      "key_held": true,
      "key_vs_close": 16.69,
      "key_vs_post": 10.04,
+     "stage": 5,
+     "stage_desc": "熊市尾聲，可留意止跌",
+     "ma_order": "60MA>5MA>20MA",
+     "vol_ratio": 0.67
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "groups": [
+      "封測"
+     ],
+     "px": 563.0,
+     "chg_pct": 9.53,
+     "low": 539.0,
+     "vol": 32465.745,
+     "vs20": 1.56,
+     "vs60": -10.65,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 451.0,
+     "key_post_low": 477.0,
+     "key_held": true,
+     "key_vs_close": 24.83,
+     "key_vs_post": 5.76,
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.74
+     "vol_ratio": 1.19
     },
     {
      "code": "3231",
@@ -3861,11 +5833,11 @@
       "ODM"
      ],
      "px": 167.0,
-     "chg_pct": 9.87,
-     "low": 155.0,
-     "vol": 35671.887,
-     "vs20": 0.83,
-     "vs60": -7.03,
+     "chg_pct": 3.09,
+     "low": 163.0,
+     "vol": 34437.141,
+     "vs20": 1.49,
+     "vs60": -6.89,
      "above_20": true,
      "above_60": false,
      "above_5": true,
@@ -3873,7 +5845,7 @@
      "zhide": true,
      "new_20d_low": false,
      "reclaimed_20": true,
-     "reclaimed_20_today": false,
+     "reclaimed_20_today": true,
      "reclaimed_60_today": false,
      "never_broke_1106": false,
      "key_low": 143.0,
@@ -3884,64 +5856,229 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.17
+     "vol_ratio": 1.16
+    },
+    {
+     "code": "6515",
+     "name": "穎崴",
+     "groups": [
+      "探針卡"
+     ],
+     "px": 3615.0,
+     "chg_pct": 9.88,
+     "low": 3430.0,
+     "vol": 424.439,
+     "vs20": 1.18,
+     "vs60": -29.74,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": false,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 2600.0,
+     "key_post_low": 2900.0,
+     "key_held": true,
+     "key_vs_close": 39.04,
+     "key_vs_post": 11.54,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 0.71
+    },
+    {
+     "code": "2379",
+     "name": "瑞昱",
+     "groups": [
+      "IC設計"
+     ],
+     "px": 736.0,
+     "chg_pct": -2.52,
+     "low": 721.0,
+     "vol": 8609.34,
+     "vs20": 1.03,
+     "vs60": -0.8,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": false,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 656.0,
+     "key_post_low": 661.0,
+     "key_held": true,
+     "key_vs_close": 12.2,
+     "key_vs_post": 0.76,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 2.51
+    },
+    {
+     "code": "5483",
+     "name": "中美晶",
+     "groups": [
+      "矽晶圓"
+     ],
+     "px": 149.0,
+     "chg_pct": 5.3,
+     "low": 143.5,
+     "vol": null,
+     "vs20": 0.74,
+     "vs60": -16.06,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": false,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 115.0,
+     "key_post_low": 127.0,
+     "key_held": true,
+     "key_vs_close": 29.57,
+     "key_vs_post": 10.43,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": null
+    },
+    {
+     "code": "3008",
+     "name": "大立光",
+     "groups": [
+      "光學鏡頭"
+     ],
+     "px": 4590.0,
+     "chg_pct": 8.38,
+     "low": 4360.0,
+     "vol": 2480.71,
+     "vs20": 0.03,
+     "vs60": -21.64,
+     "above_20": true,
+     "above_60": false,
+     "above_5": true,
+     "above_240": true,
+     "zhide": true,
+     "new_20d_low": false,
+     "reclaimed_20": true,
+     "reclaimed_20_today": true,
+     "reclaimed_60_today": false,
+     "never_broke_1106": false,
+     "key_low": 3400.0,
+     "key_post_low": 3790.0,
+     "key_held": true,
+     "key_vs_close": 35.0,
+     "key_vs_post": 11.47,
+     "stage": 4,
+     "stage_desc": "空頭排列，下跌段",
+     "ma_order": "60MA>20MA>5MA",
+     "vol_ratio": 1.03
     }
    ],
    "key_broke_rows": [
     {
+     "code": "2886",
+     "name": "兆豐金",
+     "key_vs_post": -5.24,
+     "key_vs_close": -3.52
+    },
+    {
      "code": "3006",
      "name": "晶豪科",
      "key_vs_post": -4.34,
-     "key_vs_close": 6.94
-    },
-    {
-     "code": "2886",
-     "name": "兆豐金",
-     "key_vs_post": -2.82,
-     "key_vs_close": -2.82
+     "key_vs_close": 17.05
     },
     {
      "code": "3034",
      "name": "聯詠",
      "key_vs_post": -2.4,
-     "key_vs_close": 7.21
+     "key_vs_close": 9.74
+    },
+    {
+     "code": "2892",
+     "name": "第一金",
+     "key_vs_post": -2.07,
+     "key_vs_close": -1.24
     },
     {
      "code": "6505",
      "name": "台塑化",
      "key_vs_post": -2.03,
-     "key_vs_close": 8.73
+     "key_vs_close": 14.05
     },
     {
      "code": "6446",
      "name": "藥華藥",
      "key_vs_post": -1.88,
-     "key_vs_close": 10.33
+     "key_vs_close": 14.55
     },
     {
      "code": "2357",
      "name": "華碩",
      "key_vs_post": -0.8,
-     "key_vs_close": 6.82
+     "key_vs_close": 9.36
     },
     {
      "code": "2317",
      "name": "鴻海",
      "key_vs_post": -0.49,
-     "key_vs_close": 5.61
+     "key_vs_close": 10.98
+    },
+    {
+     "code": "3443",
+     "name": "創意",
+     "key_vs_post": -0.1,
+     "key_vs_close": 15.12
     },
     {
      "code": "4904",
      "name": "遠傳",
      "key_vs_post": 0.0,
-     "key_vs_close": 1.46
+     "key_vs_close": 1.94
     }
    ],
    "groups": [
     {
+     "name": "半導體設備",
+     "n": 5,
+     "universe": 10
+    },
+    {
      "name": "低軌衛星",
      "n": 3,
      "universe": 4
+    },
+    {
+     "name": "PCB",
+     "n": 3,
+     "universe": 5
+    },
+    {
+     "name": "航運",
+     "n": 3,
+     "universe": 5
+    },
+    {
+     "name": "電源/零組件",
+     "n": 3,
+     "universe": 8
+    },
+    {
+     "name": "廠務",
+     "n": 2,
+     "universe": 2
     },
     {
      "name": "網通",
@@ -3949,12 +6086,52 @@
      "universe": 2
     },
     {
-     "name": "PCB",
+     "name": "光學鏡頭",
+     "n": 2,
+     "universe": 3
+    },
+    {
+     "name": "晶圓代工",
+     "n": 2,
+     "universe": 4
+    },
+    {
+     "name": "機器人",
+     "n": 2,
+     "universe": 4
+    },
+    {
+     "name": "IC設計",
      "n": 2,
      "universe": 5
     },
     {
-     "name": "廠務",
+     "name": "探針卡",
+     "n": 2,
+     "universe": 5
+    },
+    {
+     "name": "記憶體模組",
+     "n": 2,
+     "universe": 5
+    },
+    {
+     "name": "ODM",
+     "n": 2,
+     "universe": 7
+    },
+    {
+     "name": "工業電腦",
+     "n": 1,
+     "universe": 1
+    },
+    {
+     "name": "滑軌機殼",
+     "n": 1,
+     "universe": 2
+    },
+    {
+     "name": "萬元指標",
      "n": 1,
      "universe": 2
     },
@@ -3962,6 +6139,16 @@
      "name": "連接器/線材",
      "n": 1,
      "universe": 2
+    },
+    {
+     "name": "矽晶圓",
+     "n": 1,
+     "universe": 3
+    },
+    {
+     "name": "塑化",
+     "n": 1,
+     "universe": 4
     },
     {
      "name": "散熱",
@@ -3974,27 +6161,22 @@
      "universe": 5
     },
     {
-     "name": "航運",
+     "name": "CCL",
      "n": 1,
-     "universe": 5
+     "universe": 6
     },
     {
-     "name": "記憶體模組",
-     "n": 1,
-     "universe": 5
-    },
-    {
-     "name": "ODM",
-     "n": 1,
-     "universe": 7
-    },
-    {
-     "name": "電源/零組件",
+     "name": "封測",
      "n": 1,
      "universe": 8
     },
     {
-     "name": "半導體設備",
+     "name": "記憶體",
+     "n": 1,
+     "universe": 8
+    },
+    {
+     "name": "光通訊",
      "n": 1,
      "universe": 10
     }
@@ -4241,22 +6423,38 @@
      "n": 137
     },
     {
-     "date": "2026-11-27",
-     "n": 137,
-     "above_20ma": 13,
+     "above_20ma": 15,
      "above_60ma": 6,
-     "zhide": 44,
-     "reclaimed_20ma": 13,
-     "zhide_and_reclaim20": 13,
+     "zhide": 53,
+     "reclaimed_20ma": 15,
+     "zhide_and_reclaim20": 15,
+     "also_above_60": 3,
+     "new_20d_low": 3,
+     "never_broke_1106": 8,
+     "reclaimed_20ma_today": 4,
+     "key_held": 127,
+     "key_broke": 10,
+     "key_unknown": 0,
+     "date": "2026-11-27",
+     "n": 137
+    },
+    {
+     "date": "2026-11-30",
+     "n": 137,
+     "above_20ma": 41,
+     "above_60ma": 6,
+     "zhide": 65,
+     "reclaimed_20ma": 39,
+     "zhide_and_reclaim20": 38,
      "also_above_60": 4,
      "new_20d_low": 1,
      "never_broke_1106": 8,
-     "reclaimed_20ma_today": 0,
-     "key_held": 129,
-     "key_broke": 8,
+     "reclaimed_20ma_today": 26,
+     "key_held": 127,
+     "key_broke": 10,
      "key_unknown": 0,
-     "key_held_list": 13,
-     "key_broke_list": 0
+     "key_held_list": 37,
+     "key_broke_list": 1
     }
    ],
    "ref_low_date": "2026-11-06",
@@ -4268,9 +6466,9 @@
      "name": "加權",
      "key_date": "2026-11-23",
      "key_low": 35442.41,
-     "close": 39308.08,
-     "close_date": "2026-11-27",
-     "close_vs": 10.91,
+     "close": 41119.55,
+     "close_date": "2026-11-30",
+     "close_vs": 16.02,
      "post_low": 36681.9,
      "post_low_date": "2026-11-25",
      "post_vs": 3.5,
@@ -4281,9 +6479,9 @@
      "name": "櫃買",
      "key_date": "2026-11-23",
      "key_low": 253.74,
-     "close": 285.77,
-     "close_date": "2026-11-27",
-     "close_vs": 12.62,
+     "close": 303.09,
+     "close_date": "2026-11-30",
+     "close_vs": 19.45,
      "post_low": 270.93,
      "post_low_date": "2026-11-25",
      "post_vs": 6.77,
@@ -4300,25 +6498,25 @@
     "twse": "https://www.twse.com.tw/rwd/zh/dayTrading/TWTB4U",
     "tpex": "https://www.tpex.org.tw/web/stock/trading/intraday_stat/intraday_trading_stat_result.php"
    },
-   "as_of": "2026-11-27",
-   "updated_at": "2026-11-27 21:43（台北時間）",
+   "as_of": "2026-11-30",
+   "updated_at": "2026-12-01 09:12（台北時間）",
    "start": "2026-05-04",
-   "end": "2026-11-27",
-   "n": 143,
+   "end": "2026-11-30",
+   "n": 144,
    "latest": {
     "twse": {
-     "date": "2026-11-27",
-     "amt_ratio": 45.83,
-     "vol_ratio": 31.5,
-     "ma5": 43.4,
-     "ma20": 42.92
+     "date": "2026-11-30",
+     "amt_ratio": 34.46,
+     "vol_ratio": 26.71,
+     "ma5": 40.28,
+     "ma20": 42.5
     },
     "tpex": {
-     "date": "2026-11-27",
-     "amt_ratio": 55.76,
-     "vol_ratio": 30.47,
-     "ma5": 50.0,
-     "ma20": 50.87
+     "date": "2026-11-30",
+     "amt_ratio": 39.39,
+     "vol_ratio": 24.15,
+     "ma5": 47.07,
+     "ma20": 50.22
     }
    },
    "series": [
@@ -5322,6 +7520,13 @@
      "twse_vol": 31.5,
      "tpex": 55.76,
      "tpex_vol": 30.47
+    },
+    {
+     "date": "2026-11-30",
+     "twse": 34.46,
+     "twse_vol": 26.71,
+     "tpex": 39.39,
+     "tpex_vol": 24.15
     }
    ]
   }
@@ -5704,6 +7909,92 @@
    "watch": [],
    "few": [],
    "note": "完全沒有觀察類股（KAI 收盤回報）；本月完全沒有第10次；連續無觀察類股第30日，持續創新紀錄（舊紀錄18日）"
+  },
+  {
+   "date": "2026/11/30",
+   "watch": [
+    {
+     "code": "2355",
+     "name": "敬鵬",
+     "note": "已漲停"
+    },
+    {
+     "code": "2413",
+     "name": "環科",
+     "note": "已漲停"
+    },
+    {
+     "code": "3491",
+     "name": "昇達科",
+     "note": "已漲停"
+    },
+    {
+     "code": "3715",
+     "name": "定穎投控",
+     "note": "已漲停"
+    },
+    {
+     "code": "2618",
+     "name": "長榮航",
+     "note": "已漲停"
+    },
+    {
+     "code": "3665",
+     "name": "貿聯-KY"
+    },
+    {
+     "code": "2610",
+     "name": "華航"
+    }
+   ],
+   "few": [
+    {
+     "code": "3661",
+     "name": "世芯-KY",
+     "note": "已漲停"
+    },
+    {
+     "code": "2313",
+     "name": "華通",
+     "note": "已漲停"
+    },
+    {
+     "code": "4916",
+     "name": "事欣科",
+     "note": "已漲停"
+    },
+    {
+     "code": "8299",
+     "name": "群聯",
+     "note": "已漲停"
+    },
+    {
+     "code": "8213",
+     "name": "志超",
+     "note": "已漲停"
+    },
+    {
+     "code": "6667",
+     "name": "信紘科"
+    },
+    {
+     "code": "6285",
+     "name": "啟碁"
+    },
+    {
+     "code": "6146",
+     "name": "耕興"
+    },
+    {
+     "code": "2453",
+     "name": "凌群"
+    },
+    {
+     "code": "6190",
+     "name": "萬泰科"
+    }
+   ],
+   "note": "⭐關鍵日：連續30日無觀察類股結束，第一次出現觀察類股（本則已用嗨投資／期交所／公開資訊觀測站／櫃買補資料；扣除ETF 11/30與追繳戶仍缺）"
   }
  ],
  "RISK_LOG": [
@@ -5811,6 +8102,13 @@
    "lit": 3,
    "trend": "持平略升溫（加權小漲但櫃買轉弱、量再縮、追繳戶回升）",
    "note": "公式亮格維持3（壓力、情緒、外部；位置部分亮：加權年線下0.86%、櫃買兩年線下5.17%；水溫未亮，加權10月線仍向上）。加權+0.40%（39,308.08，昨年線下1.13%）、櫃買-1.40%（285.77，年線下20.42%、兩年線下5.17%，昨3.87%）；上漲438／下跌551家、櫃買262／524；扣除ETF維持率 上市139.67%（11/26，前一日資料；11/27 玩股網晚間尚未更新）、上櫃181.97%（11/27，昨186.57%）；VIX 最新25.36（Yahoo 延長時段報價，美股11/27尚未收盤；最近正式收盤26.96，11/25）；破年線86.1%（昨85.6%）、破月線87.2%（昨88.6%）、創60日低96家（昨72）；成交6,947億（5/29高峰36.2%，昨44.1%），量再縮；外資現貨-296億、近5日-2,818億、近20日-11,216億；上市三大法人-213億（投信+85）；櫃買三大法人-14億；外資期貨淨空106,275口（11/26，前一日資料）；上市融資4,302億（-43億，距10/12高點6,533億約-34.2%）、上櫃1,300億（+3億）；追繳戶14、整戶<130% 121戶（昨3／149），處分18（昨17），整戶維持率168.71%（昨170.07%）；當沖比初值上市45.83%、上櫃55.76%；庫藏股單日8家（新應材維護信用，其餘轉讓員工）、近5日36、近20日72、本月72（昨64），家數持續增加；防禦族群食品-0.35%、金融-1.03%、通信網路-1.39%未撐盤；觀察類股：完全沒有（本月第10次），連續30日"
+  },
+  {
+   "date": "2026/11/30",
+   "verdict": "非常態（公開來源補完版，非證交所主站）",
+   "lit": "2–3（壓力、外部仍亮；情緒轉弱；位置改善）",
+   "trend": "指數大漲、觀察類股重現、三大法人轉買、量能回升，部分前兆轉弱；維持率11/30未公布，壓力格仍亮",
+   "note": "加權+4.61%（41,119.55，年線上3.56%，年線39,705.57）、櫃買+6.06%（303.09，兩年線上0.34%／302.06，年線下15.64%）；上市廣度（嗨投資／tw）：上漲796／下跌237／平盤71、漲停86、跌停1（日K自算上漲792／下跌235／跌停1接近，漲停口徑不同）；櫃買官方上漲693／下跌138、漲停85、跌停0；上市三大法人（嗨投資，11/27與先前證交所數字相符）＋528.82億（外資＋342.87、投信＋116.02、自營＋69.93）；近3日合計＋164.76、近5日－1,866.29、近20日－11,415.24；上市融資餘額（嗨投資，11/27與證交所4,301.72／-43.12相符）4,310.6億（＋8.9億，距10/12高點6,533億約-34.0%）；櫃買融資1,301.25億（＋1.21億，櫃買儀表板）；扣除ETF維持率 上市139.14%（11/27，玩股網；11/30尚未公布）、上櫃181.97%（11/27，API回400）；外資臺股期貨淨空109,983口（11/30，嗨投資；11/27 107,503與期交所OpenAPI相符）；VIX正式收盤未取得，最近已確認26.96（11/25）；240日新低47家（昨66）；11/20收盤以上87.9%；上市成交10,196.85億（證交所FMTQIK，5/29高峰53.2%，昨36.2%）；上市產業（嗨投資class2017，加權＋4.6084%與官方相符）：半導體＋5.31%、金融保險＋1.28%、通信網路＋2.04%、航運＋2.17%、營造建材＋0.96%、食品工業－0.33%；庫藏股（公開資訊觀測站t35sc09，21:52已取得）單日7家（維護信用：燁輝、順德、單井；轉讓員工：大東電、健喬、維田、智通*），近5日32、近20日79、本月79（11/27截至為8／36／72／72）；追繳戶／整戶<130%／處分戶仍未取得；觀察類股7檔，連續30日結束。"
   }
  ],
  "RULES": {
@@ -5868,5 +8166,5 @@
    "左側股票策略（菱形、三角形）與右側極短線（他說資金已轉到帳戶，下週開始用期選做極端操作、打爆擊）要分開規劃，不要混用同一套節奏（EP356）。與原規則「先切割帳戶與周期，勿混淆資金用途與投資週期」一致"
   ]
  },
- "generated_at": "2026-11-27T21:47:37+08:00"
+ "generated_at": "2026-12-01T09:14:57+08:00"
 }
