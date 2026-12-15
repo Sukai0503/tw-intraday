@@ -295,7 +295,7 @@ body:not(.vasset) [data-v="asset"]{display:none!important}
 <div id="chkout"></div>
 <div class="mut">僅盤面觀察，非投資建議。條件定義與下方「率先止跌、站回均線」相同（11/6、11/23 為設定參考日）；全上市櫃普通股，無股本／流動性過濾。</div>
 </div>
-<div class="card" data-v="intra" id="reclaimbox"><h2>率先止跌、站回均線的個股（盤中熱力） <span class="mut">載入中…</span></h2></div>
+<div class="card" data-v="intra" id="reclaimbox"><h2>率先止跌、站回均線的個股（全上市櫃） <span class="mut">載入中…</span></h2></div>
 <div class="card hm" id="heatcard" data-v="heat"><h2>族群熱力圖 <span class="mut" id="hstat"></span></h2>
 <div class="seg" id="hmode"><button data-m="live">即時</button><button data-m="close">盤後</button></div>
 <div class="seg" id="hseg" style="margin-top:6px"><button data-k="d1" class="on">今日</button><button data-k="d3">近3日</button><button data-k="d10">近10日</button></div>
@@ -1078,21 +1078,29 @@ function keyIndexLine(x){
 function reclaimCard(R){
   const el=document.getElementById('reclaimbox');
   if(!el)return;
-  if(!R||!R.counts){el.innerHTML='<h2>率先止跌、站回均線的個股（盤中熱力） <span class="mut">資料尚未產出</span></h2>';return}
+  if(!R||!R.counts){el.innerHTML='<h2>率先止跌、站回均線的個股 <span class="mut">資料尚未產出</span></h2>';return}
   window._RECLAIM=R;window._RSORT=window._RSORT||'vs20';
   const c=R.counts,stale=R.stale?'（上次資料）':'';
   const src=R.px_source_short||R.px_source||'';
   const met=(v,l,d)=>`<div class="met"><div class="v">${v}</div><div class="l">${rcEsc(l)}</div><div class="d">${rcEsc(d||'')}</div></div>`;
-  const gs=(R.groups||[]).slice(0,8).map(g=>`${rcEsc(g.name)} ${g.n}/${g.universe}`).join('、');
+  const all=R.universe_kind==='all';
+  const gsN=all?10:8;
+  const gs=(R.groups||[]).slice(0,gsN).map(g=>`${rcEsc(g.name)} ${g.n}/${g.universe}`).join('、');
   const ki=R.key_index||{};
   const unk=c.key_unknown?`，無資料 ${rcF(c.key_unknown)}`: '';
   const listN=(c.key_held_list??0)+(c.key_broke_list??0);
+  const todayTw=new Date(Date.now()+8*3600*1000).toISOString().slice(0,10);
+  const asofNote=(R.as_of&&R.as_of<todayTw)?`（目前顯示最近一個已公布的官方收盤日 ${rcMd(R.as_of)}；全上市櫃沒有逐檔盤中報價，當日官方收盤公布後才更新）`:'';
+  const skipN=(R.universe_codes&&R.universe_n!=null)?R.universe_codes-R.universe_n:0;
+  const capAll=`Wade 11/25：「哪些個股能夠率先停止破底並重新站回重要均線」。宇宙＝全上市櫃普通股 ${rcF(R.universe_n)} 檔（上市＋上櫃，不含 ETF／ETN／權證／特別股／存託憑證；無股本、流動性過濾${skipN>0?`；宇宙共 ${rcF(R.universe_codes)} 檔，另 ${rcF(skipN)} 檔當日無成交或資料不足而未納入`:''}）。11/6、11/23 為設定參考日，不是推算出來的門檻。止跌＝今低嚴格高於 11/6、近10日、近20日低點。站回20MA＝收盤站上前一日算出的20MA，且近5個收盤日曾收在當日20MA之下。關鍵日低點欄＝該股其後最低是否嚴格高於關鍵日當天低點。價格＝${rcEsc(R.px_source||src)}${rcEsc(asofNote)}。族群＝熱力圖題材優先，其餘為證交所／櫃買官方產業別。盤面觀察，不是買賣建議。`;
+  const capOld=`Wade 11/25：「哪些個股能夠率先停止破底並重新站回重要均線」。宇宙＝盤中熱力 ${rcF(R.universe_n)} 檔。11/6 低點為設定的參考日，不是推算出來的門檻。止跌＝今低嚴格高於 11/6、近10日、近20日低點。站回20MA＝收盤（或標示的報價）站上前一日算出的20MA，且近5個收盤日曾收在當日20MA之下。關鍵日低點欄＝該股其後最低是否嚴格高於關鍵日當天低點。${rcEsc(src)}${R.official?'':'｜'+rcEsc(R.px_source||'')}。盤面觀察，不是買賣建議。`;
+  const kbShow=(R.key_broke_rows||[]).length,kbN=R.key_broke_n!=null?R.key_broke_n:kbShow;
   const listTxt=listN?`本表（止跌且站回20MA）守住 ${rcF(c.key_held_list)}／跌破 ${rcF(c.key_broke_list)}`:'';
-  el.innerHTML=`<h2>率先止跌、站回均線的個股（盤中熱力） <span class="mut">${rcEsc(R.as_of||'')}${R.as_of_time?' '+rcEsc(R.as_of_time):''}${stale}</span></h2>
-   <div class="cap">Wade 11/25：「哪些個股能夠率先停止破底並重新站回重要均線」。宇宙＝盤中熱力 ${rcF(R.universe_n)} 檔。11/6 低點為設定的參考日，不是推算出來的門檻。止跌＝今低嚴格高於 11/6、近10日、近20日低點。站回20MA＝收盤（或標示的報價）站上前一日算出的20MA，且近5個收盤日曾收在當日20MA之下。關鍵日低點欄＝該股其後最低是否嚴格高於關鍵日當天低點。${rcEsc(src)}${R.official?'':'｜'+rcEsc(R.px_source||'')}。盤面觀察，不是買賣建議。</div>
+  el.innerHTML=`<h2>${all?'率先止跌、站回均線的個股（全上市櫃）':'率先止跌、站回均線的個股（盤中熱力）'} <span class="mut">${rcEsc(R.as_of||'')}${R.as_of_time?' '+rcEsc(R.as_of_time):''}${stale}</span></h2>
+   <div class="cap">${all?capAll:capOld}</div>
    <div class="keyday"><div class="kh"><span>關鍵日設定</span><b>${rcEsc(R.key_day||'2026-11-23')}</b><span class="mut">預設 11/23，不是推算出來的門檻</span></div>
     ${keyIndexLine(ki.taiex)}${keyIndexLine(ki.tpex)}
-    <div class="kl">熱力宇宙：守住 ${rcF(c.key_held)}／跌破 ${rcF(c.key_broke)}（共 ${rcF(R.universe_n)}${unk}）${listTxt?`｜${listTxt}`:''}</div>
+    <div class="kl">${all?'全市場':'熱力宇宙'}：守住 ${rcF(c.key_held)}／跌破 ${rcF(c.key_broke)}（共 ${rcF(R.universe_n)}${unk}）${listTxt?`｜${listTxt}`:''}</div>
     <div class="cap" style="margin:4px 0 0">${rcEsc(R.key_day_note||'')}</div></div>
    <div class="mets">
     ${met(rcF(c.zhide_and_reclaim20),'止跌且站回20MA',c.also_above_60!=null?`其中 ${rcF(c.also_above_60)} 檔也站上60MA`:'')}
@@ -1107,8 +1115,8 @@ function reclaimCard(R){
    </div>
    <div class="cap">家數走勢（止跌／站回20MA／站上20MA／站上60MA／20日新低）｜拖曳看各日</div>
    <div id="reclaim_ch" style="min-height:210px"></div>
-   <div class="cap" style="margin-top:8px">族群（止跌且站回20MA）：${gs||'無'}</div>
-   <div class="cap" style="margin-top:4px">熱力宇宙跌破關鍵日低點（${rcF((R.key_broke_rows||[]).length)} 檔，其後最低距低點%）：${(R.key_broke_rows||[]).map(x=>`<a href="#" class="stk" data-code="${rcEsc(x.code)}">${rcEsc(x.code)} ${rcEsc(x.name)}</a> ${x.key_vs_post==null?'':rcF(x.key_vs_post,2)+'%'}`).join('、')||'無'}</div>
+   <div class="cap" style="margin-top:8px">族群（止跌且站回20MA${all?`，依檔數列前 ${Math.min(gsN,(R.groups||[]).length)} 個／共 ${R.groups_n!=null?R.groups_n:(R.groups||[]).length} 個族群；n／該族群宇宙檔數`:''}）：${gs||'無'}</div>
+   <div class="cap" style="margin-top:4px">${all?`全市場跌破關鍵日低點（共 ${rcF(kbN)} 檔，只列其後最低距低點%最深的 ${rcF(kbShow)} 檔）`:`熱力宇宙跌破關鍵日低點（${rcF(kbShow)} 檔，其後最低距低點%）`}：${(R.key_broke_rows||[]).map(x=>`<a href="#" class="stk" data-code="${rcEsc(x.code)}">${rcEsc(x.code)} ${rcEsc(x.name)}</a> ${x.key_vs_post==null?'':rcF(x.key_vs_post,2)+'%'}`).join('、')||'無'}</div>
    <div class="seg" id="rsort" style="margin:6px 0;flex-wrap:wrap"><span class="mut" style="align-self:center">排序</span><button data-s="vs20" class="on" type="button">距20MA</button><button data-s="vs60" type="button">距60MA</button><button data-s="chg" type="button">漲跌%</button><button data-s="vol" type="button">量比</button><button data-s="stage" type="button">階段</button><button data-s="group" type="button">族群</button><button data-s="key" type="button">關鍵日低點</button></div>
    <div id="reclaim_tbl"></div>
    <div class="cap">${rcEsc(R.ref_low_note||'')}</div>`;
@@ -1182,7 +1190,7 @@ async function loadReclaim(){
   if(!J)J=await tryFetch(SIG_RAW+'?t='+Date.now(),{cache:'no-store'});
   if(!J)J=await tryFetch(SIG_API,{cache:'no-store',headers:{'Accept':'application/vnd.github.raw'}});
   const R=J&&(J.DATA&&J.DATA.reclaim||J.reclaim);
-  if(!R){el.innerHTML='<h2>率先止跌、站回均線的個股（盤中熱力） <span class="mut">資料載入失敗，請稍後重新整理</span></h2>';return}
+  if(!R){el.innerHTML='<h2>率先止跌、站回均線的個股 <span class="mut">資料載入失敗，請稍後重新整理</span></h2>';return}
   mountReclaim(R);
 }
 document.addEventListener('click',e=>{
