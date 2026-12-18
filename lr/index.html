@@ -34,7 +34,7 @@ h1{font-size:20px;margin:4px 0 12px}h1 small{color:var(--mut);font-weight:400;fo
 .kv div b{display:block;font-size:11.5px;color:var(--mut);font-weight:400}
 .sec{border-left:4px solid #3a4152;padding-left:8px;margin:2px 0 8px}
 .sec.L{border-color:#4ea1ff}.sec.R{border-color:#ff9f43}
-.cnt{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.verd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}@media(max-width:640px){.verd{grid-template-columns:1fr}}.vbox{background:#121821;border:1px solid #263244;border-radius:10px;padding:10px 12px}.vbox .vt{font-size:12px;color:#94a3b8;margin-bottom:4px}.vbox .vs{font-size:15px;font-weight:700;margin-bottom:6px}.vbox .vs.ok{color:#34d399}.vbox .vs.warn{color:#fbbf24}.vbox .vs.no{color:#f87171}.vbox .vd{font-size:13px;color:#cbd5e1;line-height:1.5}.cnt{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
 .cnt .b{background:#1e222b;border-radius:10px;padding:6px 10px;font-size:12.5px}
 .cnt .b b{font-size:18px;margin:0 2px}
 .grp{margin:8px 0 4px;font-size:13.5px;font-weight:600;color:#cfd3d8}
@@ -159,6 +159,7 @@ function render(code){
   let epsTxt, beat=null;
   if(e3!=null&&ef!=null){ beat=e3>ef; epsTxt=(beat?'是':'否')+(Math.abs(e3-ef)<=1?'（差距 1 元內）':''); }
   else epsTxt='資料不足';
+  h+='<!--VERDICT_SLOT-->';
   h+='<div class="card"><h2>基本面數字 <span class="mut">比照文章「2026年前三季EPS概況」</span></h2>';
   h+='<div class="tw"><table class="tb"><thead><tr><th>項目</th><th>數值</th></tr></thead><tbody>'
    +'<tr><td>2026 前三季 EPS</td><td>'+(e3!=null?e3.toFixed(2):'資料不足')+'</td></tr>'
@@ -179,7 +180,7 @@ function render(code){
   h+='<div class="mut" style="margin-top:4px">課程：比宣布更有力的是執行率與買進均價；宣布一萬張只買三百張要打折扣。</div></div>';
 
   // ---------- 左側加分 ----------
-  let L=0; const cnt=(ok)=>{ if(ok)L++; return ok; };
+  let L=0, C=0; const cnt=(ok)=>{ if(ok)L++; return ok; }; const cnf=(ok)=>{ if(ok)C++; return ok; };
   const X=s.x||{};
   const fmtM=v=>v==null?'—':Math.round(v).toLocaleString('en-US');
   const md8=d=>d.slice(4,6)+'/'+d.slice(6);
@@ -187,7 +188,7 @@ function render(code){
   let left='';
   left+='<div class="grp">一、基本面 <span class="mut">課程定位：確認訊號；能用財報數字判斷的先判斷</span></div>';
   if(beat===null) left+=item('資料不足','no','EPS 比較：資料不足');
-  else left+=item(beat?'確認':'未確認',beat?'ok':'no','2026 前三季 EPS '+e3.toFixed(2)+' vs 2025 全年 EPS '+ef.toFixed(2)+'：'+(beat?'前三季已賺贏去年全年':'前三季尚未超過去年全年')+' <small>（文章比法；仍要合看價量位置）</small>');
+  else left+=item(cnf(beat)?'確認':'未確認',beat?'ok':'no','2026 前三季 EPS '+e3.toFixed(2)+' vs 2025 全年 EPS '+ef.toFixed(2)+'：'+(beat?'前三季已賺贏去年全年':'前三季尚未超過去年全年')+' <small>（文章比法；仍要合看價量位置）</small>');
   if(bb26.length){
     const x=bb26[0];
     left+=item('加分','ok','2026 庫藏股：'+esc(x.date)+' 公告，'+esc(x.purpose)+'，執行率 '+(x.exec_pct!=null?x.exec_pct.toFixed(1)+'%':'—')+(x.avg_price!=null?'，均價 '+px(x.avg_price):'')+(x.done?'':'，執行中')+' <small>（執行率高低請自行判讀，未設門檻）</small>');
@@ -205,7 +206,7 @@ function render(code){
     const grow=last3.length===3 && last3[1]>last3[0] && last3[2]>last3[1];
     const down=last3.length===3 && last3[1]<last3[0] && last3[2]<last3[1];
     const lab=grow?'持續成長':down?'連續下滑':'未連續成長';
-    left+=item(grow?'確認':'未確認',grow?'ok':'no','營業利益（單季，百萬元）：'+seq+'<br>最近三季：'+lab+'。2026Q3 '+fmtM(a)+' vs 去年同季 '+fmtM(y)+'（'+(yoy?'年增':'年減或持平')+'）、vs 前一季 '+fmtM(p)+'（'+(qoq?'季增':'季減或持平')+'）　<small>課程：確認營業利益是否持續成長；非常態前獲利已連續幾季下滑的公司可能撐不住。課程沒有規定要同時年增且季增，所以改看最近三個單季是否一季比一季高。基本面是確認訊號，不計入加分項數</small>');
+    left+=item(cnf(grow)?'確認':'未確認',grow?'ok':'no','營業利益（單季，百萬元）：'+seq+'<br>最近三季：'+lab+'。2026Q3 '+fmtM(a)+' vs 去年同季 '+fmtM(y)+'（'+(yoy?'年增':'年減或持平')+'）、vs 前一季 '+fmtM(p)+'（'+(qoq?'季增':'季減或持平')+'）　<small>課程：確認營業利益是否持續成長；非常態前獲利已連續幾季下滑的公司可能撐不住。課程沒有規定要同時年增且季增，所以改看最近三個單季是否一季比一季高。基本面是確認訊號，不計入加分項數</small>');
   } else if(!Object.keys(op).length){
     left+=item('資料不足','no','營業利益：財報彙總表沒有這家公司的「營業利益」欄（金融、保險、部分異業採不同格式），無法用這個指標判斷');
   } else {
@@ -223,7 +224,7 @@ function render(code){
   const mr=X.mr;
   if(mr&&mr.yoy!=null){
     const ok=mr.yoy>0;
-    left+=item(ok?'確認':'未確認',ok?'ok':'no','月營收：'+mr.ym.slice(0,3)+' 年 '+Number(mr.ym.slice(3))+' 月 '+fmtM(mr.m/1000)+' 百萬元，年增 '+(mr.yoy>0?'+':'')+mr.yoy.toFixed(1)+'%'+(mr.cum_yoy!=null?'；累計年增 '+(mr.cum_yoy>0?'+':'')+mr.cum_yoy.toFixed(1)+'%':'')+'　<small>課程：非常態下跌中月營收仍年增是成長面的重要訊號'+(mr.note&&mr.note!=='-'?'。公司備註：'+esc(mr.note):'')+'</small>');
+    left+=item(cnf(ok)?'確認':'未確認',ok?'ok':'no','月營收：'+mr.ym.slice(0,3)+' 年 '+Number(mr.ym.slice(3))+' 月 '+fmtM(mr.m/1000)+' 百萬元，年增 '+(mr.yoy>0?'+':'')+mr.yoy.toFixed(1)+'%'+(mr.cum_yoy!=null?'；累計年增 '+(mr.cum_yoy>0?'+':'')+mr.cum_yoy.toFixed(1)+'%':'')+'　<small>課程：非常態下跌中月營收仍年增是成長面的重要訊號'+(mr.note&&mr.note!=='-'?'。公司備註：'+esc(mr.note):'')+'</small>');
   } else left+=item('資料不足','no','月營收：資料不足');
   left+=item('留給你判斷','man','訂單、法說會展望：沒有可靠的結構化資料來源');
   left+=item('留給你判斷','man','產業結構／護城河：需要產業判斷，沒有客觀數據可直接判定');
@@ -238,7 +239,7 @@ function render(code){
     const above=r.cl>m[0];
     left+=item('參考','info','收盤相對'+lab+'：'+(above?'在其上':'在其下')+'　<small>收盤 '+px(r.cl)+' vs '+lab+' '+px(m[0])+'。課程看的是長均線方向，不是收盤有沒有站上</small>');
     const up=m[0]>m[1];
-    left+=item(up?'確認':'未確認',up?'ok':'no',lab+'方向：'+(up?'向上':'未向上（持平或向下）')+'，目前 '+px(m[0])+'，20 個交易日前 '+px(m[1])+'（'+pct((m[0]/m[1]-1)*100)+'）　<small>課程：跌破季線、年線時，看 5 年、10 年均線是否仍向上。長均線用 Yahoo 日線未還原收盤價計算</small>');
+    left+=item(cnf(up)?'確認':'未確認',up?'ok':'no',lab+'方向：'+(up?'向上':'未向上（持平或向下）')+'，目前 '+px(m[0])+'，20 個交易日前 '+px(m[1])+'（'+pct((m[0]/m[1]-1)*100)+'）　<small>課程：跌破季線、年線時，看 5 年、10 年均線是否仍向上。長均線用 Yahoo 日線未還原收盤價計算</small>');
     return up;
   };
   const up5=lma('5 年均線',1250,X.ma5y);
@@ -296,20 +297,108 @@ function render(code){
       left+=item('參考','info','量縮整理：低點後最低的 5 日均量 '+Math.round(se.min5[0]).toLocaleString()+' 張（'+md4(se.min5[1])+'–'+md4(se.min5[2])+'），是起跌前均量的 '+r0(se.min5[3])+'；最近 5 日均量 '+Math.round(se.r5[0]).toLocaleString()+' 張，'+r0(se.r5[1])+'　<small>課程沒有給量縮的倍數門檻，只列數字</small>');
     }
     const brk=se.close>se.peak[1];
-    left+=item(brk?'已突破':'未突破',brk?'info':'no','突破起跌點：起跌點（波段高點收盤）'+px(se.peak[1])+'，12/17 收盤 '+px(se.close)+'，'+(brk?'已突破':'尚未突破')+(se.brokeEver&&!brk?'（低點後曾突破，之後又跌回）':'')+'　<small>課程：量縮整理後上漲突破起跌點。量縮沒有倍數門檻，這裡只判斷收盤有沒有突破起跌點，不自動加分</small>');
+    left+=item(cnt(brk)?'加分':'不加分',brk?'ok':'no','突破起跌點：起跌點（波段高點收盤）'+px(se.peak[1])+'，12/17 收盤 '+px(se.close)+'，'+(brk?'已突破':'尚未突破')+(se.brokeEver&&!brk?'（低點後曾突破，之後又跌回）':'')+'　<small>課程 3-2 情緒面加分項：量縮整理後上漲突破起跌點（量縮無倍數門檻，請自行核對量縮程度）</small>');
   }
 
-  left+='<div class="grp">四大選股邏輯參考 <span class="mut">只列數字，不計入加分項數</span></div>';
-  left+=item('參考','info','市值層：'+(s.cap_rank?('第 '+s.cap_rank+' 名，'+(s.cap_rank<=50?'前 50 大':s.cap_rank<=100?'51–100 大':'100 大以後')):'—'));
+  left+='<div class="grp">六、3-2 四大選股邏輯與二手價 <span class="mut">依 3-2 原文條件列入加分項（只加分不扣分）</span></div>';
+  const top50=s.cap_rank&&s.cap_rank<=50;
+  const nearLong=top50&&((X.ma5y&&r.cl<=X.ma5y[0])||(X.ma10y&&r.cl<=X.ma10y[0]));
+  left+=item(top50?(cnt(nearLong)?'加分':'不加分'):'參考',nearLong?'ok':(top50?'no':'info'),'權值股（市值層）：'+(s.cap_rank?('第 '+s.cap_rank+' 名，'+(top50?'前 50 大（50% 層）':s.cap_rank<=100?'51–100 大（30% 層）':'100 大以後（20% 層）')):'—')+(top50?(nearLong?'；收盤已落入 5 年或 10 年均線之下':'；收盤尚在 5 年與 10 年均線之上'):'')+'　<small>課程 3-2：前 50 大權值股越靠近或落入 5–10 年線優勢越大（未自訂接近比例，只判收盤是否 ≤ 5 年或 10 年線）</small>');
   const y=s.val&&s.val.yld;
-  left+=item('參考','info','殖利率：'+(y!=null?y.toFixed(2)+'%':'—')+'　<small>課程：平時 4–6%，非常態大跌時被拉到 8–10% 以上</small>');
+  const hiYld=y!=null&&y>=8;
+  left+=item(y!=null?(cnt(hiYld)?'加分':'不加分'):'資料不足',hiYld?'ok':'no','高殖利率股：'+(y!=null?y.toFixed(2)+'%':'—')+(hiYld?'（≥ 8%）':'')+'　<small>課程 3-2：平時 4–6%，非常態大跌時被拉到 8–10% 以上</small>');
   const pb=s.val&&s.val.pb;
-  left+=item('參考','info','股價淨值比：'+(pb!=null?pb.toFixed(2):'—')+(pb!=null?(pb<1?'（低於 1）':'（高於 1）'):'')+'　<small>課程：原本長年 &gt;1、因下跌跌到 &lt;1 才是價值區，需看歷史</small>');
+  const lowPb=pb!=null&&pb<1;
+  left+=item(pb!=null?(cnt(lowPb)?'加分':'不加分'):'資料不足',lowPb?'ok':'no','股價淨值比 &lt; 1：'+(pb!=null?pb.toFixed(2):'—')+(pb!=null?(lowPb?'（低於 1）':'（高於 1）'):'')+'　<small>課程 3-2：原本長年 &gt;1、因下跌跌到 &lt;1 才是價值區，需確認歷史與穩定獲利</small>');
   const avgs=bb.filter(x=>x.avg_price!=null);
-  left+=item('參考','info','二手價（歷次庫藏股買回均價）：'+(avgs.length?avgs.map(x=>x.date.slice(0,7)+' '+px(x.avg_price)).join('、'):'無庫藏股均價紀錄')+(avgs.length?'　<small>現價 '+px(r.cl)+'</small>':''));
+  const belowBb=avgs.length>0&&r.cl<=avgs[0].avg_price;
+  left+=item(avgs.length?(cnt(belowBb)?'加分':'不加分'):'不加分',belowBb?'ok':'no','二手價（歷次庫藏股買回均價）：'+(avgs.length?avgs.map(x=>x.date.slice(0,7)+' '+px(x.avg_price)).join('、'):'無庫藏股均價紀錄')+(avgs.length?'；現價 '+px(r.cl)+(belowBb?' ≤ 最近一次買回均價 '+px(avgs[0].avg_price):' ＞ 最近一次買回均價 '+px(avgs[0].avg_price)):'')+'　<small>課程 3-2：股價跌破或接近歷次庫藏股買回均價為二手價參考區間（未自訂接近比例，只判現價是否 ≤ 最近一次買回均價）</small>');
+  const bv=(pb!=null&&pb>0)?(r.cl/pb):null;
+  if(bv!=null&&bv<10){
+    left=item('排除提醒','man','估算每股淨值約 '+bv.toFixed(2)+' 元（收盤 ÷ 股價淨值比），低於面額 10 元　<small>課程 3-2：排除雞蛋水餃股、每股淨值低於 10 元的公司（下市風險較高）。僅提醒，不扣分</small>')+left;
+  }
+
+  // ---------- 左右側綜合判斷（供 KAI 判斷） ----------
+  const lBonusNames=[];
+  if(bb26.length) lBonusNames.push('2026 庫藏股');
+  if(se && se.close>se.peak[1]) lBonusNames.push('突破起跌點');
+  if(belowBb) lBonusNames.push('二手價（≤最近庫藏股均價）');
+  if(hiYld) lBonusNames.push('高殖利率≥8%');
+  if(lowPb) lBonusNames.push('淨值比<1');
+  if(nearLong) lBonusNames.push('權值股落入長均線下');
+
+  const lConfNames=[];
+  if(beat===true) lConfNames.push('前三季EPS賺贏去年');
+  if(op['2026Q3']!=null&&op['2026Q2']!=null&&op['2025Q3']!=null){
+    const qs=oq.filter(q=>op[q]!=null);
+    const l3=qs.slice(-3).map(q=>op[q]);
+    if(l3.length===3&&l3[1]>l3[0]&&l3[2]>l3[1]) lConfNames.push('營業利益近三季成長');
+  }
+  if(mr&&mr.yoy>0) lConfNames.push('月營收年增');
+  if(X.ma5y&&X.ma5y[0]>X.ma5y[1]) lConfNames.push('5年線向上');
+  if(X.ma10y&&X.ma10y[0]>X.ma10y[1]) lConfNames.push('10年線向上');
+
+  let lStatus='', lCls='no', lDesc='';
+  if(bv!=null&&bv<10){
+    lStatus='左側：建議避開（觸發 3-2 排除提醒）';
+    lCls='no';
+    lDesc='估算每股淨值約 '+bv.toFixed(2)+' 元，低於面額 10 元，3-2 歸類為下市風險較高族群，左側先避開。';
+  } else if(L>=1 && C>=2){
+    lStatus='左側：符合觀察條件，可進一步判讀';
+    lCls='ok';
+    lDesc='符合 '+L+' 項 3-2 加分（'+lBonusNames.join('、')+'）與 '+C+' 項基本／技術確認（'+lConfNames.join('、')+'）。仍請自行核對新聞面、訂單展望與自由現金流。';
+  } else if(L>=1 || C>=3){
+    lStatus='左側：部分符合，列追蹤觀察';
+    lCls='warn';
+    lDesc='符合 '+L+' 項 3-2 加分'+(lBonusNames.length?'（'+lBonusNames.join('、')+'）':'')+'、'+C+' 項確認訊號'+(lConfNames.length?'（'+lConfNames.join('、')+'）':'')+'。條件還不夠完整，可先追蹤等更多加分訊號。';
+  } else {
+    lStatus='左側：目前條件不足';
+    lCls='no';
+    lDesc='3-2 自動加分 '+L+' 項、確認訊號 '+C+' 項，目前看不到明顯的左側布局訊號。';
+  }
+
+  const f_v=pv(s);
+  const r_o=s.obs||{watch:[],few:[]};
+  const r_rep=r_o.watch.length+r_o.few.length;
+  const r_both=!!(f_v&&f_v.nH>=1&&f_v.ratio!=null&&f_v.ratio>=2);
+  let rStatus='', rCls='no', rDesc='';
+  if(EXCL[code]){
+    rStatus='右側：已排除在下單規劃之外';
+    rCls='no';
+    rDesc=esc(EXCL[code])+'，不納入右側下單規劃。';
+  } else if(limitUp){
+    rStatus='右側：今日漲停不追（且大盤停手）';
+    rCls='no';
+    rDesc='規則 27 漲停不追，加上目前大盤右側停手，不下單。';
+  } else if(r_both && r_rep>=2){
+    rStatus='右側：個股條件符合，但大盤停手（先看、不下單）';
+    rCls='warn';
+    rDesc='個股已出現型態一價量同突破（創 '+f_v.nH+' 日高、量 '+f_v.ratio.toFixed(2)+' 倍），且重複出現在觀察名單（'+r_rep+' 次）。但目前連續無觀察類股，大盤右側停手，須等觀察類股連兩天出現再動作。';
+  } else if(r_both){
+    rStatus='右側：個股價量突破，未重複上榜且大盤停手';
+    rCls='warn';
+    rDesc='個股出現價量同突破（創 '+f_v.nH+' 日高、量 '+f_v.ratio.toFixed(2)+' 倍），但尚未在觀察名單重複出現（'+r_rep+' 次），且大盤右側目前停手，暫不下單。';
+  } else if(r_rep>=2){
+    rStatus='右側：有重複上榜，但尚未價量突破（大盤停手）';
+    rCls='warn';
+    rDesc='曾在觀察／稍微觀察名單出現 '+r_rep+' 次，但收盤尚未出現價量同突破，加上大盤右側停手，先保留觀察。';
+  } else {
+    rStatus='右側：目前不符合（且大盤停手）';
+    rCls='no';
+    rDesc='個股尚未出現型態一價量同突破，也未重複出現在觀察名單，加上大盤右側目前停手，不符合右側操作條件。';
+  }
+
+  const vhtml='<div class="card" id="verdictcard"><h2 class="sec">左右側綜合判斷 <small style="font-weight:400;color:#94a3b8">先看結論，細節在下方</small></h2>'
+   +'<div class="verd">'
+   +'<div class="vbox"><div class="vt">左側布局（3-2 五大面向＋四大邏輯）</div><div class="vs '+lCls+'">'+lStatus+'</div><div class="vd">'+lDesc+'</div></div>'
+   +'<div class="vbox"><div class="vt">右側動能（4-1 價量型態＋觀察名單＋大盤門檻）</div><div class="vs '+rCls+'">'+rStatus+'</div><div class="vd">'+rDesc+'</div></div>'
+   +'</div>'
+   +'<div class="mut" style="margin-top:8px">依課程、文章與 Podcast 規則推論，不是 Wade 本人的話，不構成投資建議。</div>'
+   +'</div>';
+  h=h.replace('<!--VERDICT_SLOT-->', vhtml);
 
   h+='<div class="card" id="leftcard"><h2 class="sec L">左側條件・五大面向（只加分不扣分）</h2>'
-   +'<div class="cnt"><div class="b">符合的加分項 <b id="lc">'+L+'</b> 項</div><div class="b mut">課程：加分項目越多越值得關注。不配分數、不扣分。「留給你判斷」是資料無法判定的項目。</div></div>'
+   +'<div class="cnt"><div class="b">3-2 可自動判定的加分項 <b id="lc">'+L+'</b> 項　｜　基本／技術確認訊號 <b>'+C+'</b> 項</div><div class="b mut">課程 3-2：只加分不扣分。自動加分列入：2026 庫藏股、情緒面突破起跌點、二手價（≤ 最近一次庫藏股均價）、高殖利率（≥ 8%）、股價淨值比 &lt; 1、前 50 大權值股落入 5/10 年線下。「留給你判斷」是資料無法判定的項目。</div></div>'
    +left+'</div>';
 
   // ---------- 右側條件 ----------
