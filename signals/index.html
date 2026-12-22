@@ -43,11 +43,11 @@ svg{width:100%;height:auto;display:block}
 details{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:12px}
 details summary{cursor:pointer;font-weight:600;font-size:15px}
 details details{background:#1e222b;margin:10px 0 0}
-details ul{margin:8px 0 2px;padding-left:18px;font-size:13px;color:#c9ced6}details li{margin:3px 0}
+details.more-logs{background:transparent;border:1px solid #2a2f39;border-radius:8px;padding:6px 10px;margin:8px 0 0}details.more-logs summary{font-weight:500;font-size:13px;color:var(--mut)}details.more-logs[open] summary{margin-bottom:4px}details ul{margin:8px 0 2px;padding-left:18px;font-size:13px;color:#c9ced6}details li{margin:3px 0}
 .foot{color:var(--mut);font-size:11px;padding:0 4px 24px}
 #err{display:none;background:#43191c;color:#ffb3b3;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:13px}
 a.stk{color:#33e1f0;text-decoration:none;border-bottom:1px dashed #33e1f088;cursor:pointer}.tb th[data-s]{cursor:pointer;user-select:none}
-html{background:#0f1115}html.light{filter:invert(1) hue-rotate(180deg)}html.light img,html.light video{filter:invert(1) hue-rotate(180deg)}.thm{background:none;border:1px solid #2a2f39;color:#8b929c;border-radius:8px;padding:4px 9px;font-size:13px;cursor:pointer;white-space:nowrap}.pk{white-space:nowrap}.sep{margin-right:1px}.bk{display:inline-block;font-size:10.5px;line-height:1.45;padding:0 5px;margin-left:3px;border-radius:5px;background:#3a2f14;color:#ffc35c;white-space:nowrap;vertical-align:1px;font-weight:500}.bk.w{background:#252a34;color:#9aa3af}.bk.hist{background:#4a1f24;color:#ff8a80}.bknote{color:var(--mut);font-size:11px;line-height:1.5;margin-top:4px}</style><link rel="icon" href="../favicon.png?v=1"><link rel="apple-touch-icon" href="../icon-180.png?v=1"></head><body><div class="wrap">
+html{background:#0f1115}html.light{filter:invert(1) hue-rotate(180deg)}html.light img,html.light video{filter:invert(1) hue-rotate(180deg)}.thm{background:none;border:1px solid #2a2f39;color:#8b929c;border-radius:8px;padding:4px 9px;font-size:13px;cursor:pointer;white-space:nowrap}.pk{display:inline;white-space:normal;overflow-wrap:anywhere}.pk a.stk{white-space:nowrap}.log .lb,.log .bknote{max-width:100%;min-width:0;overflow-wrap:anywhere}.sep{margin-right:1px}.bk{display:inline-block;font-size:10.5px;line-height:1.45;padding:0 5px;margin-left:3px;border-radius:5px;background:#3a2f14;color:#ffc35c;white-space:nowrap;vertical-align:1px;font-weight:500;max-width:100%}.bk.w{background:#252a34;color:#9aa3af}.bk.hist{background:#4a1f24;color:#ff8a80}.bknote{color:var(--mut);font-size:11px;line-height:1.5;margin-top:4px}</style><link rel="icon" href="../favicon.png?v=1"><link rel="apple-touch-icon" href="../icon-180.png?v=1"></head><body><div class="wrap">
 <div style="display:flex;justify-content:flex-end;margin:-2px 0 6px"><button id="thm" class="thm" type="button"></button></div><div class="nav"><a href="../#intra">今日盤中</a><a href="../#heat">族群熱力</a><a href="../#inst">法人同步</a><a href="../#perf">個股業績</a><a class="on" href="./">非常態投資</a><a href="../lr/">個股左右側條件</a><a href="../#asset">資產</a></div>
 <div id="err"></div>
 <h1>非常態訊號儀表板｜機會與風險判讀</h1>
@@ -286,7 +286,7 @@ function render(J){
     <div class="met warning"><div class="v">${sk.current} / ${sk.record}</div><div class="l">連續無觀察類股（日）</div><div class="d">紀錄 ${sk.record}（前紀錄 ${sk.prev_record}）</div></div>
    </div>
    <div class="rows">${cells.map(c=>`<div class="row"><div class="t">${c.name}</div><div class="w">${fmt(c.why)}</div><span class="pill ${ST[c.st].tone||''}">${ST[c.st].label}</span></div>`).join('')}</div>
-   <dl class="props"><dt>觀察類股（${esc(last.date)}）</dt><dd>${pickB(last.watch,last.date)}</dd><dt>稍微觀察類股</dt><dd>${pickB(last.few,last.date)}</dd>${bkNote(last,true)}<dt>完全沒有觀察類股</dt><dd>${esc(D.no_watch.days.join('、'))}</dd></dl></div>`;
+   <dl class="props"><dt>觀察類股（${esc(last.date)}）</dt><dd>${pickL(last.watch)}</dd><dt>稍微觀察類股</dt><dd>${pickL(last.few)}</dd><dt>完全沒有觀察類股</dt><dd>${esc(D.no_watch.days.join('、'))}</dd></dl></div>`;
   h+=`<div class="card"><h2>操作方向</h2><div class="cap">${esc(A.disclaimer)}｜規則更新：${esc(A.rules_updated)}${A.as_of?`｜判讀日 ${esc(A.as_of)}`:''}</div>
    <dl class="props"><dt>階段</dt><dd>${esc(A.stage)}</dd><dt>左側／右側</dt><dd>${esc(A.side)}</dd><dt>部位</dt><dd>${esc(A.size)}</dd><dt>哪筆錢</dt><dd>${esc(A.money)}</dd></dl>
    <div class="call warning"><b style="display:block;margin-bottom:4px">今日對應</b>${fmt(A.text)}</div></div>`;
@@ -303,7 +303,9 @@ function render(J){
    <div class="card"><h2>市場廣度（indusmapk）</h2><div class="cap">${esc(D.indusmapk.market)}｜${esc(D.indusmapk.as_of)}</div>${tbl(['均線','站上比例','站上／在下','新高／新低'],D.indusmapk.rows.map(r=>tr(r.map(esc))))}<div class="cap" style="margin-top:8px">跌破年線／月線比例（上市櫃普通股，官方收盤自算）｜拖曳看各日</div><div id="breadth_ch" style="min-height:210px"></div></div></div>`;
   h+=daytradeCard(D.daytrade);
   h+=arrCard(D.ma_arrangement);
-  h+=`<div class="card"><h2>每日風險紀錄</h2><div class="cap">新到舊</div>${[...RISK].reverse().map(r=>`<div class="log"><div class="lh"><b>${esc(r.date)}</b><span>${esc(r.verdict)}</span><span>亮 ${r.lit} / 5</span><span class="mut">${esc(r.trend)}</span></div><div class="lb">${fmt(r.note)}</div></div>`).join('')}</div>`;
+  const riskRow=r=>`<div class="log"><div class="lh"><b>${esc(r.date)}</b><span>${esc(r.verdict)}</span><span>亮 ${r.lit} / 5</span><span class="mut">${esc(r.trend)}</span></div><div class="lb">${fmt(r.note)}</div></div>`;
+  {const RR=[...RISK].reverse();const older=RR.slice(3);h+=`<div class="card"><h2>每日風險紀錄</h2><div class="cap">新到舊</div>${RR.slice(0,3).map(riskRow).join('')}${older.length?`<details class="more-logs"><summary>展開其餘 ${older.length} 筆歷史紀錄</summary>${older.map(riskRow).join('')}</details>`:''}</div>`;}
+
   h+=`<div class="card"><h2>每日觀察類股紀錄</h2><div class="cap">KAI 提供，盤面觀察，非買賣建議｜新到舊</div>${[...DAILY].reverse().map(d=>`<div class="log"><div class="lh"><b>${esc(d.date)}</b>${d.note?`<span class="mut">${esc(d.note)}</span>`:''}</div><div class="lb">觀察類股：${pickB(d.watch,d.date)}</div>${(d.few&&d.few.length)?`<div class="lb">稍微觀察：${pickB(d.few,d.date)}</div>`:''}${bkNote(d,false)}</div>`).join('')}</div>`;
   h+=`<details><summary>判讀規則</summary><div class="cap" style="margin-top:6px">${esc(RU.caption)}</div><ul>${(RU.judge||[]).map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>
    <details><summary>操作規則</summary><ul>${(RU.ops||[]).map(x=>`<li>${fmt(x)}</li>`).join('')}</ul></details></details>`;
