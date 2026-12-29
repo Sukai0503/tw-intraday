@@ -1,7 +1,7 @@
 {
  "DATA": {
   "trade_date": "2026-12-28",
-  "updated_at": "2026-12-29 06:00（台北時間）",
+  "updated_at": "2026-12-29 17:01（台北時間）",
   "taiex": {
    "close": {
     "v": 37870.34,
@@ -568,23 +568,70 @@
    }
   },
   "buybacks": {
-   "as_of": "2026-12-28",
-   "coverage_start": "2026-08-20",
+   "as_of": "2026-12-29",
+   "coverage_start": "2026-08-21",
    "hist_lookback_from": "2016",
    "counts": {
-    "d1": 1,
+    "d1": 2,
     "d5": 11,
     "d20": 59,
-    "mtd": 52
+    "mtd": 54
    },
    "monthly": {
-    "2026-08": 3,
+    "2026-08": 2,
     "2026-09": 10,
     "2026-10": 4,
     "2026-11": 79,
-    "2026-12": 52
+    "2026-12": 54
    },
    "list": [
+    {
+     "date": "2026-12-29",
+     "market": "上市",
+     "code": "8021",
+     "name": "尖點",
+     "lots": 600,
+     "pct": 0.4,
+     "issued_total": 151329590.0,
+     "issued_lots": 151330,
+     "price": "140～300",
+     "purpose": "轉讓員工",
+     "done": false,
+     "hist_exec_avg": 65.4,
+     "hist_exec_count": 2,
+     "hist_exec_recent": [
+      {
+       "date": "2025-04-10",
+       "planned_lots": 1000,
+       "actual_lots": 808,
+       "exec_pct": 80.8
+      },
+      {
+       "date": "2016-03-14",
+       "planned_lots": 3000,
+       "actual_lots": 1500,
+       "exec_pct": 50.0
+      }
+     ],
+     "hist_lookback_from": "2016"
+    },
+    {
+     "date": "2026-12-29",
+     "market": "上櫃",
+     "code": "4747",
+     "name": "強生*",
+     "lots": 2000,
+     "pct": 2.2,
+     "issued_total": 90922064.0,
+     "issued_lots": 90922,
+     "price": "13.23～23.51",
+     "purpose": "轉讓員工",
+     "done": false,
+     "hist_exec_avg": null,
+     "hist_exec_count": 0,
+     "hist_exec_recent": [],
+     "hist_lookback_from": "2016"
+    },
     {
      "date": "2026-12-28",
      "market": "上市",
@@ -4054,17 +4101,6 @@
   "ma_cycle": {
    "taiex": [
     {
-     "date": "2026-12-14",
-     "close": 37028.17,
-     "ma5": 38066.56,
-     "ma20": 39223.7,
-     "ma60": 43867.62,
-     "ma20_slope": -200.6,
-     "order": "60MA>20MA>5MA",
-     "stage": 4,
-     "desc": "空頭排列，下跌段"
-    },
-    {
      "date": "2026-12-15",
      "close": 36102.06,
      "ma5": 37491.61,
@@ -4159,6 +4195,17 @@
      "ma20": 38859.0,
      "ma60": 42482.3,
      "ma20_slope": -71.89,
+     "order": "60MA>20MA>5MA",
+     "stage": 4,
+     "desc": "空頭排列，下跌段"
+    },
+    {
+     "date": "2026-12-29",
+     "close": 38774.44,
+     "ma5": 38124.68,
+     "ma20": 38741.75,
+     "ma60": 42329.54,
+     "ma20_slope": -117.26,
      "order": "60MA>20MA>5MA",
      "stage": 4,
      "desc": "空頭排列，下跌段"
@@ -4284,14 +4331,14 @@
   "reclaim": {
    "as_of": "2026-12-28",
    "as_of_time": null,
-   "updated_at": "2026-12-29 06:02:44",
-   "px_source": "官方收盤（證交所 STOCK_DAY_ALL、櫃買每日收盤）",
+   "updated_at": "2026-12-29 17:03:55",
+   "px_source": "官方收盤（證交所／櫃買每日收盤，本機 daily_ohlc 快取）",
    "px_source_short": "官方收盤",
    "official": true,
    "universe_kind": "all",
    "universe_label": "全上市櫃普通股",
    "universe_note": "上市＋上櫃普通股（4位數代號，不含ETF／ETN／權證／特別股／存託憑證），無股本、流動性過濾",
-   "universe_codes": 1996,
+   "universe_codes": 1999,
    "universe_n": 1949,
    "skipped": {
     "no_bar": 44,
@@ -4323,7 +4370,7 @@
      "px": 41.5,
      "chg_pct": 9.93,
      "low": 39.55,
-     "vol": 489.802,
+     "vol": 468,
      "vs20": 28.62,
      "vs60": 18.5,
      "above_20": true,
@@ -4344,7 +4391,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 12.64
+     "vol_ratio": 12.08
     },
     {
      "code": "2851",
@@ -4355,7 +4402,7 @@
      "px": 50.7,
      "chg_pct": 9.98,
      "low": 46.4,
-     "vol": 9651.752,
+     "vol": 3173,
      "vs20": 18.6,
      "vs60": 10.88,
      "above_20": true,
@@ -4376,7 +4423,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.91
+     "vol_ratio": 0.63
     },
     {
      "code": "4195",
@@ -4387,7 +4434,7 @@
      "px": 13.9,
      "chg_pct": 9.88,
      "low": 13.7,
-     "vol": 371.361,
+     "vol": 296,
      "vs20": 17.42,
      "vs60": 1.22,
      "above_20": true,
@@ -4408,7 +4455,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 5.36
+     "vol_ratio": 4.27
     },
     {
      "code": "3379",
@@ -4419,7 +4466,7 @@
      "px": 35.1,
      "chg_pct": 9.86,
      "low": 32.85,
-     "vol": 4425.581,
+     "vol": 4337,
      "vs20": 16.31,
      "vs60": 20.96,
      "above_20": true,
@@ -4440,7 +4487,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 2.55
+     "vol_ratio": 2.5
     },
     {
      "code": "2033",
@@ -4451,7 +4498,7 @@
      "px": 78.1,
      "chg_pct": 10.0,
      "low": 70.3,
-     "vol": 1441.464,
+     "vol": 1359,
      "vs20": 13.9,
      "vs60": 18.63,
      "above_20": true,
@@ -4472,7 +4519,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 2.04
+     "vol_ratio": 1.92
     },
     {
      "code": "6446",
@@ -4483,7 +4530,7 @@
      "px": 1445.0,
      "chg_pct": 0.35,
      "low": 1385.0,
-     "vol": 3632.345,
+     "vol": 2176,
      "vs20": 13.4,
      "vs60": 17.27,
      "above_20": true,
@@ -4504,7 +4551,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 1.28
+     "vol_ratio": 0.77
     },
     {
      "code": "3152",
@@ -4515,7 +4562,7 @@
      "px": 209.0,
      "chg_pct": 1.7,
      "low": 199.0,
-     "vol": 104.255,
+     "vol": 50,
      "vs20": 9.22,
      "vs60": 2.38,
      "above_20": true,
@@ -4536,7 +4583,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.72
+     "vol_ratio": 0.35
     },
     {
      "code": "9935",
@@ -4547,7 +4594,7 @@
      "px": 21.95,
      "chg_pct": 8.4,
      "low": 20.2,
-     "vol": 1751.691,
+     "vol": 803,
      "vs20": 8.99,
      "vs60": 14.1,
      "above_20": true,
@@ -4568,7 +4615,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 6.61
+     "vol_ratio": 3.03
     },
     {
      "code": "6645",
@@ -4579,7 +4626,7 @@
      "px": 13.0,
      "chg_pct": 9.7,
      "low": 12.4,
-     "vol": 135.94,
+     "vol": 123,
      "vs20": 8.76,
      "vs60": 3.2,
      "above_20": true,
@@ -4600,7 +4647,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 5.42
+     "vol_ratio": 4.9
     },
     {
      "code": "2419",
@@ -4611,7 +4658,7 @@
      "px": 25.15,
      "chg_pct": 2.03,
      "low": 24.7,
-     "vol": 2056.719,
+     "vol": 1544,
      "vs20": 8.02,
      "vs60": 0.69,
      "above_20": true,
@@ -4632,7 +4679,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.93
+     "vol_ratio": 1.45
     },
     {
      "code": "4106",
@@ -4643,7 +4690,7 @@
      "px": 26.8,
      "chg_pct": 3.47,
      "low": 26.05,
-     "vol": 2153.333,
+     "vol": 1787,
      "vs20": 7.67,
      "vs60": 10.17,
      "above_20": true,
@@ -4664,7 +4711,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 13.61
+     "vol_ratio": 11.29
     },
     {
      "code": "6516",
@@ -4675,7 +4722,7 @@
      "px": 57.5,
      "chg_pct": 0.0,
      "low": 57.5,
-     "vol": 425.134,
+     "vol": 336,
      "vs20": 6.59,
      "vs60": 5.81,
      "above_20": true,
@@ -4696,7 +4743,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 8.34
+     "vol_ratio": 6.59
     },
     {
      "code": "7732",
@@ -4707,7 +4754,7 @@
      "px": 32.1,
      "chg_pct": -0.31,
      "low": 32.05,
-     "vol": 31.195,
+     "vol": 10,
      "vs20": 6.06,
      "vs60": 1.74,
      "above_20": true,
@@ -4728,7 +4775,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 3.39
+     "vol_ratio": 1.09
     },
     {
      "code": "1432",
@@ -4739,7 +4786,7 @@
      "px": 14.3,
      "chg_pct": 0.7,
      "low": 13.9,
-     "vol": 137.325,
+     "vol": 85,
      "vs20": 5.59,
      "vs60": 0.76,
      "above_20": true,
@@ -4760,7 +4807,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 2.58
+     "vol_ratio": 1.59
     },
     {
      "code": "1447",
@@ -4771,7 +4818,7 @@
      "px": 6.18,
      "chg_pct": 5.28,
      "low": 5.8,
-     "vol": 829.346,
+     "vol": 228,
      "vs20": 4.52,
      "vs60": 1.78,
      "above_20": true,
@@ -4792,7 +4839,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.95
+     "vol_ratio": 0.54
     },
     {
      "code": "2211",
@@ -4803,7 +4850,7 @@
      "px": 78.5,
      "chg_pct": 0.0,
      "low": 77.7,
-     "vol": 3116.116,
+     "vol": 553,
      "vs20": 4.04,
      "vs60": 1.03,
      "above_20": true,
@@ -4824,7 +4871,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.53
+     "vol_ratio": 0.27
     },
     {
      "code": "7760",
@@ -4833,9 +4880,9 @@
       "觀光餐旅"
      ],
      "px": 32.95,
-     "chg_pct": 0.0,
+     "chg_pct": null,
      "low": 31.2,
-     "vol": 563.765,
+     "vol": 111,
      "vs20": 3.71,
      "vs60": 2.15,
      "above_20": true,
@@ -4856,7 +4903,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 13.07
+     "vol_ratio": 2.57
     },
     {
      "code": "7811",
@@ -4867,7 +4914,7 @@
      "px": 74.5,
      "chg_pct": 2.05,
      "low": 74.5,
-     "vol": 1.004,
+     "vol": null,
      "vs20": 3.06,
      "vs60": 2.48,
      "above_20": true,
@@ -4888,7 +4935,7 @@
      "stage": 6,
      "stage_desc": "牛市起步",
      "ma_order": "5MA>60MA>20MA",
-     "vol_ratio": 0.14
+     "vol_ratio": null
     },
     {
      "code": "1233",
@@ -4899,7 +4946,7 @@
      "px": 28.4,
      "chg_pct": -0.7,
      "low": 28.35,
-     "vol": 35.649,
+     "vol": 29,
      "vs20": 2.83,
      "vs60": 1.71,
      "above_20": true,
@@ -4920,7 +4967,7 @@
      "stage": 6,
      "stage_desc": "牛市起步",
      "ma_order": "5MA>60MA>20MA",
-     "vol_ratio": 1.68
+     "vol_ratio": 1.37
     },
     {
      "code": "6719",
@@ -4931,7 +4978,7 @@
      "px": 174.0,
      "chg_pct": -0.29,
      "low": 172.5,
-     "vol": 233.103,
+     "vol": 150,
      "vs20": 2.65,
      "vs60": 0.15,
      "above_20": true,
@@ -4952,7 +4999,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.55
+     "vol_ratio": 0.36
     },
     {
      "code": "4994",
@@ -4963,7 +5010,7 @@
      "px": 80.8,
      "chg_pct": -1.34,
      "low": 79.1,
-     "vol": 13.05,
+     "vol": 8,
      "vs20": 1.69,
      "vs60": 0.57,
      "above_20": true,
@@ -4984,7 +5031,7 @@
      "stage": 6,
      "stage_desc": "牛市起步",
      "ma_order": "5MA>60MA>20MA",
-     "vol_ratio": 0.72
+     "vol_ratio": 0.44
     },
     {
      "code": "3489",
@@ -4995,7 +5042,7 @@
      "px": 22.7,
      "chg_pct": -1.3,
      "low": 22.1,
-     "vol": 10.0,
+     "vol": 5,
      "vs20": 1.65,
      "vs60": 0.44,
      "above_20": true,
@@ -5016,7 +5063,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.4
+     "vol_ratio": 0.2
     },
     {
      "code": "5478",
@@ -5027,7 +5074,7 @@
      "px": 97.1,
      "chg_pct": -1.42,
      "low": 96.5,
-     "vol": 62.299,
+     "vol": 42,
      "vs20": 1.64,
      "vs60": 0.92,
      "above_20": true,
@@ -5048,7 +5095,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.88
+     "vol_ratio": 0.59
     },
     {
      "code": "2597",
@@ -5059,7 +5106,7 @@
      "px": 199.0,
      "chg_pct": -1.49,
      "low": 197.0,
-     "vol": 598.963,
+     "vol": 182,
      "vs20": 1.22,
      "vs60": 11.18,
      "above_20": true,
@@ -5080,7 +5127,7 @@
      "stage": 2,
      "stage_desc": "短期停頓（整理）",
      "ma_order": "20MA>5MA>60MA",
-     "vol_ratio": 0.69
+     "vol_ratio": 0.21
     },
     {
      "code": "6703",
@@ -5091,7 +5138,7 @@
      "px": 97.0,
      "chg_pct": 0.31,
      "low": 96.1,
-     "vol": 30.757,
+     "vol": 16,
      "vs20": 1.13,
      "vs60": 0.79,
      "above_20": true,
@@ -5112,7 +5159,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.57
+     "vol_ratio": 0.3
     },
     {
      "code": "9949",
@@ -5123,7 +5170,7 @@
      "px": 24.6,
      "chg_pct": 3.14,
      "low": 23.7,
-     "vol": 228.234,
+     "vol": 10,
      "vs20": 1.12,
      "vs60": 1.86,
      "above_20": true,
@@ -5144,18 +5191,18 @@
      "stage": 3,
      "stage_desc": "熊市入口",
      "ma_order": "20MA>60MA>5MA",
-     "vol_ratio": 2.64
+     "vol_ratio": 0.12
     },
     {
      "code": "2474",
      "name": "可成",
      "groups": [
-      "其他電子"
+      "滑軌機殼"
      ],
      "px": 200.5,
      "chg_pct": 0.0,
      "low": 197.5,
-     "vol": 3711.003,
+     "vol": 2084,
      "vs20": 1.03,
      "vs60": 1.92,
      "above_20": true,
@@ -5176,7 +5223,7 @@
      "stage": 3,
      "stage_desc": "熊市入口",
      "ma_order": "20MA>60MA>5MA",
-     "vol_ratio": 1.71
+     "vol_ratio": 0.96
     },
     {
      "code": "2643",
@@ -5187,7 +5234,7 @@
      "px": 67.9,
      "chg_pct": 0.74,
      "low": 67.1,
-     "vol": 9.569,
+     "vol": null,
      "vs20": 0.97,
      "vs60": 4.3,
      "above_20": true,
@@ -5208,7 +5255,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 0.69
+     "vol_ratio": null
     },
     {
      "code": "2432",
@@ -5219,7 +5266,7 @@
      "px": 28.0,
      "chg_pct": 0.54,
      "low": 27.8,
-     "vol": 27.037,
+     "vol": 22,
      "vs20": 0.96,
      "vs60": 0.62,
      "above_20": true,
@@ -5240,7 +5287,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.01
+     "vol_ratio": 0.82
     },
     {
      "code": "2618",
@@ -5251,7 +5298,7 @@
      "px": 45.9,
      "chg_pct": 0.66,
      "low": 45.2,
-     "vol": 28164.831,
+     "vol": 6489,
      "vs20": 0.93,
      "vs60": 3.1,
      "above_20": true,
@@ -5272,7 +5319,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 0.58
+     "vol_ratio": 0.13
     },
     {
      "code": "5903",
@@ -5283,7 +5330,7 @@
      "px": 190.5,
      "chg_pct": -0.26,
      "low": 187.0,
-     "vol": 131.371,
+     "vol": 107,
      "vs20": 0.83,
      "vs60": 2.09,
      "above_20": true,
@@ -5304,7 +5351,7 @@
      "stage": 2,
      "stage_desc": "短期停頓（整理）",
      "ma_order": "20MA>5MA>60MA",
-     "vol_ratio": 3.02
+     "vol_ratio": 2.46
     },
     {
      "code": "2852",
@@ -5315,7 +5362,7 @@
      "px": 28.0,
      "chg_pct": -0.36,
      "low": 27.85,
-     "vol": 141.768,
+     "vol": 95,
      "vs20": 0.82,
      "vs60": 0.48,
      "above_20": true,
@@ -5336,7 +5383,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.67
+     "vol_ratio": 0.45
     },
     {
      "code": "9917",
@@ -5347,7 +5394,7 @@
      "px": 106.0,
      "chg_pct": 0.95,
      "low": 104.5,
-     "vol": 424.538,
+     "vol": 82,
      "vs20": 0.78,
      "vs60": 0.02,
      "above_20": true,
@@ -5368,7 +5415,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.17
+     "vol_ratio": 0.23
     },
     {
      "code": "6807",
@@ -5379,7 +5426,7 @@
      "px": 33.8,
      "chg_pct": 1.05,
      "low": 32.8,
-     "vol": 6.01,
+     "vol": 6,
      "vs20": 0.57,
      "vs60": 1.31,
      "above_20": true,
@@ -5411,7 +5458,7 @@
      "px": 40.65,
      "chg_pct": 0.0,
      "low": 39.5,
-     "vol": 8.0,
+     "vol": 3,
      "vs20": 0.55,
      "vs60": 1.25,
      "above_20": true,
@@ -5432,7 +5479,7 @@
      "stage": 3,
      "stage_desc": "熊市入口",
      "ma_order": "20MA>60MA>5MA",
-     "vol_ratio": 1.17
+     "vol_ratio": 0.44
     },
     {
      "code": "4173",
@@ -5443,7 +5490,7 @@
      "px": 18.45,
      "chg_pct": 0.82,
      "low": 18.25,
-     "vol": 5.038,
+     "vol": null,
      "vs20": 0.46,
      "vs60": 2.99,
      "above_20": true,
@@ -5464,7 +5511,7 @@
      "stage": 2,
      "stage_desc": "短期停頓（整理）",
      "ma_order": "20MA>5MA>60MA",
-     "vol_ratio": 0.08
+     "vol_ratio": null
     },
     {
      "code": "6743",
@@ -5475,7 +5522,7 @@
      "px": 32.75,
      "chg_pct": 4.63,
      "low": 31.9,
-     "vol": 981.015,
+     "vol": 716,
      "vs20": 0.41,
      "vs60": 1.58,
      "above_20": true,
@@ -5496,7 +5543,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 0.83
+     "vol_ratio": 0.6
     },
     {
      "code": "6952",
@@ -5507,7 +5554,7 @@
      "px": 40.5,
      "chg_pct": 0.0,
      "low": 40.0,
-     "vol": 2.228,
+     "vol": null,
      "vs20": 0.23,
      "vs60": 1.32,
      "above_20": true,
@@ -5528,7 +5575,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 0.21
+     "vol_ratio": null
     },
     {
      "code": "1259",
@@ -5539,7 +5586,7 @@
      "px": 71.2,
      "chg_pct": -4.81,
      "low": 71.2,
-     "vol": 2.202,
+     "vol": 1,
      "vs20": 0.22,
      "vs60": 5.42,
      "above_20": true,
@@ -5560,7 +5607,7 @@
      "stage": 1,
      "stage_desc": "多頭排列，穩定上漲",
      "ma_order": "5MA>20MA>60MA",
-     "vol_ratio": 0.05
+     "vol_ratio": 0.02
     },
     {
      "code": "3680",
@@ -5571,7 +5618,7 @@
      "px": 418.0,
      "chg_pct": 10.0,
      "low": 375.0,
-     "vol": 2429.785,
+     "vol": 2111,
      "vs20": 12.14,
      "vs60": -3.53,
      "above_20": true,
@@ -5592,7 +5639,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 3.58
+     "vol_ratio": 3.11
     },
     {
      "code": "3311",
@@ -5603,7 +5650,7 @@
      "px": 38.2,
      "chg_pct": 9.93,
      "low": 34.05,
-     "vol": 2724.995,
+     "vol": 936,
      "vs20": 8.35,
      "vs60": -4.21,
      "above_20": true,
@@ -5624,7 +5671,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 5.48
+     "vol_ratio": 1.88
     },
     {
      "code": "6906",
@@ -5635,7 +5682,7 @@
      "px": 68.2,
      "chg_pct": 1.94,
      "low": 63.4,
-     "vol": 94.381,
+     "vol": 67,
      "vs20": 6.54,
      "vs60": -2.87,
      "above_20": true,
@@ -5656,7 +5703,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.34
+     "vol_ratio": 0.95
     },
     {
      "code": "6546",
@@ -5667,7 +5714,7 @@
      "px": 51.3,
      "chg_pct": -0.77,
      "low": 49.8,
-     "vol": 303.769,
+     "vol": 209,
      "vs20": 6.03,
      "vs60": -3.82,
      "above_20": true,
@@ -5688,7 +5735,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.14
+     "vol_ratio": 0.78
     },
     {
      "code": "5356",
@@ -5699,7 +5746,7 @@
      "px": 23.9,
      "chg_pct": 0.0,
      "low": 23.8,
-     "vol": 76.229,
+     "vol": 13,
      "vs20": 5.66,
      "vs60": -0.55,
      "above_20": true,
@@ -5720,7 +5767,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.29
+     "vol_ratio": 0.22
     },
     {
      "code": "6934",
@@ -5731,7 +5778,7 @@
      "px": 75.3,
      "chg_pct": 1.21,
      "low": 75.3,
-     "vol": 1.05,
+     "vol": null,
      "vs20": 4.88,
      "vs60": -0.67,
      "above_20": true,
@@ -5752,7 +5799,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.08
+     "vol_ratio": null
     },
     {
      "code": "4102",
@@ -5763,7 +5810,7 @@
      "px": 17.5,
      "chg_pct": 2.64,
      "low": 17.05,
-     "vol": 63.2,
+     "vol": 38,
      "vs20": 4.51,
      "vs60": -0.62,
      "above_20": true,
@@ -5784,7 +5831,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 2.55
+     "vol_ratio": 1.54
     },
     {
      "code": "7818",
@@ -5795,7 +5842,7 @@
      "px": 53.8,
      "chg_pct": 0.56,
      "low": 52.7,
-     "vol": 13.3,
+     "vol": 5,
      "vs20": 4.11,
      "vs60": -1.94,
      "above_20": true,
@@ -5816,7 +5863,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.46
+     "vol_ratio": 0.17
     },
     {
      "code": "3050",
@@ -5827,7 +5874,7 @@
      "px": 9.53,
      "chg_pct": -4.7,
      "low": 9.45,
-     "vol": 538.717,
+     "vol": 338,
      "vs20": 4.03,
      "vs60": -6.59,
      "above_20": true,
@@ -5848,7 +5895,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.79
+     "vol_ratio": 0.5
     },
     {
      "code": "2617",
@@ -5859,7 +5906,7 @@
      "px": 28.8,
      "chg_pct": -0.86,
      "low": 28.8,
-     "vol": 717.71,
+     "vol": 204,
      "vs20": 3.99,
      "vs60": -2.58,
      "above_20": true,
@@ -5880,7 +5927,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.31
+     "vol_ratio": 0.37
     },
     {
      "code": "2301",
@@ -5891,7 +5938,7 @@
      "px": 215.5,
      "chg_pct": 0.23,
      "low": 210.0,
-     "vol": 15606.85,
+     "vol": 7094,
      "vs20": 3.82,
      "vs60": -7.04,
      "above_20": true,
@@ -5912,7 +5959,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.98
+     "vol_ratio": 0.45
     },
     {
      "code": "9945",
@@ -5923,7 +5970,7 @@
      "px": 26.35,
      "chg_pct": 0.38,
      "low": 25.95,
-     "vol": 4336.476,
+     "vol": 1831,
      "vs20": 3.66,
      "vs60": -3.45,
      "above_20": true,
@@ -5944,7 +5991,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.97
+     "vol_ratio": 0.41
     },
     {
      "code": "3226",
@@ -5955,7 +6002,7 @@
      "px": 49.4,
      "chg_pct": 4.11,
      "low": 49.1,
-     "vol": 3.0,
+     "vol": 2,
      "vs20": 3.55,
      "vs60": -3.83,
      "above_20": true,
@@ -5976,7 +6023,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.75
+     "vol_ratio": 0.5
     },
     {
      "code": "6139",
@@ -5988,7 +6035,7 @@
      "px": 599.0,
      "chg_pct": 1.18,
      "low": 574.0,
-     "vol": 1645.984,
+     "vol": 829,
      "vs20": 3.26,
      "vs60": -4.32,
      "above_20": true,
@@ -6009,7 +6056,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.34
+     "vol_ratio": 0.67
     },
     {
      "code": "6597",
@@ -6020,7 +6067,7 @@
      "px": 60.6,
      "chg_pct": -0.16,
      "low": 60.6,
-     "vol": 1.001,
+     "vol": 1,
      "vs20": 3.22,
      "vs60": -4.08,
      "above_20": true,
@@ -6052,7 +6099,7 @@
      "px": 17.1,
      "chg_pct": 3.95,
      "low": 17.0,
-     "vol": 66.081,
+     "vol": 53,
      "vs20": 3.12,
      "vs60": -7.21,
      "above_20": true,
@@ -6073,7 +6120,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 2.08
+     "vol_ratio": 1.67
     },
     {
      "code": "5483",
@@ -6084,7 +6131,7 @@
      "px": 148.5,
      "chg_pct": 1.71,
      "low": 143.5,
-     "vol": 4019.556,
+     "vol": 2364,
      "vs20": 2.93,
      "vs60": -10.22,
      "above_20": true,
@@ -6105,7 +6152,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.83
+     "vol_ratio": 0.49
     },
     {
      "code": "2420",
@@ -6116,7 +6163,7 @@
      "px": 49.45,
      "chg_pct": 1.12,
      "low": 48.3,
-     "vol": 288.981,
+     "vol": 58,
      "vs20": 2.87,
      "vs60": -2.93,
      "above_20": true,
@@ -6137,7 +6184,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.76
+     "vol_ratio": 0.35
     },
     {
      "code": "2605",
@@ -6148,7 +6195,7 @@
      "px": 31.9,
      "chg_pct": -2.15,
      "low": 31.6,
-     "vol": 2598.234,
+     "vol": 977,
      "vs20": 2.72,
      "vs60": -3.36,
      "above_20": true,
@@ -6169,7 +6216,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.1
+     "vol_ratio": 0.41
     },
     {
      "code": "3209",
@@ -6180,7 +6227,7 @@
      "px": 44.6,
      "chg_pct": -0.78,
      "low": 44.25,
-     "vol": 1243.889,
+     "vol": 701,
      "vs20": 2.42,
      "vs60": -0.2,
      "above_20": true,
@@ -6201,7 +6248,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.98
+     "vol_ratio": 0.55
     },
     {
      "code": "1231",
@@ -6212,7 +6259,7 @@
      "px": 72.3,
      "chg_pct": -0.69,
      "low": 71.8,
-     "vol": 90.547,
+     "vol": 40,
      "vs20": 2.4,
      "vs60": -0.53,
      "above_20": true,
@@ -6233,7 +6280,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.49
+     "vol_ratio": 0.22
     },
     {
      "code": "8112",
@@ -6244,7 +6291,7 @@
      "px": 79.1,
      "chg_pct": -0.13,
      "low": 78.2,
-     "vol": 2181.33,
+     "vol": 987,
      "vs20": 2.29,
      "vs60": -0.78,
      "above_20": true,
@@ -6265,7 +6312,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.75
+     "vol_ratio": 0.34
     },
     {
      "code": "2762",
@@ -6276,7 +6323,7 @@
      "px": 75.5,
      "chg_pct": 0.13,
      "low": 75.0,
-     "vol": 14.331,
+     "vol": 6,
      "vs20": 2.04,
      "vs60": -0.88,
      "above_20": true,
@@ -6297,7 +6344,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.24
+     "vol_ratio": 0.1
     },
     {
      "code": "3171",
@@ -6308,7 +6355,7 @@
      "px": 54.5,
      "chg_pct": 2.44,
      "low": 53.0,
-     "vol": 11.01,
+     "vol": 10,
      "vs20": 2.03,
      "vs60": -2.17,
      "above_20": true,
@@ -6329,7 +6376,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 2.06
+     "vol_ratio": 1.87
     },
     {
      "code": "6669",
@@ -6340,7 +6387,7 @@
      "px": 1585.0,
      "chg_pct": -5.37,
      "low": 1540.0,
-     "vol": 2862.67,
+     "vol": 1933,
      "vs20": 2.01,
      "vs60": -8.05,
      "above_20": true,
@@ -6361,7 +6408,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.53
+     "vol_ratio": 0.36
     },
     {
      "code": "3028",
@@ -6372,7 +6419,7 @@
      "px": 53.4,
      "chg_pct": 1.33,
      "low": 52.0,
-     "vol": 541.979,
+     "vol": 171,
      "vs20": 1.94,
      "vs60": -5.09,
      "above_20": true,
@@ -6393,7 +6440,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.15
+     "vol_ratio": 0.36
     },
     {
      "code": "3540",
@@ -6404,7 +6451,7 @@
      "px": 19.9,
      "chg_pct": 2.31,
      "low": 19.45,
-     "vol": 47.076,
+     "vol": 23,
      "vs20": 1.69,
      "vs60": -7.45,
      "above_20": true,
@@ -6425,7 +6472,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.4
+     "vol_ratio": 0.2
     },
     {
      "code": "1541",
@@ -6436,7 +6483,7 @@
      "px": 18.45,
      "chg_pct": -0.81,
      "low": 17.95,
-     "vol": 13.0,
+     "vol": 4,
      "vs20": 1.68,
      "vs60": -3.37,
      "above_20": true,
@@ -6457,7 +6504,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.62
+     "vol_ratio": 0.5
     },
     {
      "code": "8489",
@@ -6468,7 +6515,7 @@
      "px": 20.9,
      "chg_pct": 0.0,
      "low": 20.55,
-     "vol": 8.434,
+     "vol": 2,
      "vs20": 1.65,
      "vs60": -1.31,
      "above_20": true,
@@ -6489,7 +6536,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.2
+     "vol_ratio": 0.05
     },
     {
      "code": "6914",
@@ -6500,7 +6547,7 @@
      "px": 108.5,
      "chg_pct": -1.36,
      "low": 108.0,
-     "vol": 17.531,
+     "vol": 6,
      "vs20": 1.57,
      "vs60": -1.88,
      "above_20": true,
@@ -6521,7 +6568,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.71
+     "vol_ratio": 0.24
     },
     {
      "code": "6560",
@@ -6530,9 +6577,9 @@
       "光電"
      ],
      "px": 27.6,
-     "chg_pct": 1.66,
+     "chg_pct": null,
      "low": 26.65,
-     "vol": 6.0,
+     "vol": 3,
      "vs20": 1.56,
      "vs60": -7.19,
      "above_20": true,
@@ -6553,7 +6600,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.57
+     "vol_ratio": 0.29
     },
     {
      "code": "2390",
@@ -6564,7 +6611,7 @@
      "px": 8.87,
      "chg_pct": -2.31,
      "low": 8.84,
-     "vol": 128.179,
+     "vol": 65,
      "vs20": 1.51,
      "vs60": -4.58,
      "above_20": true,
@@ -6585,7 +6632,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.51
+     "vol_ratio": 0.26
     },
     {
      "code": "6425",
@@ -6596,7 +6643,7 @@
      "px": 71.4,
      "chg_pct": 4.85,
      "low": 64.0,
-     "vol": 653.805,
+     "vol": 264,
      "vs20": 1.51,
      "vs60": -0.77,
      "above_20": true,
@@ -6617,7 +6664,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.51
+     "vol_ratio": 0.21
     },
     {
      "code": "1805",
@@ -6628,7 +6675,7 @@
      "px": 9.73,
      "chg_pct": 0.0,
      "low": 9.71,
-     "vol": 16.701,
+     "vol": 5,
      "vs20": 1.42,
      "vs60": -0.05,
      "above_20": true,
@@ -6649,7 +6696,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.31
+     "vol_ratio": 0.09
     },
     {
      "code": "2546",
@@ -6660,7 +6707,7 @@
      "px": 90.8,
      "chg_pct": -0.33,
      "low": 90.3,
-     "vol": 20.224,
+     "vol": 14,
      "vs20": 1.34,
      "vs60": -5.54,
      "above_20": true,
@@ -6681,7 +6728,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.17
+     "vol_ratio": 0.12
     },
     {
      "code": "4912",
@@ -6692,7 +6739,7 @@
      "px": 81.7,
      "chg_pct": 1.74,
      "low": 77.0,
-     "vol": 373.951,
+     "vol": 180,
      "vs20": 1.32,
      "vs60": -7.67,
      "above_20": true,
@@ -6713,7 +6760,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.79
+     "vol_ratio": 0.38
     },
     {
      "code": "6499",
@@ -6724,7 +6771,7 @@
      "px": 70.2,
      "chg_pct": 2.48,
      "low": 66.9,
-     "vol": 338.48,
+     "vol": 218,
      "vs20": 1.23,
      "vs60": -3.86,
      "above_20": true,
@@ -6745,7 +6792,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.96
+     "vol_ratio": 1.26
     },
     {
      "code": "8299",
@@ -6757,7 +6804,7 @@
      "px": 1650.0,
      "chg_pct": 2.48,
      "low": 1560.0,
-     "vol": 3796.612,
+     "vol": 2028,
      "vs20": 1.2,
      "vs60": -5.23,
      "above_20": true,
@@ -6778,7 +6825,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.06
+     "vol_ratio": 0.57
     },
     {
      "code": "8923",
@@ -6789,7 +6836,7 @@
      "px": 18.0,
      "chg_pct": 2.86,
      "low": 17.95,
-     "vol": 2.282,
+     "vol": null,
      "vs20": 1.08,
      "vs60": -0.58,
      "above_20": true,
@@ -6810,7 +6857,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.18
+     "vol_ratio": null
     },
     {
      "code": "2349",
@@ -6821,7 +6868,7 @@
      "px": 8.9,
      "chg_pct": -1.44,
      "low": 8.9,
-     "vol": 1356.227,
+     "vol": 890,
      "vs20": 1.06,
      "vs60": -7.42,
      "above_20": true,
@@ -6842,7 +6889,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.93
+     "vol_ratio": 0.61
     },
     {
      "code": "8446",
@@ -6853,7 +6900,7 @@
      "px": 82.4,
      "chg_pct": 0.0,
      "low": 82.2,
-     "vol": 24.893,
+     "vol": 17,
      "vs20": 1.03,
      "vs60": -1.28,
      "above_20": true,
@@ -6874,7 +6921,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.75
+     "vol_ratio": 0.51
     },
     {
      "code": "6523",
@@ -6885,7 +6932,7 @@
      "px": 82.8,
      "chg_pct": 0.24,
      "low": 82.0,
-     "vol": 10.178,
+     "vol": 7,
      "vs20": 0.99,
      "vs60": -1.9,
      "above_20": true,
@@ -6906,7 +6953,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.87
+     "vol_ratio": 0.6
     },
     {
      "code": "8341",
@@ -6917,7 +6964,7 @@
      "px": 72.3,
      "chg_pct": 1.4,
      "low": 72.0,
-     "vol": 216.053,
+     "vol": 186,
      "vs20": 0.98,
      "vs60": -1.72,
      "above_20": true,
@@ -6938,7 +6985,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.71
+     "vol_ratio": 1.47
     },
     {
      "code": "5607",
@@ -6949,7 +6996,7 @@
      "px": 48.2,
      "chg_pct": -1.63,
      "low": 48.1,
-     "vol": 231.119,
+     "vol": 131,
      "vs20": 0.86,
      "vs60": -2.48,
      "above_20": true,
@@ -6970,7 +7017,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.93
+     "vol_ratio": 0.52
     },
     {
      "code": "3003",
@@ -6981,7 +7028,7 @@
      "px": 45.95,
      "chg_pct": 0.99,
      "low": 44.6,
-     "vol": 154.18,
+     "vol": 94,
      "vs20": 0.85,
      "vs60": -7.71,
      "above_20": true,
@@ -7002,7 +7049,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.8
+     "vol_ratio": 0.49
     },
     {
      "code": "1235",
@@ -7013,7 +7060,7 @@
      "px": 31.7,
      "chg_pct": 1.44,
      "low": 31.5,
-     "vol": 2.282,
+     "vol": null,
      "vs20": 0.84,
      "vs60": -0.4,
      "above_20": true,
@@ -7034,7 +7081,7 @@
      "stage": 6,
      "stage_desc": "牛市起步",
      "ma_order": "5MA>60MA>20MA",
-     "vol_ratio": 0.15
+     "vol_ratio": null
     },
     {
      "code": "3014",
@@ -7045,7 +7092,7 @@
      "px": 123.0,
      "chg_pct": -0.4,
      "low": 122.0,
-     "vol": 407.919,
+     "vol": 208,
      "vs20": 0.84,
      "vs60": -6.23,
      "above_20": true,
@@ -7066,7 +7113,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.55
+     "vol_ratio": 0.28
     },
     {
      "code": "2433",
@@ -7077,7 +7124,7 @@
      "px": 38.4,
      "chg_pct": 0.52,
      "low": 38.15,
-     "vol": 6.84,
+     "vol": 2,
      "vs20": 0.75,
      "vs60": -0.06,
      "above_20": true,
@@ -7098,7 +7145,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.36
+     "vol_ratio": 0.1
     },
     {
      "code": "1730",
@@ -7109,7 +7156,7 @@
      "px": 50.5,
      "chg_pct": 0.6,
      "low": 50.2,
-     "vol": 16.613,
+     "vol": 12,
      "vs20": 0.72,
      "vs60": -0.04,
      "above_20": true,
@@ -7130,7 +7177,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 1.18
+     "vol_ratio": 0.85
     },
     {
      "code": "4558",
@@ -7141,7 +7188,7 @@
      "px": 16.15,
      "chg_pct": 3.53,
      "low": 15.8,
-     "vol": 24.009,
+     "vol": 9,
      "vs20": 0.67,
      "vs60": -2.86,
      "above_20": true,
@@ -7162,7 +7209,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.4
+     "vol_ratio": 0.53
     },
     {
      "code": "2641",
@@ -7173,7 +7220,7 @@
      "px": 15.3,
      "chg_pct": -1.29,
      "low": 15.2,
-     "vol": 346.824,
+     "vol": 231,
      "vs20": 0.64,
      "vs60": -4.21,
      "above_20": true,
@@ -7194,7 +7241,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.55
+     "vol_ratio": 0.37
     },
     {
      "code": "3030",
@@ -7205,7 +7252,7 @@
      "px": 214.5,
      "chg_pct": 0.23,
      "low": 207.0,
-     "vol": 667.122,
+     "vol": 458,
      "vs20": 0.57,
      "vs60": -11.11,
      "above_20": true,
@@ -7226,7 +7273,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.84
+     "vol_ratio": 0.58
     },
     {
      "code": "5469",
@@ -7237,7 +7284,7 @@
      "px": 69.5,
      "chg_pct": 0.72,
      "low": 66.8,
-     "vol": 2311.283,
+     "vol": 1247,
      "vs20": 0.57,
      "vs60": -4.91,
      "above_20": true,
@@ -7258,7 +7305,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.48
+     "vol_ratio": 0.8
     },
     {
      "code": "8083",
@@ -7269,7 +7316,7 @@
      "px": 154.0,
      "chg_pct": 0.0,
      "low": 153.0,
-     "vol": 11.157,
+     "vol": 4,
      "vs20": 0.51,
      "vs60": -0.77,
      "above_20": true,
@@ -7290,7 +7337,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.23
+     "vol_ratio": 0.08
     },
     {
      "code": "3071",
@@ -7301,7 +7348,7 @@
      "px": 17.65,
      "chg_pct": 0.0,
      "low": 17.4,
-     "vol": 50.18,
+     "vol": 39,
      "vs20": 0.5,
      "vs60": -9.76,
      "above_20": true,
@@ -7322,7 +7369,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.44
+     "vol_ratio": 0.35
     },
     {
      "code": "9962",
@@ -7333,7 +7380,7 @@
      "px": 9.79,
      "chg_pct": 0.0,
      "low": 9.7,
-     "vol": 11.016,
+     "vol": null,
      "vs20": 0.47,
      "vs60": -0.8,
      "above_20": true,
@@ -7354,7 +7401,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.26
+     "vol_ratio": null
     },
     {
      "code": "3083",
@@ -7365,7 +7412,7 @@
      "px": 19.55,
      "chg_pct": -1.51,
      "low": 19.55,
-     "vol": 78.324,
+     "vol": 61,
      "vs20": 0.46,
      "vs60": -6.67,
      "above_20": true,
@@ -7386,7 +7433,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 2.46
+     "vol_ratio": 1.92
     },
     {
      "code": "1451",
@@ -7397,7 +7444,7 @@
      "px": 16.75,
      "chg_pct": 0.0,
      "low": 16.55,
-     "vol": 37.003,
+     "vol": 25,
      "vs20": 0.45,
      "vs60": -0.58,
      "above_20": true,
@@ -7418,7 +7465,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.65
+     "vol_ratio": 0.44
     },
     {
      "code": "4175",
@@ -7429,7 +7476,7 @@
      "px": 48.95,
      "chg_pct": 0.0,
      "low": 48.95,
-     "vol": 1.748,
+     "vol": null,
      "vs20": 0.45,
      "vs60": -1.59,
      "above_20": true,
@@ -7450,7 +7497,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.24
+     "vol_ratio": null
     },
     {
      "code": "1712",
@@ -7461,7 +7508,7 @@
      "px": 39.7,
      "chg_pct": -0.25,
      "low": 39.65,
-     "vol": 258.522,
+     "vol": 68,
      "vs20": 0.42,
      "vs60": -0.32,
      "above_20": true,
@@ -7482,7 +7529,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.89
+     "vol_ratio": 0.23
     },
     {
      "code": "2855",
@@ -7493,7 +7540,7 @@
      "px": 48.05,
      "chg_pct": -1.03,
      "low": 47.7,
-     "vol": 906.272,
+     "vol": 379,
      "vs20": 0.31,
      "vs60": -6.18,
      "above_20": true,
@@ -7514,7 +7561,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.32
+     "vol_ratio": 0.13
     },
     {
      "code": "4556",
@@ -7525,7 +7572,7 @@
      "px": 93.6,
      "chg_pct": 3.77,
      "low": 88.6,
-     "vol": 452.7,
+     "vol": 282,
      "vs20": 0.31,
      "vs60": -8.54,
      "above_20": true,
@@ -7546,7 +7593,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.82
+     "vol_ratio": 0.51
     },
     {
      "code": "3522",
@@ -7557,7 +7604,7 @@
      "px": 9.72,
      "chg_pct": 2.53,
      "low": 9.16,
-     "vol": 17.496,
+     "vol": 11,
      "vs20": 0.21,
      "vs60": -7.52,
      "above_20": true,
@@ -7578,7 +7625,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.2
+     "vol_ratio": 0.13
     },
     {
      "code": "8423",
@@ -7589,7 +7636,7 @@
      "px": 17.5,
      "chg_pct": 0.0,
      "low": 17.5,
-     "vol": 2.309,
+     "vol": 2,
      "vs20": 0.21,
      "vs60": -1.01,
      "above_20": true,
@@ -7610,7 +7657,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.41
+     "vol_ratio": 0.35
     },
     {
      "code": "2114",
@@ -7621,7 +7668,7 @@
      "px": 86.8,
      "chg_pct": 0.12,
      "low": 86.8,
-     "vol": 16.386,
+     "vol": 14,
      "vs20": 0.18,
      "vs60": -1.77,
      "above_20": true,
@@ -7642,7 +7689,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.7
+     "vol_ratio": 0.6
     },
     {
      "code": "9942",
@@ -7653,7 +7700,7 @@
      "px": 109.5,
      "chg_pct": 0.0,
      "low": 109.0,
-     "vol": 22.505,
+     "vol": 14,
      "vs20": 0.16,
      "vs60": -1.28,
      "above_20": true,
@@ -7674,7 +7721,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 0.48
+     "vol_ratio": 0.3
     },
     {
      "code": "1464",
@@ -7685,7 +7732,7 @@
      "px": 9.62,
      "chg_pct": 1.26,
      "low": 9.58,
-     "vol": 447.328,
+     "vol": 419,
      "vs20": 0.14,
      "vs60": -0.65,
      "above_20": true,
@@ -7706,7 +7753,7 @@
      "stage": 4,
      "stage_desc": "空頭排列，下跌段",
      "ma_order": "60MA>20MA>5MA",
-     "vol_ratio": 1.6
+     "vol_ratio": 1.5
     },
     {
      "code": "8917",
@@ -7717,7 +7764,7 @@
      "px": 51.5,
      "chg_pct": -0.77,
      "low": 51.0,
-     "vol": 87.319,
+     "vol": 85,
      "vs20": 0.06,
      "vs60": -1.86,
      "above_20": true,
@@ -7738,7 +7785,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 7.5
+     "vol_ratio": 7.3
     },
     {
      "code": "4111",
@@ -7749,7 +7796,7 @@
      "px": 27.9,
      "chg_pct": -0.18,
      "low": 27.8,
-     "vol": 21.096,
+     "vol": 5,
      "vs20": 0.04,
      "vs60": -1.46,
      "above_20": true,
@@ -7770,7 +7817,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.56
+     "vol_ratio": 0.13
     },
     {
      "code": "1593",
@@ -7781,7 +7828,7 @@
      "px": 30.45,
      "chg_pct": -0.65,
      "low": 30.4,
-     "vol": 6.01,
+     "vol": 3,
      "vs20": 0.02,
      "vs60": -1.56,
      "above_20": true,
@@ -7802,7 +7849,7 @@
      "stage": 5,
      "stage_desc": "熊市尾聲，可留意止跌",
      "ma_order": "60MA>5MA>20MA",
-     "vol_ratio": 0.64
+     "vol_ratio": 0.32
     }
    ],
    "key_broke_n": 1042,
@@ -7858,7 +7905,7 @@
     },
     {
      "code": "7869",
-     "name": "宏于電機",
+     "name": "7869",
      "key_vs_post": -32.67,
      "key_vs_close": -25.78
     },
@@ -7912,7 +7959,7 @@
     },
     {
      "code": "7801",
-     "name": "華芸科技",
+     "name": "7801",
      "key_vs_post": -26.1,
      "key_vs_close": 11.58
     },
@@ -8086,7 +8133,7 @@
     },
     {
      "code": "4565",
-     "name": "宏偉",
+     "name": "4565",
      "key_vs_post": -19.12,
      "key_vs_close": -2.9
     },
@@ -8118,27 +8165,22 @@
     {
      "name": "其他",
      "n": 7,
-     "universe": 89
+     "universe": 88
     },
     {
      "name": "航運",
      "n": 6,
-     "universe": 34
+     "universe": 33
     },
     {
      "name": "電機機械",
      "n": 6,
-     "universe": 79
+     "universe": 75
     },
     {
      "name": "文化創意",
      "n": 5,
      "universe": 24
-    },
-    {
-     "name": "其他電子",
-     "n": 5,
-     "universe": 70
     },
     {
      "name": "運動休閒",
@@ -8153,32 +8195,37 @@
     {
      "name": "通信網路",
      "n": 4,
-     "universe": 58
+     "universe": 55
     },
     {
      "name": "電腦及週邊",
      "n": 4,
-     "universe": 63
+     "universe": 59
+    },
+    {
+     "name": "其他電子",
+     "n": 4,
+     "universe": 68
     },
     {
      "name": "建材營造",
      "n": 4,
-     "universe": 85
+     "universe": 84
     },
     {
      "name": "電子零組件",
      "n": 4,
-     "universe": 118
+     "universe": 114
     },
     {
      "name": "金融保險",
      "n": 3,
-     "universe": 28
+     "universe": 27
     },
     {
      "name": "食品",
      "n": 3,
-     "universe": 34
+     "universe": 31
     },
     {
      "name": "綠能環保",
@@ -8188,6 +8235,11 @@
     {
      "name": "鋼鐵",
      "n": 3,
+     "universe": 46
+    },
+    {
+     "name": "紡織纖維",
+     "n": 3,
      "universe": 47
     },
     {
@@ -8196,14 +8248,9 @@
      "universe": 48
     },
     {
-     "name": "紡織纖維",
-     "n": 3,
-     "universe": 49
-    },
-    {
      "name": "光電",
      "n": 3,
-     "universe": 100
+     "universe": 99
     },
     {
      "name": "記憶體模組",
@@ -8218,7 +8265,7 @@
     {
      "name": "電子通路",
      "n": 2,
-     "universe": 35
+     "universe": 33
     },
     {
      "name": "化學",
@@ -8228,12 +8275,12 @@
     {
      "name": "資訊服務",
      "n": 2,
-     "universe": 48
+     "universe": 42
     },
     {
      "name": "半導體",
      "n": 2,
-     "universe": 94
+     "universe": 93
     },
     {
      "name": "矽晶圓",
@@ -8243,7 +8290,7 @@
     {
      "name": "ODM",
      "n": 1,
-     "universe": 9
+     "universe": 11
     },
     {
      "name": "橡膠",
@@ -8256,14 +8303,19 @@
      "universe": 11
     },
     {
-     "name": "廠務",
+     "name": "滑軌機殼",
      "n": 1,
-     "universe": 17
+     "universe": 11
     },
     {
      "name": "記憶體",
      "n": 1,
      "universe": 17
+    },
+    {
+     "name": "廠務",
+     "n": 1,
+     "universe": 18
     },
     {
      "name": "生技",
@@ -8273,7 +8325,7 @@
     {
      "name": "連接器/線材",
      "n": 1,
-     "universe": 18
+     "universe": 21
     },
     {
      "name": "電源/零組件",
@@ -8288,7 +8340,7 @@
     {
      "name": "數位雲端",
      "n": 1,
-     "universe": 39
+     "universe": 38
     },
     {
      "name": "汽車",
@@ -8296,7 +8348,7 @@
      "universe": 41
     }
    ],
-   "groups_n": 37,
+   "groups_n": 38,
    "hist": [
     {
      "above_20ma": 134,
@@ -8886,9 +8938,9 @@
      "name": "加權",
      "key_date": "2026-11-23",
      "key_low": 35442.41,
-     "close": 37870.34,
-     "close_date": "2026-12-28",
-     "close_vs": 6.85,
+     "close": 38774.44,
+     "close_date": "2026-12-29",
+     "close_vs": 9.4,
      "post_low": 34847.88,
      "post_low_date": "2026-12-16",
      "post_vs": -1.68,
@@ -8910,7 +8962,10 @@
     }
    },
    "missing_hist": [
+    "6599",
+    "7762",
     "7874",
+    "7881",
     "7901",
     "8058"
    ]
@@ -11244,6 +11299,110 @@
      "name": "文曄"
     }
    ]
+  },
+  {
+   "date": "2026/12/29",
+   "watch": [
+    {
+     "code": "6166",
+     "name": "凌華",
+     "note": "已漲停"
+    },
+    {
+     "code": "3022",
+     "name": "威強電"
+    },
+    {
+     "code": "3594",
+     "name": "磐儀"
+    },
+    {
+     "code": "8050",
+     "name": "廣積"
+    },
+    {
+     "code": "6146",
+     "name": "耕興"
+    },
+    {
+     "code": "2301",
+     "name": "光寶科"
+    },
+    {
+     "code": "2480",
+     "name": "敦陽科"
+    }
+   ],
+   "few": [
+    {
+     "code": "5483",
+     "name": "中美晶",
+     "note": "已漲停"
+    },
+    {
+     "code": "6488",
+     "name": "環球晶",
+     "note": "已漲停"
+    },
+    {
+     "code": "1519",
+     "name": "華城",
+     "note": "已漲停"
+    },
+    {
+     "code": "3014",
+     "name": "聯陽",
+     "note": "已漲停"
+    },
+    {
+     "code": "4938",
+     "name": "和碩"
+    },
+    {
+     "code": "6811",
+     "name": "宏碁資訊"
+    },
+    {
+     "code": "2353",
+     "name": "宏碁"
+    },
+    {
+     "code": "8299",
+     "name": "群聯"
+    },
+    {
+     "code": "5288",
+     "name": "豐祥-KY"
+    },
+    {
+     "code": "3005",
+     "name": "神基"
+    },
+    {
+     "code": "5536",
+     "name": "聖暉*"
+    },
+    {
+     "code": "2464",
+     "name": "盟立"
+    },
+    {
+     "code": "4953",
+     "name": "緯致"
+    },
+    {
+     "code": "3023",
+     "name": "信邦"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海"
+    },
+    {
+     "code": "2385",
+     "name": "群光"
+    }
+   ]
   }
  ],
  "RISK_LOG": [
@@ -11554,5 +11713,5 @@
    "左側股票策略（菱形、三角形）與右側極短線（他說資金已轉到帳戶，下週開始用期選做極端操作、打爆擊）要分開規劃，不要混用同一套節奏（EP356）。與原規則「先切割帳戶與周期，勿混淆資金用途與投資週期」一致"
   ]
  },
- "generated_at": "2026-12-29T06:02:51+08:00"
+ "generated_at": "2026-12-29T17:04:29+08:00"
 }
