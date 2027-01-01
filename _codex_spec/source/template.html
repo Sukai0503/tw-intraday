@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-Hant"><head><script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>相關個股｜非常態投資</title><link rel="icon" href="../favicon.png">
+<style>
+:root{color-scheme:dark;--bg:#0f1115;--card:#171a21;--fg:#e8eaed;--mut:#8b929c;--grid:#2a2f39;--or:#ff9f43;--bl:#4ea1ff;--up:#ff5b5b;--dn:#22c55e;--warn:#f5b041}
+*{box-sizing:border-box}html{background:var(--bg)}html.light{filter:invert(1) hue-rotate(180deg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+button{font-family:inherit}.wrap{max-width:1120px;margin:0 auto;padding:12px 12px 24px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.preview{font-size:11px;color:var(--warn)}
+.thm{background:none;border:1px solid var(--grid);color:var(--mut);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px}
+.nav a{text-align:center;padding:7px 1px;border-radius:8px;background:#232733;color:var(--mut);text-decoration:none;font-size:12px;white-space:nowrap}
+.nav a.on{background:#3a4152;color:var(--fg)}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}h1{font-size:21px;margin:0}.date{color:var(--mut);font-size:12px}
+.sub{color:var(--mut);font-size:12.5px;margin:4px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center;font-size:11.5px;color:#aab1bb;margin:10px 0}
+.legenditem{display:inline-flex;align-items:center;gap:4px}.swatch{width:11px;height:11px;border:1px solid var(--bl);background:#182536;border-radius:3px;display:inline-block}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 8px;font-size:12px;color:var(--mut)}
+.linkbtn{border:0;background:none;color:var(--bl);font-size:12px;padding:4px 0 4px 10px;cursor:pointer}
+.stock{background:var(--card);border:1px solid transparent;border-radius:12px;margin-bottom:9px;overflow:hidden}
+.stock[open]{border-color:#303642}
+.stock>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer}
+.stock>summary::-webkit-details-marker{display:none}
+.summarymain{flex:1;min-width:0;display:block}.titleline{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:16px;line-height:1.35}
+.titleline .code{font-size:12px}.code{font-size:11px;color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums}
+.meta{display:block;color:var(--mut);font-size:11.5px;margin-top:3px;font-weight:400}
+.summaryright{text-align:right;white-space:nowrap;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.desktop-summary{display:none}.chev{width:8px;height:8px;border-right:1.6px solid var(--mut);border-bottom:1.6px solid var(--mut);transform:rotate(45deg);margin:-3px 3px 0 1px;flex:none}
+.stock[open]>summary .chev{transform:rotate(225deg);margin-top:3px}
+.content{padding:0 10px 10px}.maininfo{border-top:1px solid var(--grid);padding:9px 2px 0;color:#aab1bb;font-size:11.5px;line-height:1.9}
+.tier{margin-top:12px}.tierhead{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 1px 6px;flex-wrap:wrap}
+h3{font-size:13.5px;margin:0;font-weight:650}h3 small{font-size:11px;color:var(--mut);font-weight:400;margin-left:6px}
+.sums{display:flex;gap:8px;flex-wrap:wrap;font-size:10.5px}.sum.break,.status.break{color:#ff9f43}.sum.edge,.status.edge{color:#e5cf75}.sum.fall,.status.fall{color:#55ca91}.sum.none{color:#77808d}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.chip{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0;width:100%;text-align:left;background:#1e222b;border:1px solid #2a2f39;border-radius:9px;padding:8px;color:var(--fg);cursor:pointer;line-height:1.35}
+.chip:hover{border-color:#596273}.chip:focus-visible,.stock>summary:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.chip.obs{background:#182536;border-color:#3979b7}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:4px}.top b{font-size:14px;overflow-wrap:anywhere}.top .code{flex:none}
+.metrics{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}.metrics .pct{font-size:14px;font-weight:650}.vol{font-size:11.5px;color:#c9ced6}
+.r{color:var(--up)}.g{color:var(--dn)}
+.bottom,.tags{display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.rel{font-size:10.5px;padding:1px 4px;border-radius:4px;white-space:nowrap;background:#2b303b;color:#b5bcc8}
+.rel-chain{background:#30283f;color:#c5acf4}.rel-group{background:#173634;color:#6dd3c7}
+.status{font-size:10.5px;font-weight:600;line-height:1.4;white-space:nowrap}
+.extra{display:flex;justify-content:space-between;gap:3px;color:var(--mut);font-size:10.5px;margin-top:auto;padding-top:1px}
+.tag{display:inline-block;font-size:10.5px;line-height:1.5;padding:0 5px;border-radius:4px;font-weight:500;white-space:nowrap}
+.tag.observed{color:#8bc5ff;background:#203b58}.tag.limit{color:#ff8585;background:#431e23}.tag.warn{color:#ffc35c;background:#3d3015;white-space:normal}.tag.excluded{color:#d0d3da;background:#343945}
+.missing{color:var(--warn)}
+.notes{margin-top:14px;background:var(--card);border-radius:12px;padding:11px 12px}.notes>summary{cursor:pointer;font-size:13px;color:#c9ced6}.notes ul{padding-left:18px;margin:8px 0;color:#aab1bb;font-size:12px}.notes li{margin:5px 0}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--grid);vertical-align:top}th{color:var(--mut);font-weight:400;white-space:nowrap}
+.foot{color:var(--mut);font-size:11px;margin:12px 2px 0}
+dialog{width:min(420px,calc(100% - 32px));max-height:80vh;border:1px solid #3a4152;border-radius:14px;background:var(--card);color:var(--fg);padding:16px}dialog::backdrop{background:#0009}
+dialog h2{font-size:18px;margin:0 0 12px}dialog dl{display:grid;grid-template-columns:76px 1fr;gap:9px 10px;font-size:13px;margin:0}dialog dt{color:var(--mut)}dialog dd{margin:0;overflow-wrap:anywhere}
+.close{display:block;margin:16px 0 0 auto;background:#303644;color:var(--fg);border:0;border-radius:8px;padding:7px 16px;cursor:pointer}
+@media(min-width:700px){
+.wrap{padding:18px 22px 28px}.nav{grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:20px}.nav a{font-size:13px}
+.stock{margin-bottom:12px}.stock>summary{padding:14px 16px}.content{padding:0 16px 16px}
+.mobile-summary{display:none}.desktop-summary{display:block;font-size:11px;color:var(--mut);font-weight:400;margin-top:2px}
+.chips{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.chip{padding:10px 11px}.extra,.rel,.status,.tag{font-size:11px}
+.tier{margin-top:16px}h3{font-size:14px}.sums{font-size:11.5px}
+}
+@media(min-width:1050px){.chips{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style></head>
+<body><main class="wrap">
+<div class="topbar"><span class="preview">本機預覽・排版確認用</span><button id="thm" class="thm" type="button"></button></div>
+<nav class="nav" aria-label="網站分頁"><a href="../#intra">今日盤中</a><a href="../#heat">族群熱力</a><a href="../#inst">法人同步</a><a href="../#perf">個股業績</a><a href="../signals/">非常態投資</a><a href="../lr/">個股左右側條件</a><a class="on" aria-current="page" href="./">相關個股</a><a href="../#asset">資產</a></nav>
+<div class="heading"><h1>觀察股相關個股</h1><span class="date">2026/12/31 收盤</span></div>
+<p class="sub">依 12/31 漲跌幅排序，分成第一、二、三組。點選個股可看關聯與行情明細。</p>
+<div class="legend"><span class="legenditem"><i class="swatch"></i>當日觀察／稍微觀察</span><span class="rel rel-theme">同族群</span><span class="rel rel-chain">上下游</span><span class="rel rel-group">同集團</span><span>量＝前 20 日均量倍數</span></div>
+<div class="toolbar"><span>正式觀察類股 8 檔</span><button class="linkbtn" id="toggle" type="button">全部展開</button></div>
+<!--CARDS-->
+<details class="notes"><summary>分組、狀態與關聯說明</summary><ul>
+<li>同族群取自網站族群分類與熱力資料；上下游及同集團為補充的公開產業關係。上下游指產業鏈上的相關環節，不代表兩家公司一定有直接交易。</li>
+<li>分組按 12/31 漲跌幅由高到低排列，依 Wade 的 4、4、2 範例按比例分配；漲跌幅相同時，量比較高者在前。季線與突破日數僅作顯示，不影響本預覽的分組。</li>
+<li>突破日數：12/31 收盤連續超過往前幾個交易日的最高價，採近一年資料計算。</li>
+<li>帶量突破（預覽暫用）：收盤高於至少前一交易日最高價，且成交量大於前 20 個交易日均量。來到區間上緣：收盤等於往前遇到的第一個相同或更高的高點，不算突破。</li>
+<li>跌回起漲點：前 5 個交易日曾列入正式觀察的個股，以該期間首次列入正式觀察前一日的收盤作為起漲點；其他相關個股在本預覽中，以前 5 個交易日帶量突破前一日的收盤作為起漲點。12/31 收盤等於或低於起漲點即標示。</li>
+<li>資料：Yahoo Finance 歷史日線，並以本機保存的證交所、櫃買中心資料核對近期價格。2314 台揚最後紀錄為 12/18；3122 笙泉 12/31 無官方成交資料。兩者標為資料缺，未列入分組。</li>
+<li>以上分組與狀態計算方式僅供本次預覽，未變更既有規則。</li>
+</ul><div class="tablewrap"><table><thead><tr><th>觀察股</th><th>補充相關股</th><th>關係</th><th>說明</th></tr></thead><tbody><!--RELROWS--></tbody></table></div></details>
+<p class="foot">僅供市場資訊整理，不構成投資建議。</p>
+</main>
+<dialog id="detail"><h2 id="detail-title"></h2><dl id="detail-body"></dl><button class="close" id="close" type="button">關閉</button></dialog>
+<script>
+const DATA=/*DATA*/;
+const cards=Object.fromEntries(DATA.cards.map(c=>[c.code,c]));
+const dialog=document.getElementById('detail');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statuses={break:'帶量突破',edge:'來到區間上緣（不算突破）',fall:'跌回起漲點'};
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+ const card=cards[b.dataset.card],s=DATA.stocks[b.dataset.code],base=DATA.stocks[card.code];
+ let rows=[['對應觀察股',card.code+' '+base.name],['關聯',card.rel[s.code].map(r=>r.type+'：'+r.detail).join('；')]];
+ if(!s.ok)rows.push(['行情','資料缺。'+s.missing]);
+ else{
+ rows.push(['12/31 收盤',s.close+'（'+(s.pct>0?'+':'')+s.pct.toFixed(2)+'%）']);
+ rows.push(['量比',s.vr==null?'資料缺':s.vr.toFixed(2)+' 倍，前 20 日均量 = 1']);
+ rows.push(['季線',s.ma60==null?'資料缺':s.ma60+'，收盤在'+(s.above?'季線上':s.below?'季線下':'季線')]);
+ rows.push(['突破日數',s.days?'收盤超過前 '+s.days+' 個交易日的最高價':'收盤未超過前一交易日最高價']);
+ rows.push(['前方價位',s.stop==null?'近一年資料中沒有更高或相等的前高':s.stop_date+' 最高 '+s.stop]);
+ rows.push(['盤後狀態',(statuses[s.status]||'無上述狀態')+(s.fallback?'；'+s.fallback:'')]);
+ }
+ if(s.obs)rows.push(['當日名單',s.obs==='正式'?'正式觀察類股':'稍微觀察類股']);
+ if(s.disp)rows.push(['處置',s.disp+'，滾水區提醒']);
+ if(s.excluded)rows.push(['備註','不列入下單計畫']);
+ document.getElementById('detail-title').textContent=s.code+' '+s.name;
+ document.getElementById('detail-body').innerHTML=rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('');
+ dialog.showModal();
+}));
+document.getElementById('close').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+let expanded=false;
+document.getElementById('toggle').onclick=()=>{expanded=!expanded;document.querySelectorAll('details.stock').forEach(d=>d.open=expanded);document.getElementById('toggle').textContent=expanded?'全部收合':'全部展開'};
+(function(){const b=document.getElementById('thm');const set=()=>b.textContent=document.documentElement.classList.contains('light')?'🌙 深色':'☀️ 淺色';set();b.onclick=()=>{const l=document.documentElement.classList.toggle('light');try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}set()}})();
+</script></body></html>
