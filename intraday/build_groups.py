@@ -5,13 +5,14 @@ import json
 from pathlib import Path
 import re
 import sys
+from runpy import run_path
+from types import SimpleNamespace
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "_codex_spec/source"
-sys.path.insert(0, str(SOURCE))
-sys.dont_write_bytecode = True
-import themes
+THEMES = ROOT / "intraday/themes.py"
+if not THEMES.is_file():
+    THEMES = Path("/workspace/intraday/themes.py")
 
 
 def read(path):
@@ -47,33 +48,38 @@ def official(day):
                 for row in table["data"]:
                     try:
                         close = number(row[2 if otc else 8])
-                        volume = number(row[7 if otc else 2])
+                        volume = number(row[8 if otc else 2])
                         if min(close, volume) <= 0:
                             continue
                         diff = number(row[3 if otc else 10])
                         if not otc and "-" in re.sub("<[^>]*>", "", row[9]):
                             diff = -diff
                         quotes[row[0].strip()] = (row[1].strip(), close, volume,
-                                                  diff / (close - diff) * 100)
+                                                  diff / (close - diff) * 100, "TPEx" if otc else "TWSE")
                     except (IndexError, ValueError, ZeroDivisionError):
                         continue
-        except (OSError, ValueError, KeyError, TypeError) as error:
+        except Exception as error:
             print(url, error, file=sys.stderr)
     return quotes
 
 
-def history(code, day, market):
+def history(code, day, market, previous):
     """Return (date, high, close, shares) before the close being evaluated."""
     end = date.fromisoformat(day)
     start = end - timedelta(days=365)
     path = ROOT / f"hist/{code}.json"
     if path.exists():
-        h = read(path)
-        rows = [(date.fromisoformat(d).isoformat(), high, close, vol * 1000)
-                for d, high, close, vol in zip(h["d"], h["h"], h["c"], h["v"])
-                if high and close and vol and start <= date.fromisoformat(d) < end]
-        if rows and end - date.fromisoformat(rows[-1][0]) <= timedelta(days=3):
-            return rows
+        try:
+            h = read(path)
+            dates = [date.fromisoformat(d) for d in h["d"]]
+            rows = [(d.isoformat(), number(high), number(close), number(vol)*1000)
+                    for d, high, close, vol in zip(dates, h["h"], h["c"], h["v"], strict=True)
+                    if high and close and vol and start <= d < end]
+            if (dates[-1].isoformat() in (day, previous) and len(rows) >= 59
+                    and rows[-1][0] == previous):
+                return rows
+        except Exception as error:
+            print(path, error, file=sys.stderr)
     tz = timezone(timedelta(hours=8))
     def epoch(d):
         return int(datetime.combine(d, datetime.min.time(), tz).timestamp())
@@ -85,8 +91,8 @@ def history(code, day, market):
             return [(datetime.fromtimestamp(t, tz).date().isoformat(), round(h, 3), round(c, 3), v)
                     for t, h, c, v in zip(result["timestamp"], q["high"], q["close"], q["volume"])
                     if h and c and v and t < epoch(end)]
-        except (OSError, KeyError, ValueError, TypeError, IndexError):
-            continue
+        except Exception as error:
+            print(code, suffix, error, file=sys.stderr)
     return []
 
 
@@ -108,12 +114,13 @@ def status_at(rows, i):
                 stop=stop and stop[1], stop_date=stop and stop[0])
 
 
-def metrics(rows, pct, first):
+def metrics(rows, pct, first, check_fall=True):
     i = len(rows) - 1
     close = rows[i][2]
     ma = sum(r[2] for r in rows[-60:]) / 60
     result = status_at(rows, i)
-    for k in range(i-5, i):
+    recent = range(i-5, i) if check_fall else ()
+    for k in recent:
         if first:
             if rows[k][0] != first:
                 continue
@@ -141,28 +148,68 @@ def rank(rel, stocks):
     return [good[:a], good[a:a+b], good[a+b:]], sorted(set(rel)-set(good))
 
 
-def build(replay=False, online=False):
-    signals = read(ROOT / "signals/data.json")
+def optional(path):
+    try:
+        value = read(path)
+        return value if isinstance(value, dict) else {}
+    except Exception as error:
+        print(path, error, file=sys.stderr)
+        return {}
+
+
+def calendar(day, logs):
+    # Market dates are independent of observation log completeness.
+    market = optional(ROOT / "data.json")
+    dates = {date.fromisoformat(d).isoformat() for d in optional(ROOT / "hist.json").get("days", [])}
+    if market.get("date") == day.replace("-", "") and market.get("prev_date"):
+        dates.add(date.fromisoformat(market["prev_date"]).isoformat())
+    return sorted(d for d in dates.union(logs) if d < day)[-5:]
+
+
+def active_dispositions(day, path):
+    # Keep dated alerts across closes only while their ROC date range is valid.
+    alerts = {}
+    old = ROOT / "groups/data.json"
+    if old.exists():
+        for code, stock in optional(old).get("stocks", {}).items():
+            period = stock.get("disp") or ""
+            match = re.fullmatch(r"(\d{3})/(\d{2})/(\d{2})[～~](\d{3})/(\d{2})/(\d{2})", period)
+            if match:
+                y, m, d, ey, em, ed = match.groups()
+                if f"{1911+int(y)}-{m}-{d}" <= day <= f"{1911+int(ey)}-{em}-{ed}":
+                    alerts[code] = period
+    if path:
+        current = optional(path)
+        if current.get("date") == day:
+            return current.get("stocks", {})
+    return alerts
+
+
+def build(args):
+    themes = SimpleNamespace(**run_path(str(args.themes)))
+    signals = read(args.signals)
     day = signals["DATA"]["trade_date"]
     logs = {r["date"].replace("/", "-"): r for r in signals["DAILY_LOG"]}
+    recorded = {d for d, log in logs.items() if "watch" in log or "obs" in log}
     for log in logs.values():
         log.setdefault("watch", log.get("obs", []))
     today = logs[day]
     formal = [s["code"] for s in today["watch"]]
     slight = [s["code"] for s in today.get("few", [])]
     notes = {s["code"]: s for s in today["watch"] + today.get("few", [])}
-    previous = sorted(d for d in logs if d < day)[-5:]
+    previous = calendar(day, logs)
+    if not previous:
+        raise ValueError("無前一交易日資料")
     first = {}
     for d in previous:
-        for s in logs[d]["watch"]:
+        for s in logs.get(d, {}).get("watch") or []:
             first.setdefault(s["code"], d)
 
-    heat = read(ROOT / "heat_close.json")
-    members = {s[0]: s for s in heat["stocks"]}
+    heat = optional(ROOT / "heat_close.json")
+    members = {s[0]: s for s in heat.get("stocks", []) if len(s) >= 16}
     names = {c: s[1] for c, s in members.items()}
     names.update({c: s["name"] for c, s in notes.items()})
-    # extra.json is the reviewed subset of relations.EXTRA (see source/fetch.py).
-    extra = read(SOURCE / "extra.json")
+    extra = read(ROOT / "intraday/groups_relations.json")
     cards = []
     codes = set(formal)
     for c in formal:
@@ -176,52 +223,78 @@ def build(replay=False, online=False):
         for x, (kind, name, why) in extra.get(c, {}).items():
             if x != c and names.get(x, name) == name:
                 names[x] = name
-                rel.setdefault(x, []).insert(0, dict(type=kind, detail=why, source="extra.json"))
+                rel.setdefault(x, []).insert(0, dict(type=kind, detail=why, source="groups_relations.json"))
         cards.append(dict(code=c, themes=themes.themes_of(c), rel=rel))
         codes.update(rel)
 
-    cached = {}
-    if replay:
-        snapshot = read(SOURCE / "calculated.json")
-        if snapshot["date"] != day:
-            raise ValueError("預覽行情日期與觀察名單不符")
-        cached = snapshot["stocks"]
-    quotes = official(day) if online else {}
-    if heat["date"] == day.replace("-", ""):
+    quotes = official(day)
+    if heat.get("date") == day.replace("-", ""):
         for c, s in members.items():
-            if s[8] and s[15] and s[4] is not None:
-                quotes.setdefault(c, (s[1], s[8], s[15]*1000, s[4]))
+            if s[8] and s[15] and s[4] is not None and c not in quotes:
+                try:
+                    quotes[c] = (s[1], number(s[8]), number(s[15])*1000, number(s[4]), "heat_close")
+                except ValueError:
+                    continue
+
+    alerts = active_dispositions(day, args.dispositions)
     stocks = {}
     for c in sorted(codes):
-        s = cached.get(c, dict(name=names.get(c, c), ok=False, missing="無完整成交資料"))
-        if not replay and c in quotes:
-            name, close, volume, pct = quotes[c]
-            s["name"] = name
-            rows = history(c, day, members[c][7] if c in members else None)
-            if len(rows) >= 59 and [r[0] for r in rows[-5:]] == previous:
-                rows.append((day, close, close, volume))
-                s.update(metrics(rows, pct, first.get(c)))
-                s.pop("missing")
-        note = notes.get(c, {}).get("note", "")
-        if "漲停" in note:
+        s = dict(name=names.get(c, c), ok=False, missing="無完整成交資料")
+        if c in quotes:
+            name, close, volume, pct, source = quotes[c]
+            s.update(name=name, source=source)
+            try:
+                rows = history(c, day, members[c][7] if c in members else None, previous[-1])
+                if len(rows) >= 59 and rows[-1][0] == previous[-1] and min(close, volume) > 0:
+                    recent = [r[0] for r in rows[-5:]]
+                    complete = recent == previous and all(d in recorded for d in recent)
+                    rows.append((day, close, close, volume))
+                    s.update(metrics(rows, pct, first.get(c), complete))
+                    s.pop("missing")
+            except Exception as error:
+                print(c, error, file=sys.stderr)
+        note = notes.get(c, {}).get("note") or ""
+        if "已漲停" in note:
             s["limit"] = True
-        if "處置" in note:
-            s["disp"] = note
+        elif s.get("pct", 0) >= 9.5:
+            s.update(limit=True, near_limit=True)
+        if alerts.get(c) or "處置" in note:
+            s["disp"] = alerts.get(c) or note
         s.update(code=c, excluded=c in ("6285", "4953"),
                  obs="正式" if c in formal else "稍微" if c in slight else "")
         stocks[c] = s
     for card in cards:
         card["tiers"], card["missing"] = rank(card["rel"], stocks)
-    return dict(date=day, formal=formal, slight=slight, stocks=stocks, cards=cards)
+    sources = sorted({s["source"] for s in stocks.values() if s["ok"]})
+    return dict(date=day, formal=formal, slight=slight, stocks=stocks, cards=cards,
+                source=sources, fallback="heat_close" in sources)
+
+
+def save(data, output):
+    total = len(data["stocks"])
+    valid = sum(s["ok"] for s in data["stocks"].values())
+    if not valid or (total-valid)*4 >= total:
+        raise ValueError(f"有效行情 {valid}/{total}，缺資料達 25% 或無有效行情")
+    tmp = output.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+                   encoding="utf8")
+    tmp.replace(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--no-push", action="store_true", help="僅寫本機檔案（預設）")
+    parser.add_argument("--themes", type=Path, default=THEMES)
+    parser.add_argument("--signals", type=Path, default=ROOT / "signals/data.json")
+    parser.add_argument("--dispositions", type=Path, help="當日處置清單 JSON")
+    args = parser.parse_args()
+    try:
+        save(build(args), ROOT / "groups/data.json")
+    except Exception as error:
+        print(f"更新失敗，保留原檔：{error}", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--no-push", action="store_true", help="僅寫本機檔案（預設）")
-    parser.add_argument("--replay", action="store_true", help="使用同日核可預覽的行情指標")
-    args = parser.parse_args()
-    data = build(args.replay, not args.replay)
-    output = ROOT / "groups/data.json"
-    tmp = output.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-    tmp.replace(output)
+    sys.exit(main())
