@@ -68,9 +68,13 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mut);font-size:12px}
 .item.wraptag{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
 .item.wraptag .tag{white-space:normal;flex:0 0 auto}
 .item.wraptag .det{flex:1 1 220px;min-width:0}
+</style><style>
+.nav{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:5px}
+.nav a{min-width:0;text-align:center;white-space:normal;align-content:center;padding-inline:1px;font-size:clamp(10px,1.35vw,13px)}
+@media(max-width:799px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}.nav a{font-size:clamp(10px,2.65vw,12px)}}
 </style></head><body><div class="wrap">
 
-<div class="nav"><a href="../#intra">今日盤中</a><a href="../#heat">族群熱力</a><a href="../#inst">法人同步</a><a href="../#perf">個股業績</a><a href="../signals/">非常態投資</a><a href="../#asset">資產</a><a class="on" href="./">個股左右側條件</a></div>
+<div class="nav"><a href="../#intra">今日盤中</a><a href="../#heat">族群熱力</a><a href="../#inst">法人同步</a><a href="../#perf">個股業績</a><a href="../signals/">非常態投資</a><a href="../groups/">觀察股相關個股</a><a href="../#asset">資產</a><a class="on" href="./">個股左右側條件</a></div>
 <h1>個股左右側條件 <small id="asof"></small></h1>
 <div id="mktdash"></div>
 
