@@ -101,7 +101,7 @@ const tag=(type,text)=>`<span class="tag ${type}">${text}</span>`;
 function tags(s,related=false){
  return [
   related && s.obs && tag('observed',esc(s.obs)+'觀察'),
-  s.limit && tag('limit',s.near_limit?'漲停附近':'已漲停'),
+  s.limit && tag('limit','已漲停'),
   s.disp && tag('warn','處置中・滾水區提醒'),
   s.excluded && tag('excluded','不列入下單計畫')
  ].filter(Boolean).join('');
@@ -151,10 +151,11 @@ function renderCard(card,index){
  <span class="chev" aria-hidden="true"></span></summary><div class="content"><div class="maininfo">${main}</div>
  <div class="tiers">${card.tiers.map((t,i)=>tier(card,t,i)).join('')}${card.missing.length?tier(card,card.missing,3):''}</div></div></details>`;
 }
-document.querySelector('.date').textContent=DATA.date.replaceAll('-','/')+' 收盤';
+const tradeDate=(DATA.trade_date||DATA.date).replaceAll('-','/');
+document.querySelector('.date').textContent=tradeDate+' 收盤';
 document.querySelector('.toolbar span').textContent='正式觀察類股 '+DATA.cards.length+' 檔';
 document.querySelector('#toggle').hidden=!DATA.cards.length;
-document.querySelector('#cards').innerHTML=DATA.cards.map(renderCard).join('')||'本日無正式觀察類股';
+document.querySelector('#cards').innerHTML=DATA.cards.map(renderCard).join('')||'本日（'+esc(tradeDate)+'）沒有正式觀察類股';
 const tbody=document.querySelector('tbody');
 for(const card of DATA.cards){
  for(const [code,relations] of Object.entries(card.rel)){

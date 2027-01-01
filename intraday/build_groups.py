@@ -1,6 +1,7 @@
 """Build the local close report. No publishing or repository operations."""
 import argparse
 from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
 import json
 from pathlib import Path
 import re
@@ -28,7 +29,18 @@ def number(value):
     return float(str(value).replace(",", "").strip())
 
 
-def official(day):
+def limit_price(previous):
+    """普通股漲停價，以漲停上限所在級距向下取至合法報價。"""
+    prev = Decimal(str(previous))
+    ceiling = prev * Decimal("1.10")
+    for bound, step in [(10, "0.01"), (50, "0.05"), (100, "0.1"),
+                        (500, "0.5"), (1000, "1"), (Decimal("Infinity"), "5")]:
+        if ceiling < bound:
+            tick = Decimal(step)
+            return max(prev + tick, (ceiling // tick) * tick)
+
+
+def official(day, names):
     """TWSE MI_INDEX and TPEx daily quotes. Volumes in shares."""
     quotes = {}
     compact = day.replace("-", "")
@@ -47,6 +59,8 @@ def official(day):
                     continue
                 for row in table["data"]:
                     try:
+                        if row[1].strip():
+                            names[row[0].strip()] = row[1].strip()
                         close = number(row[2 if otc else 8])
                         volume = number(row[8 if otc else 2])
                         if min(close, volume) <= 0:
@@ -186,20 +200,29 @@ def active_dispositions(day, path):
 
 
 def build(args):
-    themes = SimpleNamespace(**run_path(str(args.themes)))
     signals = read(args.signals)
     day = signals["DATA"]["trade_date"]
     logs = {r["date"].replace("/", "-"): r for r in signals["DAILY_LOG"]}
-    recorded = {d for d, log in logs.items() if "watch" in log or "obs" in log}
+    recorded = {d for d, log in logs.items() if isinstance(log.get("watch", log.get("obs")), list)}
     for log in logs.values():
         log.setdefault("watch", log.get("obs", []))
+    if day not in recorded:
+        raise ValueError(f"{day} 無正式觀察名單欄位")
     today = logs[day]
     formal = [s["code"] for s in today["watch"]]
     slight = [s["code"] for s in today.get("few", [])]
+    if not formal:
+        return dict(date=day, trade_date=day, formal=[], slight=slight, stocks={}, cards=[],
+                    source=[], fallback=False, warnings=[])
+    themes = SimpleNamespace(**run_path(str(args.themes)))
     notes = {s["code"]: s for s in today["watch"] + today.get("few", [])}
     previous = calendar(day, logs)
     if not previous:
         raise ValueError("無前一交易日資料")
+    warnings = set()
+    for d in previous:
+        if d not in recorded:
+            warnings.add(f"缺少 {d} 正式觀察紀錄，略過跌回起漲點判斷")
     first = {}
     for d in previous:
         for s in logs.get(d, {}).get("watch") or []:
@@ -207,9 +230,15 @@ def build(args):
 
     heat = optional(ROOT / "heat_close.json")
     members = {s[0]: s for s in heat.get("stocks", []) if len(s) >= 16}
-    names = {c: s[1] for c, s in members.items()}
+    names = dict(getattr(themes, "STOCK_NAMES", {}))
+    prices = optional(ROOT / "close_all.json").get("px", {})
+    names.update({c: row[0] for c, row in prices.items() if row and row[0]})
+    names.update({c: s[1] for c, s in members.items() if s[1]})
     names.update({c: s["name"] for c, s in notes.items()})
     extra = read(ROOT / "intraday/groups_relations.json")
+    for peers in extra.values():
+        for code, (_, name, _) in peers.items():
+            names.setdefault(code, name)
     cards = []
     codes = set(formal)
     for c in formal:
@@ -227,7 +256,7 @@ def build(args):
         cards.append(dict(code=c, themes=themes.themes_of(c), rel=rel))
         codes.update(rel)
 
-    quotes = official(day)
+    quotes = official(day, names)
     if heat.get("date") == day.replace("-", ""):
         for c, s in members.items():
             if s[8] and s[15] and s[4] is not None and c not in quotes:
@@ -242,12 +271,19 @@ def build(args):
         s = dict(name=names.get(c, c), ok=False, missing="無完整成交資料")
         if c in quotes:
             name, close, volume, pct, source = quotes[c]
-            s.update(name=name, source=source)
+            s.update(name=name or s["name"], source=source)
             try:
                 rows = history(c, day, members[c][7] if c in members else None, previous[-1])
                 if len(rows) >= 59 and rows[-1][0] == previous[-1] and min(close, volume) > 0:
                     recent = [r[0] for r in rows[-5:]]
                     complete = recent == previous and all(d in recorded for d in recent)
+                    for d in set(recent).difference(recorded):
+                        warnings.add(f"缺少 {d} 正式觀察紀錄，略過跌回起漲點判斷")
+                    if recent != previous and all(d in recorded for d in recent):
+                        missing = sorted(set(previous).difference(recent))
+                        warnings.add(f"{c} 近五日行情與交易日不符（缺 {', '.join(missing)}），略過跌回起漲點判斷")
+                    if Decimal(str(close)) == limit_price(rows[-1][2]):
+                        s["limit"] = True
                     rows.append((day, close, close, volume))
                     s.update(metrics(rows, pct, first.get(c), complete))
                     s.pop("missing")
@@ -256,8 +292,6 @@ def build(args):
         note = notes.get(c, {}).get("note") or ""
         if "已漲停" in note:
             s["limit"] = True
-        elif s.get("pct", 0) >= 9.5:
-            s.update(limit=True, near_limit=True)
         if alerts.get(c) or "處置" in note:
             s["disp"] = alerts.get(c) or note
         s.update(code=c, excluded=c in ("6285", "4953"),
@@ -266,14 +300,15 @@ def build(args):
     for card in cards:
         card["tiers"], card["missing"] = rank(card["rel"], stocks)
     sources = sorted({s["source"] for s in stocks.values() if s["ok"]})
-    return dict(date=day, formal=formal, slight=slight, stocks=stocks, cards=cards,
+    return dict(date=day, trade_date=day, warnings=sorted(warnings),
+                formal=formal, slight=slight, stocks=stocks, cards=cards,
                 source=sources, fallback="heat_close" in sources)
 
 
 def save(data, output):
     total = len(data["stocks"])
     valid = sum(s["ok"] for s in data["stocks"].values())
-    if not valid or (total-valid)*4 >= total:
+    if data["formal"] and (not valid or (total-valid)*4 >= total):
         raise ValueError(f"有效行情 {valid}/{total}，缺資料達 25% 或無有效行情")
     tmp = output.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n",

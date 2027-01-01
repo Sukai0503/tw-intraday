@@ -191,3 +191,6 @@ def theme(code, official=None, price=None, name=""):
     return MAP.get(code)
 def themes_of(code):
     return GROUPS.get(code, [])
+
+# 無當日報價且官方清單已無列示的族群成員。
+STOCK_NAMES = {"2314": "台揚"}
